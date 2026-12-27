@@ -1,0 +1,147 @@
+// Shows one hall of the gallery. Its shapes and its light were worked out beforehand (see halls/), so the headset
+// only has to draw them: each part is one draw, with its light already stored in its points.
+import * as THREE from 'three';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+export const shared = {                              // values every material reads
+  uHouse: { value: 1 }, uRoom: { value: null }, uEye: { value: V(0, 2, 0) }, uMin: { value: V(0, 0, 0) }, uMax: { value: V(0, 0, 0) }, uShine: { value: 0 }, uBoost: { value: 1 }
+};
+
+const VERT = `
+attribute vec4 aPos, aLight, aAux; attribute vec2 aNor, aUv;
+uniform vec3 uLo, uSize; uniform vec4 uUv;
+varying vec3 vP, vN, vE, vD; varying vec2 vUv; varying vec2 vAge;
+vec3 open(vec2 e) { vec3 v = vec3(e, 1.0 - abs(e.x) - abs(e.y)); if (v.z < 0.0) v.xy = (1.0 - abs(v.yx)) * vec2(v.x < 0.0 ? -1.0 : 1.0, v.y < 0.0 ? -1.0 : 1.0); return normalize(v); }
+void main() {
+  vP = uLo + aPos.xyz * uSize; vN = open(aNor); vUv = uUv.xy + aUv * uUv.zw; vE = aLight.xyz * aLight.xyz * 8.0; vAge = aAux.xy; vD = open(aAux.zw * 2.0079 - 1.0079);
+  gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0);
+}`;
+const FRAG = `
+varying vec3 vP, vN, vE, vD; varying vec2 vUv; varying vec2 vAge;
+uniform vec3 uColor, uGlow, uSoot, uEye, uMin, uMax; uniform vec4 uPolish; uniform float uHouse, uShine, uBump, uGrime, uBoost;
+uniform sampler2D tMap, tRelief; uniform samplerCube uRoom;
+vec3 room(vec3 r, float lod) {                       // the hall itself, seen in the polish, lined up with the real walls
+  vec3 a = (uMax - vP) / r, b = (uMin - vP) / r, m = max(a, b); float t = max(0.0, min(m.x, min(m.y, m.z)));
+  return textureLod(uRoom, vP + r * t - uEye, lod).rgb;
+}
+void main() {
+  vec3 base = uColor;
+  #ifdef MAP
+    base *= texture2D(tMap, vUv).rgb;
+  #endif
+  #ifdef GLOWING
+    gl_FragColor = vec4(base * uBoost, 1.0);
+  #else
+    vec3 g = normalize(vN), n = g, see = normalize(cameraPosition - vP); float rough = uPolish.x, metal = uPolish.y;
+    #ifdef TWO
+      if (dot(g, see) < -0.15) { g = -g; n = g; }
+    #endif
+    #ifdef RELIEF
+      vec4 q = texture2D(tRelief, vUv); rough *= q.z; metal *= q.w; vec2 s = (q.xy * 2.0 - 1.0) * uBump;
+      vec3 px = dFdx(vP), py = dFdy(vP); vec2 ux = dFdx(vUv), uy = dFdy(vUv); vec3 cx = cross(py, g), cy = cross(g, px), t = cx * ux.x + cy * uy.x, b = cx * ux.y + cy * uy.y; float tt = dot(t, t), bb = dot(b, b), k = max(tt, bb); s *= smoothstep(0.02, 0.2, min(tt, bb) / max(k, 1e-30));   // no grain where it would be stretched along a moulding
+     
+      if (k > 0.0) n = normalize(g * sqrt(max(0.05, 1.0 - dot(s, s))) + (t * s.x + b * s.y) * inversesqrt(k));
+    #endif
+    float dirt = clamp(smoothstep(0.3, 0.95, vAge.x) * uGrime, 0.0, 0.9); base = mix(base, uSoot, dirt); rough = clamp(rough + dirt * 0.3, 0.1, 1.0); metal *= 1.0 - 0.6 * dirt;
+    vec3 dn = dFdx(n), dm = dFdy(n); rough = min(1.0, sqrt(rough * rough + min(0.35, 0.6 * (dot(dn, dn) + dot(dm, dm)))));   // fine relief seen from afar goes soft, not sparkly
+    vec3 d = normalize(vD), e = vE * mix(uHouse, 1.0, vAge.y); e *= 1.14 * clamp((0.3 + 0.7 * max(0.0, dot(n, d))) / (0.3 + 0.7 * max(0.0, dot(g, d))), 0.2, 1.8);
+    float nv = clamp(dot(n, see), 0.0, 1.0); vec3 r = reflect(-see, n);
+    vec4 q0 = rough * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04); float a4 = min(q0.x * q0.x, exp2(-9.28 * nv)) * q0.x + q0.y; vec2 ab = vec2(-1.04, 1.04) * a4 + q0.zw;
+    vec3 f0 = mix(vec3(0.04), base, metal); float lit = clamp(dot(e, vec3(0.3, 0.59, 0.11)) * 2.4 + 0.25, 0.0, 1.0) * (1.0 - 0.7 * smoothstep(0.3, 1.0, vAge.x));
+    vec3 c = base * (1.0 - metal * 0.6) * e; float a2 = max(0.012, rough * rough * rough * rough), nh = max(0.0, dot(n, normalize(d + see))), w = nh * nh * (a2 - 1.0) + 1.0;
+    c += f0 * e * min(3.0, a2 / (w * w) * 0.25 / max(0.3, rough)) * uPolish.z * step(0.0, dot(g, d));                           // the nearest lamp catching carved edges
+    #ifdef FLOOR
+      float f = uPolish.w * (0.1 + 0.9 * pow(1.0 - clamp(dot(g, see), 0.0, 1.0), 3.0)) * (1.0 - smoothstep(0.35, 0.8, rough) * 0.75); vec3 rf = reflect(-see, normalize(mix(g, n, 0.12)));
+      c = mix(c, min(room(rf, 1.6 + rough * 3.0), vec3(1.1)), clamp(f, 0.0, 0.8) * uShine);
+    #else
+      c += min(room(r, 1.0 + rough * 5.5), vec3(9.0)) * (f0 * ab.x + ab.y) * uPolish.z * lit * uShine;
+    #endif
+    #ifdef GLOWMAP
+      c += texture2D(tMap, vUv).rgb * uGlow * uBoost * mix(0.35, 1.0, uHouse);
+    #else
+      c += uGlow;
+    #endif
+    gl_FragColor = vec4(c, 1.0);
+  #endif
+  #ifndef RAW
+    #include <tonemapping_fragment>
+  #endif
+  #include <colorspace_fragment>
+}`;
+// Paintings are shown in their own true colours, with only the soft fall of their lamp across them.
+const ART = `varying vec3 vE; varying vec2 vUv; uniform sampler2D tMap; void main() { gl_FragColor = vec4(texture2D(tMap, vUv).rgb * (0.8 + 0.2 * clamp(sqrt(vE.x / 8.0), 0.0, 1.0)), 1.0);
+#include <colorspace_fragment>
+}`;
+const SOOT = { gold: [[0.05, 0.022, 0.008], 0.8], silver: [[0.012, 0.011, 0.009], 1.0], stone: [[0.03, 0.024, 0.016], 0.8], wood: [[0.006, 0.004, 0.003], 0.8], velvet: [[0.004, 0.0005, 0.001], 0.6] };
+
+const loader = new THREE.TextureLoader(), pictures = new Map();
+function picture(url, art) {
+  if (!pictures.has(url)) pictures.set(url, loader.loadAsync(url).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = art ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = art ? 16 : 8; return t; }));
+  return pictures.get(url);
+}
+// Relief pictures hold four grey tiles; this puts them back into one texture with smooth smaller copies.
+let joiner = null; const reliefs = new Map();
+function relief(renderer, url) {
+  if (!reliefs.has(url)) reliefs.set(url, loader.loadAsync(url).then((t) => {
+    t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.NearestFilter; const w = t.image.width / 2, h = t.image.height / 2;
+    const rt = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: 4 });
+    if (!joiner) { joiner = { scene: new THREE.Scene(), cam: new THREE.Camera(), m: new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'varying vec2 q; uniform sampler2D t; void main() { vec2 a = q * 0.5; gl_FragColor = vec4(texture2D(t, a + vec2(0.0, 0.5)).g, texture2D(t, a + 0.5).g, texture2D(t, a).g, texture2D(t, a + vec2(0.5, 0.0)).g); }' }) }; const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), joiner.m); quad.frustumCulled = false; joiner.scene.add(quad); }
+    joiner.m.uniforms.t.value = t; const xr = renderer.xr.enabled, old = renderer.getRenderTarget(); renderer.xr.enabled = false; renderer.setRenderTarget(rt); renderer.render(joiner.scene, joiner.cam); renderer.setRenderTarget(old); renderer.xr.enabled = xr; t.dispose(); return rt;
+  }));
+  return reliefs.get(url);
+}
+
+const files = new Map();
+export function fetchHall(id) {                       // also used to fetch the next hall ahead of time
+  if (!files.has(id)) files.set(id, Promise.all([fetch('halls/' + id + '.json').then((r) => { if (!r.ok) throw new Error('hall ' + id + ' is missing'); return r.json(); }), fetch('halls/' + id + '.bin').then((r) => { if (!r.ok) throw new Error('hall ' + id + ' is missing'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); })]).catch((e) => { files.delete(id); throw e; }));
+  return files.get(id);
+}
+const haloMap = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,205,120,0.9)'); r.addColorStop(0.18, 'rgba(255,170,80,0.34)'); r.addColorStop(1, 'rgba(255,140,50,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+
+export async function openHall(id, renderer, onProgress) {
+  const step = (f) => onProgress && onProgress(f); step(0.02);
+  const [info, bin] = await fetchHall(id); step(0.25);
+  const urls = new Set(), wait = []; let got = 0; const tick = (p) => p.then((v) => { got++; step(0.25 + 0.7 * got / wait.length); return v; });
+  info.mats.forEach((m) => { if (m.kind === 'art') urls.add('art/' + m.work + '.jpg'); if (m.map) urls.add('halls/' + m.map); }); const tex = {}, rel = {};
+  urls.forEach((u) => wait.push(tick(picture(u, u.startsWith('art/'))).then((t) => { tex[u] = t; }))); new Set(info.mats.map((m) => m.relief).filter(Boolean)).forEach((u) => wait.push(tick(relief(renderer, 'halls/' + u)).then((t) => { rel[u] = t.texture; })));
+  await Promise.all(wait);
+
+  const scene = new THREE.Group(), mats = [], geos = [], arts = [], doors = [];
+  for (const m of info.mats) {
+    const n = m.n, w = new Uint16Array(bin, m.v, n * 12), s = new Int16Array(bin, m.v, n * 12), b = new Uint8Array(bin, m.v, n * 24), pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), uv = new Uint16Array(n * 2), li = new Uint16Array(n * 4), aux = new Uint8Array(n * 4);
+    for (let i = 0, j = 0, k = 0; i < n; i++, j += 12, k += 24) { const f = i * 4, t = i * 2; pos[f] = w[j]; pos[f + 1] = w[j + 1]; pos[f + 2] = w[j + 2]; nor[t] = s[j + 4]; nor[t + 1] = s[j + 5]; uv[t] = w[j + 6]; uv[t + 1] = w[j + 7]; li[f] = w[j + 8]; li[f + 1] = w[j + 9]; li[f + 2] = w[j + 10]; aux[f] = b[k + 6]; aux[f + 1] = b[k + 7]; aux[f + 2] = b[k + 22]; aux[f + 3] = b[k + 23]; }
+    const at = { aPos: new THREE.BufferAttribute(pos, 4, true), aNor: new THREE.BufferAttribute(nor, 2, true), aUv: new THREE.BufferAttribute(uv, 2, true), aLight: new THREE.BufferAttribute(li, 4, true), aAux: new THREE.BufferAttribute(aux, 4, true) }, ix = m.big ? new Uint32Array(bin, m.i, m.t) : new Uint16Array(bin, m.i, m.t);
+    const map = m.kind === 'art' ? tex['art/' + m.work + '.jpg'] : m.map ? tex['halls/' + m.map] : null, soot = SOOT[m.age] || [[0.02, 0.013, 0.008], 0.6], D = {};
+    if (map) D.MAP = 1; if (m.relief) D.RELIEF = 1; if (m.kind === 'glow') D.GLOWING = 1; if (m.raw) D.RAW = 1; if (m.two) D.TWO = 1; if (m.floor) D.FLOOR = 1; if (m.glowMap) D.GLOWMAP = 1;
+    const mat = new THREE.ShaderMaterial({ defines: D, vertexShader: VERT, fragmentShader: m.kind === 'art' ? ART : FRAG, side: m.two || !m.age ? THREE.DoubleSide : THREE.FrontSide, uniforms: Object.assign({}, shared, {
+      uLo: { value: V(...m.lo) }, uSize: { value: V(...m.sz) }, uUv: { value: new THREE.Vector4(m.ul[0], m.ul[1], m.us[0], m.us[1]) }, tMap: { value: map }, tRelief: { value: m.relief ? rel[m.relief] : null }, uColor: { value: V(...(m.color || [1, 1, 1])) }, uGlow: { value: V(...(m.glow || [0, 0, 0])) },
+      uPolish: { value: new THREE.Vector4(m.rough, m.metal, m.env, id === 'entrance' ? 0.6 : 0.75) }, uBump: { value: m.bump || 1 }, uSoot: { value: V(...soot[0]) }, uGrime: { value: soot[1] } }) });
+    mats.push(mat);
+    for (const c of m.cut || [[0, m.t, ...m.lo.map((v, k) => v + m.sz[k] / 2), Math.hypot(...m.sz) / 2]]) {
+      const g = new THREE.BufferGeometry(); for (const k in at) g.setAttribute(k, at[k]); g.setAttribute('position', at.aPos); g.setIndex(new THREE.BufferAttribute(ix.subarray(c[0], c[0] + c[1]), 1)); g.boundingSphere = new THREE.Sphere(V(c[2], c[3], c[4]), c[5]);
+      const mesh = new THREE.Mesh(g, mat); mesh.matrixAutoUpdate = false; mesh.renderOrder = m.floor ? 2 : m.glowMap ? 3 : m.age ? 0 : 1; mesh.userData.floor = !!m.floor; geos.push(g); scene.add(mesh);
+    }
+  }
+  const hit = new THREE.MeshBasicMaterial({ visible: false }), pane = (w, h, x, y, z, nx, nz) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), hit); o.position.set(x + nx * 0.06, y, z + nz * 0.06); o.rotation.y = Math.atan2(nx, nz); scene.add(o); geos.push(o.geometry); return o; };
+  for (const a of info.arts) { const o = pane(a.w, a.h, ...a.p, a.n[0], a.n[2]), d = Math.max(2.4, a.h * 1.15, a.w * 0.95); o.userData = { title: a.title, view: { x: a.p[0] + a.n[0] * d, z: a.p[2] + a.n[2] * d, yaw: Math.atan2(a.n[0], a.n[2]) } }; arts.push(o); }
+  for (const d of info.doors) { const o = pane(d.w, d.h, d.x, d.h / 2, d.z, 0, 1); o.userData = { door: d }; doors.push(o); }
+  const glows = info.halos.map(([x, y, z, k, a]) => { const m = new THREE.SpriteMaterial({ map: haloMap, blending: THREE.AdditiveBlending, depthWrite: false, opacity: a * 0.8, toneMapped: false }), o = new THREE.Sprite(m); o.position.set(x, y, z); o.scale.setScalar(k); o.renderOrder = 6; o.userData.a = a * 0.8; mats.push(m); scene.add(o); return o; });
+
+  // ---------- The hall seen in its own polish ----------
+  const cube = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), eye = V(...info.eye), cam = new THREE.CubeCamera(0.1, 80, cube); cam.position.copy(eye);
+  function use() { shared.uEye.value.copy(eye); shared.uMin.value.set(-info.W / 2, 0, -info.L); shared.uMax.value.set(info.W / 2, info.H + 0.2, info.zF); }
+  function reflect(all) {                             // drawn once, and again when the lights change
+    use(); const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; const shine = shared.uShine.value; shared.uShine.value = 0; shared.uBoost.value = 2.4; shared.uRoom.value = null; glows.forEach((g) => { g.visible = false; });
+    cam.update(renderer, all); glows.forEach((g) => { g.visible = true; }); shared.uBoost.value = 1; shared.uShine.value = 1; shared.uRoom.value = cube.texture; renderer.xr.enabled = xr; renderer.toneMapping = tone;
+  }
+
+  // ---------- Where there is floor to stand on ----------
+  const P = info.walk, solid = new Uint8Array(P.w * P.h); for (let i = 0; i < solid.length; i++) solid[i] = parseInt(P.bits[i >> 2], 16) >> (i & 3) & 1;
+  const R = 2.8, free = new Uint8Array(solid.length).fill(1), edge = Math.ceil(0.28 / P.S); for (let z = 0; z < P.h; z++) for (let x = 0; x < P.w; x++) { if (x < edge || z < edge || x >= P.w - edge || z >= P.h - edge) { free[z * P.w + x] = 0; continue; } for (let a = -3; a <= 3 && free[z * P.w + x]; a++) for (let c = -3; c <= 3; c++) if (a * a + c * c <= R * R && solid[(z + a) * P.w + x + c]) { free[z * P.w + x] = 0; break; } }
+  const cell = (x, z) => { const i = Math.floor((x - P.x0) / P.S), j = Math.floor((z - P.z0) / P.S); return i < 0 || j < 0 || i >= P.w || j >= P.h ? -1 : j * P.w + i; };
+  const home = { x: 0, z: info.zF - 1.7, yaw: 0 }, ok = new Uint8Array(free.length), todo = [cell(home.x, home.z)]; ok[todo[0]] = 1; while (todo.length) { const c = todo.pop(); for (const d of [1, -1, P.w, -P.w]) { const e = c + d; if (free[e] && !ok[e]) { ok[e] = 1; todo.push(e); } } }
+  const walkable = (x, z) => { const c = cell(x, z); return c >= 0 && ok[c] === 1; }, inside = (x, z) => Math.abs(x) < info.W / 2 && z > -info.L && z < info.zF;
+  function nearest(x, z) { if (walkable(x, z)) return { x, z }; let best = null, bd = 1e9; for (let c = 0; c < ok.length; c++) if (ok[c]) { const X = P.x0 + (c % P.w + 0.5) * P.S, Z = P.z0 + (Math.floor(c / P.w) + 0.5) * P.S, d = (X - x) ** 2 + (Z - z) ** 2; if (d < bd) { bd = d; best = { x: X, z: Z }; } } return best; }
+  step(1);
+  return { id, info, scene, arts, doors, glows, home, walkable, inside, nearest, reflect, use, close() { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
+}
