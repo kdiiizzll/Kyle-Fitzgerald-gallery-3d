@@ -249,7 +249,7 @@ renderer.xr.addEventListener('sessionend', () => {
 async function checkVR() {
   let ok = false; try { ok = !!navigator.xr && await navigator.xr.isSessionSupported('immersive-vr'); } catch { /* blocked or missing */ }
   document.body.classList.toggle('vr', ok);
-  $('novr').hidden = ok;
+  $('send').hidden = $('tosend').hidden = /OculusBrowser/.test(navigator.userAgent);      // already on a Quest
 }
 if (navigator.xr) navigator.xr.addEventListener('devicechange', checkVR);
 

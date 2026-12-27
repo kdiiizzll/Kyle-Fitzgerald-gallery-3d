@@ -19,9 +19,10 @@
   .words { padding: 32px clamp(20px, 6vw, 88px) calc(48px + env(safe-area-inset-bottom)); max-width: 860px; }
   h1 { margin: 0 0 14px; font: 600 clamp(2.4rem, 7vw, 4.6rem)/1 "Cormorant Garamond", Georgia, serif; text-wrap: balance; }
   p { margin: 0 0 18px; max-width: 58ch; color: var(--muted); }
-  button { font: 500 1.05rem/1 inherit; font-family: inherit; min-height: 52px; padding: 0 26px; border-radius: 3px; border: 1px solid var(--gilt); background: rgba(10,7,5,.7); color: var(--ink); cursor: pointer; }
-  button:hover { background: #2b1d10; }
-  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  button, .send { font: 500 1.05rem/1 Jost, "Segoe UI", system-ui, sans-serif; min-height: 52px; padding: 0 26px; border-radius: 3px; border: 1px solid var(--gilt); background: rgba(10,7,5,.7); color: var(--ink); cursor: pointer; }
+  .send { display: inline-flex; align-items: center; text-decoration: none; }
+  button:hover, .send:hover { background: #2b1d10; }
+  button:focus-visible, .send:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .enter-vr { display: none; }
   .vr .enter-vr { display: inline-block; background: var(--gilt); color: #1b1108; }
   .vr .enter-vr:hover { background: #e6c27c; }
@@ -44,9 +45,9 @@
     <p>Step through the doors and walk among the paintings at full size in four halls: the Entrance Hall, the Gospel Gallery, the Hall of Judgement and the Paris Salon.</p>
     <div id="loading">Hanging the paintings<progress id="progress" max="1" value="0"></progress></div>
     <div id="ready" hidden>
-      <div class="row"><button class="enter-vr" type="button">Enter in VR</button><button id="walk" type="button">Walk on this screen</button></div>
+      <div class="row"><button class="enter-vr" type="button">Enter in VR</button><button id="walk" type="button">Walk on this screen</button><a id="send" class="send" href="https://www.oculus.com/open_url/?url=https%3A%2F%2Fkdiiizzll.github.io%2FKyle-Fitzgerald-gallery-3d%2F" target="_blank" rel="noopener">Send to my Quest</a></div>
       <p id="note" role="alert" hidden></p>
-      <p id="novr" hidden>To walk it in VR, open this page in the browser on your Meta Quest.</p>
+      <p id="tosend">To walk it in VR, turn on your Meta Quest, press Send to my Quest and sign in with the Meta account your headset uses.</p>
       <p>On a screen: drag to look, click the floor to walk there, a painting to stand in front of it, or a door to go through. The W, A, S and D keys work too.</p>
     </div>
   </div>

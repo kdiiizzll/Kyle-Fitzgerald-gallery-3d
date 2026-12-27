@@ -4,7 +4,7 @@ A gallery you can walk through on a Meta Quest headset, or on any computer or ph
 
 **Visit:** https://kdiiizzll.github.io/Kyle-Fitzgerald-gallery-3d/
 
-On a Quest, open that address in the headset's browser and press **Enter in VR**.
+On a Quest, open that address in the headset's browser and press **Enter in VR**. Or open it on a phone or computer and press **Send to my Quest**.
 
 - `art/` holds the paintings.
 - `halls/` holds the halls: their shapes, their surfaces and their light, all worked out beforehand so a headset can draw them smoothly.
