@@ -8,7 +8,8 @@ On a Quest, open that address in the headset's browser and press **Enter in VR**
 
 - `art/` holds the paintings.
 - `halls/` holds the halls: their shapes, their surfaces and their light, all worked out beforehand so a headset can draw them smoothly.
-- `js/hall.js` shows a hall, `js/main.js` handles moving around and the doors, `js/cards.js` letters the cards that appear in the air.
+- `music/` holds the gallery's music: Bach's Prelude in C, then two pieces made for the gallery, "Lamplight" and "Candle Prayer".
+- `js/hall.js` shows a hall, `js/main.js` handles moving around and the doors, `js/cards.js` letters the cards that appear in the air, `js/music.js` plays the music.
 
 There is no build step: changes to these files go live once they are pushed.
 

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { openHall, fetchHall, shared } from './hall.js';
 import { board, sign } from './cards.js';
+import { music } from './music.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -133,10 +134,10 @@ const wands = [0, 1].map((i) => {
   part(new THREE.CylinderGeometry(0.014, 0.017, 0.12, 16), wood, 0.02); part(new THREE.CylinderGeometry(0.006, 0.014, 0.05, 16), brass, -0.065); part(new THREE.SphereGeometry(0.018, 16, 12), brass, 0.085);
   hand.add(new XRHandModelFactory().createHandModel(hand, 'spheres'));
   rig.add(c, grip, hand);
-  const w = { c, line, src: null, turned: false, pressed: false };
+  const w = { c, line, src: null, turned: false, pressed: false, tuned: false };
   c.addEventListener('connected', (e) => { w.src = e.data; });
   c.addEventListener('disconnected', () => { w.src = null; w.line.visible = false; });
-  c.addEventListener('selectstart', () => { active = w; choose(aimFrom(w)); });
+  c.addEventListener('selectstart', () => { active = w; music.nudge(); choose(aimFrom(w)); });
   return w;
 });
 let active = wands[1];
@@ -159,6 +160,9 @@ function headsetFrame(dt) {
     const b = !!(g.buttons[5] && g.buttons[5].pressed);
     if (b && !w.pressed) toggleLights();
     w.pressed = b;
+    const a = !!(g.buttons[4] && g.buttons[4].pressed);
+    if (a && !w.tuned) music.toggle();
+    w.tuned = a;
   }
   watchHeight(dt);
   const moving = mx || mz;
@@ -177,7 +181,7 @@ const view = $('view'), keys = new Set(), ndc = new THREE.Vector2();
 let glideTo = null, drag = null;
 const KEYS = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
 const isOpen = () => $('start').hidden;
-addEventListener('keydown', (e) => { if (!isOpen() || e.ctrlKey || e.metaKey) return; if (KEYS[e.code] || /^(ArrowLeft|ArrowRight|KeyQ|KeyE)$/.test(e.code)) { keys.add(e.code); glideTo = null; e.preventDefault(); } else if (e.code === 'KeyL') toggleLights(); });
+addEventListener('keydown', (e) => { if (!isOpen() || e.ctrlKey || e.metaKey) return; if (KEYS[e.code] || /^(ArrowLeft|ArrowRight|KeyQ|KeyE)$/.test(e.code)) { keys.add(e.code); glideTo = null; e.preventDefault(); } else if (e.code === 'KeyL') toggleLights(); else if (e.code === 'KeyM') music.toggle(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 const aimScreen = (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); return aim(ray.ray.origin.clone(), ray.ray.direction.clone()); };
@@ -234,7 +238,7 @@ const notice = card(1.3, 0.5), guide = card(0.95, 1.19); let guideFor = 0;
 function ahead(m, dist, drop) { readHead(); const a = renderer.xr.isPresenting ? headYaw() : yaw; m.position.set(head.x - Math.sin(a) * dist, head.y - drop, head.z - Math.cos(a) * dist); m.rotation.set(0, a, 0); }
 function showCard(map) { if (notice.material.map) notice.material.map.dispose(); notice.material.map = map; notice.material.needsUpdate = true; ahead(notice, 2, 0.05); notice.userData.on = true; }
 function hideCard() { notice.userData.on = false; }
-function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn', 'Flick the right stick left or right.'], ['Taller or shorter', 'Flick the right stick up or down.'], ['Jump ahead', 'Point at the floor and pull the trigger, or pinch.'], ['See a painting', 'Point at it and pull the trigger.'], ['Change halls', 'Walk up to a door, or point at it and pull the trigger.'], ['Lights', 'Press B or Y.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
+function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn', 'Flick the right stick left or right.'], ['Taller or shorter', 'Flick the right stick up or down.'], ['Jump ahead', 'Point at the floor and pull the trigger, or pinch.'], ['See a painting', 'Point at it and pull the trigger.'], ['Change halls', 'Walk up to a door, or point at it and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
 function placeCards(dt) {
   if (guideFor > 0) { guideFor -= dt; if (walked > 1.2) guideFor = Math.min(guideFor, 0.5); if (!renderer.xr.isPresenting) guideFor = 0; }
   for (const [m, on] of [[notice, !!notice.userData.on], [guide, guideFor > 0]]) { m.material.opacity += ((on ? 1 : 0) - m.material.opacity) * Math.min(1, dt * 8); m.visible = m.material.opacity > 0.02; }
@@ -243,11 +247,13 @@ function placeCards(dt) {
 // ---------- Going in and out of the headset ----------
 let xrStart = 0;
 async function enterVR() {
+  music.begin();                                   // browsers only allow sound that starts from a press
   try {
     const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'], optionalFeatures: ['layers', 'hand-tracking'] });
     await renderer.xr.setSession(s);
     openDoors();
-  } catch (e) { $('note').textContent = 'The headset did not open VR (' + e.message + '). Close other VR apps and press the button again.'; $('note').hidden = false; }
+    s.addEventListener('visibilitychange', () => music.rest(s.visibilityState === 'hidden')); music.nudge();
+  } catch (e) { if (!isOpen()) music.leave(); $('note').textContent = 'The headset did not open VR (' + e.message + '). Close other VR apps and press the button again.'; $('note').hidden = false; }
 }
 renderer.xr.addEventListener('sessionstart', () => {
   readHead(); xrStart = 3; rig.userData.from = { x: head.x, z: head.z, yaw };
@@ -257,8 +263,9 @@ renderer.xr.addEventListener('sessionend', () => {
   readHead(); const x = head.x, z = head.z; yaw = headYaw(); pitch = 0;
   camera.position.set(0, EYE, 0); camera.rotation.set(0, 0, 0); camera.scale.set(1, 1, 1); rig.rotation.y = yaw; rig.position.set(x, 0, z);
   if (!walkable(x, z)) rig.position.set(HOME.x, 0, HOME.z);
-  veil.material.uniforms.uEdge.value = 0; marker.visible = false; resize();
+  veil.material.uniforms.uEdge.value = 0; marker.visible = false; resize(); music.rest(document.hidden);
 });
+document.addEventListener('visibilitychange', () => { if (!renderer.xr.isPresenting) music.rest(document.hidden); });
 async function checkVR() {
   let ok = false; try { ok = !!navigator.xr && await navigator.xr.isSessionSupported('immersive-vr'); } catch { /* blocked or missing */ }
   document.body.classList.toggle('vr', ok);
@@ -269,8 +276,10 @@ if (navigator.xr) navigator.xr.addEventListener('devicechange', checkVR);
 // ---------- Opening screen ----------
 function openDoors() { $('start').hidden = true; $('bar').hidden = false; curtain.time = 1.5; curtain.to = 0; }
 document.querySelectorAll('.enter-vr').forEach((b) => b.addEventListener('click', enterVR));
-$('walk').addEventListener('click', openDoors);
+$('walk').addEventListener('click', () => { music.begin(); openDoors(); });
 $('lights').addEventListener('click', () => { toggleLights(); $('lights').blur(); });
+$('music').addEventListener('click', () => { music.toggle(); $('music').blur(); });
+music.onChange((on) => { $('music').textContent = on ? 'Mute music' : 'Play music'; });
 
 const clock = new THREE.Clock();
 function frame() {
