@@ -25,8 +25,8 @@ export function board(heading, rows, foot) {
   const [c, x] = canvas(1024, 1280), w = c.width, h = c.height;
   x.fillStyle = '#efe6d6'; x.fillRect(0, 0, w, h);
   x.strokeStyle = '#8a7a60'; x.lineWidth = 4; x.strokeRect(24, 24, w - 48, h - 48);
-  x.fillStyle = '#2a221a'; x.font = '600 92px ' + SERIF; x.fillText(heading, 80, 150);
-  let y = 250;
+  x.fillStyle = '#2a221a'; x.font = '600 92px ' + SERIF; x.fillText(heading, 80, 135);
+  let y = 225;
   for (const [bold, plain] of rows) {
     x.fillStyle = '#7a2a1c'; x.font = '600 56px ' + SERIF; x.fillText(bold, 80, y); y += 56;
     x.fillStyle = '#2a221a'; x.font = '400 40px ' + SANS;
@@ -35,7 +35,7 @@ export function board(heading, rows, foot) {
       if (x.measureText(line + word).width > w - 160) { x.fillText(line, 80, y); y += 52; line = ''; }
       line += word + ' ';
     }
-    x.fillText(line, 80, y); y += 100;
+    x.fillText(line, 80, y); y += 88;
   }
   if (foot) { x.font = 'italic 500 44px ' + SERIF; x.fillText(foot, 80, h - 80); }
   return texture(c);

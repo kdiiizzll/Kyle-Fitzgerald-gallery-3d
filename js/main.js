@@ -69,6 +69,17 @@ function jump(x, z, face) {
   blink = { t: 0, act };
 }
 
+// ---------- Standing height in the headset ----------
+// Sitting down, or a headset whose floor is set wrong, would leave the visitor's eyes near the ground: lift them to standing height.
+const STAND = 1.7; let measured = 0, lift = 0, away = 0, taller = 0;
+try { taller = Math.max(-0.6, Math.min(0.6, Number(localStorage.getItem('gallery-taller')) || 0)); } catch { /* storage blocked */ }
+function setHeight() { measured = camera.position.y; lift = measured < STAND || measured > 2.15 ? STAND - measured : 0; away = 0; rig.position.y = lift + taller; }
+function changeHeight(d) { taller = Math.round(Math.max(-0.6, Math.min(0.6, taller + d)) * 10) / 10; rig.position.y = lift + taller; try { localStorage.setItem('gallery-taller', taller); } catch { /* storage blocked */ } }
+function watchHeight(dt) { // stood up or sat down since: measure again, behind a blink. A quick crouch is left alone.
+  const d = camera.position.y - measured, rose = d > 0.12 && lift > 0.05, sank = d < -0.3;
+  away = rose || sank ? away + dt : 0; if (away > (rose ? 1.2 : 3) && !blink) blink = { t: 0, act: setHeight };
+}
+
 let lightsOn = true;
 function toggleLights() {
   lightsOn = !lightsOn;
@@ -143,11 +154,13 @@ function headsetFrame(dt) {
     const x = g.axes[2] ?? g.axes[0] ?? 0, y = g.axes[3] ?? g.axes[1] ?? 0;
     if (w.src.handedness === 'left') { if (Math.hypot(x, y) > 0.15) { mx = x; mz = y; } }
     else if (Math.abs(x) > 0.6) { if (!w.turned) { turnBy(-Math.sign(x) * SNAP); w.turned = true; } }
-    else if (Math.abs(x) < 0.3) w.turned = false;
+    else if (Math.abs(y) > 0.75 && Math.abs(x) < 0.4) { if (!w.turned) { changeHeight(-Math.sign(y) * 0.1); w.turned = true; } }
+    else if (Math.abs(x) < 0.3 && Math.abs(y) < 0.3) w.turned = false;
     const b = !!(g.buttons[5] && g.buttons[5].pressed);
     if (b && !w.pressed) toggleLights();
     w.pressed = b;
   }
+  watchHeight(dt);
   const moving = mx || mz;
   if (moving) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), k = WALK * dt; step((mx * c + mz * s) * k, (mz * c - mx * s) * k); }
   if (moving) { walked += dt; throughDoor(); }
@@ -221,7 +234,7 @@ const notice = card(1.3, 0.5), guide = card(0.95, 1.19); let guideFor = 0;
 function ahead(m, dist, drop) { readHead(); const a = renderer.xr.isPresenting ? headYaw() : yaw; m.position.set(head.x - Math.sin(a) * dist, head.y - drop, head.z - Math.cos(a) * dist); m.rotation.set(0, a, 0); }
 function showCard(map) { if (notice.material.map) notice.material.map.dispose(); notice.material.map = map; notice.material.needsUpdate = true; ahead(notice, 2, 0.05); notice.userData.on = true; }
 function hideCard() { notice.userData.on = false; }
-function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn', 'Flick the right stick left or right.'], ['Jump ahead', 'Point at the floor and pull the trigger, or pinch.'], ['See a painting', 'Point at it and pull the trigger.'], ['Change halls', 'Walk up to a door, or point at it and pull the trigger.'], ['Lights', 'Press B or Y.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
+function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn', 'Flick the right stick left or right.'], ['Taller or shorter', 'Flick the right stick up or down.'], ['Jump ahead', 'Point at the floor and pull the trigger, or pinch.'], ['See a painting', 'Point at it and pull the trigger.'], ['Change halls', 'Walk up to a door, or point at it and pull the trigger.'], ['Lights', 'Press B or Y.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
 function placeCards(dt) {
   if (guideFor > 0) { guideFor -= dt; if (walked > 1.2) guideFor = Math.min(guideFor, 0.5); if (!renderer.xr.isPresenting) guideFor = 0; }
   for (const [m, on] of [[notice, !!notice.userData.on], [guide, guideFor > 0]]) { m.material.opacity += ((on ? 1 : 0) - m.material.opacity) * Math.min(1, dt * 8); m.visible = m.material.opacity > 0.02; }
@@ -264,7 +277,7 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), fade = veil.material.uniforms.uFade;
   if (renderer.xr.isPresenting) {
     if (xrStart > 0) { // first frames: put the head where the visitor was standing, facing the same way
-      if (--xrStart === 0) { const f = rig.userData.from; turnBy(f.yaw - headYaw()); placeHead(f.x, f.z); showGuide(); }
+      if (--xrStart === 0) { const f = rig.userData.from; setHeight(); turnBy(f.yaw - headYaw()); placeHead(f.x, f.z); showGuide(); }
     } else headsetFrame(dt);
   } else screenFrame(dt);
   curtain.now += Math.sign(curtain.to - curtain.now) * Math.min(Math.abs(curtain.to - curtain.now), dt / curtain.time); fade.value = curtain.now;
