@@ -2,7 +2,7 @@
 // only has to draw them: each part is one draw, with its light already stored in its points.
 import * as THREE from 'three';
 import { SKIES, DAYMAX, BARS, holes, limestone, sunShadows, freshen, isSky, dust } from './sky.js';
-import { glass, valley, birds } from './outside.js';
+import { glass, backdrop, valley, birds } from './outside.js';
 import { garden } from './garden.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -128,6 +128,9 @@ function reaching(m, pos, ix, S) {
   return inside.length ? { inside: new ix.constructor(inside), rest: new ix.constructor(rest) } : null;
 }
 
+// The panes of the windows are left out: the valley stands behind them for itself (see backdrop in outside.js). The glass of a roof stays.
+function above(m, pos, ix) { if (!isSky(m)) return ix; const keep = []; for (let t = 0; t < ix.length; t += 3) if (m.lo[1] + pos[ix[t] * 4 + 1] / 65535 * m.sz[1] >= 5) keep.push(ix[t], ix[t + 1], ix[t + 2]); return new ix.constructor(keep); }
+
 const files = new Map();
 const unzip = (r) => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 export function fetchHall(id, how = {}) {                       // also used to fetch the next hall ahead of time
@@ -148,7 +151,7 @@ export async function openHall(id, renderer, onProgress) {
   const urls = new Set(), wait = []; let got = 0; const tick = (p) => p.then((v) => { got++; step(0.25 + 0.7 * got / wait.length); return v; });
   info.mats.forEach((m) => { if (m.kind === 'art') urls.add('art/' + m.work + '.jpg'); if (m.map && !isSky(m) && !m.map.startsWith('agedstone')) urls.add('halls/' + m.map); }); const tex = {}, rel = {};
   urls.forEach((u) => wait.push(tick(picture(u, u.startsWith('art/'))).then((t) => { tex[u] = t; }))); new Set(info.mats.map((m) => m.relief).filter(Boolean)).forEach((u) => wait.push(tick(relief(renderer, 'halls/' + u)).then((t) => { rel[u] = t.texture; })));
-  const out = {}; for (const [k, make] of [['tHigh', () => relief(renderer, 'halls/outside-high.webp').then((t) => t.texture)], ...(id === 'entrance' ? [['tSide', () => relief(renderer, 'halls/outside-side.webp').then((t) => t.texture)], ['tLand', () => valley('halls/outside-land.webp')], ['sprigs', () => valley('halls/garden.webp')]] : [])]) wait.push(tick(make()).then((t) => { out[k] = t; }));      // what lies outside: see outside.js
+  const out = {}; for (const [k, make] of [['tHigh', () => relief(renderer, 'halls/outside-high.webp').then((t) => t.texture)], ...(id === 'entrance' ? [['tSide', () => relief(renderer, 'halls/outside-side.webp').then((t) => t.texture)], ['tLand', () => valley('halls/outside-lake.webp')], ['sprigs', () => valley('halls/garden.webp')], ['lawn', () => valley('halls/lawn.webp')], ['book', () => fetch('halls/garden.json').then((r) => { if (!r.ok) throw new Error('garden is missing'); return r.json(); })]] : [])]) wait.push(tick(make()).then((t) => { out[k] = t; }));      // what lies outside: see outside.js
   await Promise.all(wait);
 
   const open = (mat) => { const n = mat.clone(); n.uniforms = mat.uniforms; n.defines = Object.assign({ CUT: 1 }, mat.defines); n.fragmentShader = "varying vec3 vP;\n" + BARS + holes(id) + mat.fragmentShader.replace("varying vec3 vP, vN", "varying vec3 vN"); mats.push(n); return n; };
@@ -156,7 +159,7 @@ export async function openHall(id, renderer, onProgress) {
   for (const m of info.mats) {
     const n = m.n, w = new Uint16Array(bin, m.v, n * 12), s = new Int16Array(bin, m.v, n * 12), b = new Uint8Array(bin, m.v, n * 24), pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), uv = new Uint16Array(n * 2), li = new Uint16Array(n * 4), aux = new Uint8Array(n * 4);
     for (let i = 0, j = 0, k = 0; i < n; i++, j += 12, k += 24) { const f = i * 4, t = i * 2; pos[f] = w[j]; pos[f + 1] = w[j + 1]; pos[f + 2] = w[j + 2]; nor[t] = s[j + 4]; nor[t + 1] = s[j + 5]; uv[t] = w[j + 6]; uv[t + 1] = w[j + 7]; li[f] = w[j + 8]; li[f + 1] = w[j + 9]; li[f + 2] = w[j + 10]; aux[f] = b[k + 6]; aux[f + 1] = b[k + 7]; aux[f + 2] = b[k + 22]; aux[f + 3] = b[k + 23]; }
-    const at = { aPos: new THREE.BufferAttribute(pos, 4, true), aNor: new THREE.BufferAttribute(nor, 2, true), aUv: new THREE.BufferAttribute(uv, 2, true), aLight: new THREE.BufferAttribute(li, 4, true), aAux: new THREE.BufferAttribute(aux, 4, true), aDay: new THREE.BufferAttribute(new Uint8Array(day, from, n * 4), 4, true) }, ix = m.big ? new Uint32Array(bin, m.i, m.t) : new Uint16Array(bin, m.i, m.t);
+    const at = { aPos: new THREE.BufferAttribute(pos, 4, true), aNor: new THREE.BufferAttribute(nor, 2, true), aUv: new THREE.BufferAttribute(uv, 2, true), aLight: new THREE.BufferAttribute(li, 4, true), aAux: new THREE.BufferAttribute(aux, 4, true), aDay: new THREE.BufferAttribute(new Uint8Array(day, from, n * 4), 4, true) }, ix = above(m, pos, m.big ? new Uint32Array(bin, m.i, m.t) : new Uint16Array(bin, m.i, m.t));
     const map = m.kind === 'art' ? tex['art/' + m.work + '.jpg'] : m.map ? (m.map.startsWith('agedstone') ? limestone(renderer) : tex['halls/' + m.map] || null) : null, pane = isSky(m), soot = SOOT[m.age] || [[0.02, 0.013, 0.008], 0.6], D = {}; from += n * 4; if (pane) D.SKY = 1;
     if (map) D.MAP = 1; if (m.relief) D.RELIEF = 1; if (m.kind === 'glow') D.GLOWING = 1; if (m.raw) D.RAW = 1; if (m.two) D.TWO = 1; if (m.floor) D.FLOOR = 1; if (m.glowMap) D.GLOWMAP = 1; if (m.vein) D.VEIN = Math.round(m.vein * 100);
     const mat = new THREE.ShaderMaterial({ defines: D, vertexShader: VERT, fragmentShader: m.kind === 'art' ? ART : pane ? glass(S) : FRAG, side: m.two || !m.age ? THREE.DoubleSide : THREE.FrontSide, depthWrite: !pane, uniforms: Object.assign({}, shared, {
@@ -179,7 +182,7 @@ export async function openHall(id, renderer, onProgress) {
   const cube = new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), eye = V(...info.eye), cam = new THREE.CubeCamera(0.1, 80, cube); cam.position.copy(eye);
   function use() { shared.uEye.value.copy(eye); shared.uMin.value.set(-info.W / 2, 0, -info.L); shared.uMax.value.set(info.W / 2, info.H + 0.2, info.zF); Object.assign(shared.tHigh, { value: out.tHigh }); shared.tSide.value = out.tSide || null; shared.tLand.value = out.tLand || null; shared.tSun.value = shadows.map; shared.uSunAt.value.copy(shadows.matrix); shared.uSunDir.value.copy(S.dir); shared.uSun.value.set(...S.sun); shared.tFloor.value = ground; shared.uFloor.value.set(H.getFloat32(12, true), H.getFloat32(16, true), 1 / (fw * H.getFloat32(20, true)), 1 / (fh * H.getFloat32(20, true))); }
   // ---------- Daylight ----------
-  const shadows = sunShadows(renderer, id, info), ground = new THREE.DataTexture(new Uint8Array(day, from, fw * fh * 4), fw, fh); ground.magFilter = ground.minFilter = THREE.LinearFilter; ground.needsUpdate = true; let shaded = false; const motes = dust(S, info, shared); scene.add(motes); const flocks = birds(S, id, info, shared); scene.add(flocks); const yard = out.sprigs ? garden(S, out.sprigs, shared) : null; if (yard) scene.add(yard.group);
+  const shadows = sunShadows(renderer, id, info), ground = new THREE.DataTexture(new Uint8Array(day, from, fw * fh * 4), fw, fh); ground.magFilter = ground.minFilter = THREE.LinearFilter; ground.needsUpdate = true; let shaded = false; const motes = dust(S, info, shared); scene.add(motes); const flocks = birds(S, id, info, shared); scene.add(flocks); const yard = out.sprigs ? garden(S, { ...out, stones: limestone(renderer) }, shared) : null; if (yard) scene.add(yard.group); const far = out.tLand ? backdrop(S, shared) : null; if (far) scene.add(far);
   function shade(all) { shaded = true; shadows.draw(all); }                            // everything standing in the hall casts its shadow in the sun
   function reflect(all) {                             // drawn once, and again when the lights change
     use(); if (!shaded) shade(all); const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; const shine = shared.uShine.value; shared.uShine.value = 0; shared.uBoost.value = 2.4; shared.uRoom.value = null; motes.visible = flocks.visible = false; stood.forEach((o) => { o.visible = false; }); glows.forEach((g) => { g.visible = false; });
@@ -195,5 +198,5 @@ export async function openHall(id, renderer, onProgress) {
   function nearest(x, z) { if (walkable(x, z)) return { x, z }; let best = null, bd = 1e9; for (let c = 0; c < ok.length; c++) if (ok[c]) { const X = P.x0 + (c % P.w + 0.5) * P.S, Z = P.z0 + (Math.floor(c / P.w) + 0.5) * P.S, d = (X - x) ** 2 + (Z - z) ** 2; if (d < bd) { bd = d; best = { x: X, z: Z }; } } return best; }
   const block = (f) => { for (let c = 0; c < ok.length; c++) if (ok[c] && f(P.x0 + (c % P.w + 0.5) * P.S, P.z0 + (Math.floor(c / P.w) + 0.5) * P.S)) ok[c] = 0; };      // something has been stood here
   step(1);
-  return { id, info, scene, arts, doors, seats, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, shade, use, watch(camera) { if (yard) yard.watch(camera); }, close() { if (out.tLand) out.tLand.dispose(); if (yard) yard.close(); flocks.geometry.dispose(); flocks.material.dispose(); shadows.close(); ground.dispose(); motes.geometry.dispose(); motes.material.dispose(); geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
+  return { id, info, scene, arts, doors, seats, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, shade, use, watch(camera) { if (yard) yard.watch(camera); }, close() { if (out.tLand) out.tLand.dispose(); if (yard) yard.close(); if (far) { far.geometry.dispose(); far.material.dispose(); } flocks.geometry.dispose(); flocks.material.dispose(); shadows.close(); ground.dispose(); motes.geometry.dispose(); motes.material.dispose(); geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
 }

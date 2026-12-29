@@ -1,10 +1,10 @@
-// The world outside the glass: a valley with a lake and mountains, clouds that drift, and birds on the wing.
-// Valley and clouds were painted beforehand by tools/outside.html, so that a headset only has to move them.
+// The world outside the glass: Lake Como and its mountains, clouds that drift, and birds on the wing.
+// The lake is two photographs, one for each side of the hall, set by tools/lake.html. The clouds were painted beforehand by tools/outside.html, so that a headset only has to move them.
 import * as THREE from 'three';
 import { BARS, BAR, holes } from './sky.js';
 
 const D = Math.PI / 180, f = (v) => v.toFixed(4);
-export const LAND = { w: 3328, h: 2048, wide: 75 * D, low: -28 * D, high: 20 * D, max: 1.6 }, SIDE = { w: 3072, h: 1536, top: 48 * D };
+export const LAND = { w: 4096, h: 1536, wide: 90 * D, low: -16 * D, high: 17 * D }, SIDE = { w: 3072, h: 1536, top: 48 * D };
 // The bare sky in one direction, before any cloud
 export const AIR = `
 vec3 heaven(vec3 d, vec3 sun, vec3 zenith, vec3 horizon, vec3 glow) { float up = max(d.y, 0.0), to = max(dot(d, sun), 0.0), t2 = to * to, t8 = t2 * t2 * t2 * t2, t32 = t8 * t8 * t8 * t8; vec3 c = mix(horizon, zenith, sqrt(smoothstep(-0.03, 0.85, up))); return c + glow * (0.035 * t2 + 0.15 * t8 * (1.0 - 0.5 * up) + 0.35 * t32); }
@@ -13,10 +13,11 @@ const LINES = `
 float lines(vec2 p, vec2 a, vec2 b, vec2 n) { vec2 s = (b - a) / n, q = (p - a) / s, d = abs(q - floor(q + 0.5)) * s, w = max(fwidth(p), vec2(1e-4)); d = clamp((${BAR} - d) / w + 0.5, 0.0, 1.0) * min(vec2(1.0), 2.0 * ${BAR} / w); return max(d.x, d.y); }
 `;
 
-// ---------- The glass: everything is looked up by direction, so it lies far beyond the window ----------
+// ---------- Sky and valley: everything is looked up by direction, so it lies far beyond the walls ----------
+// around: for the backdrop that stands all round the Entrance Hall (see backdrop); without it, for the glass of a roof.
 // tHigh and tSide hold sunlight, skylight and thickness of the clouds, and (tHigh) thin streaks high above them.
-export function glass(S) {
-  const windows = S.holes.some((h) => h.x !== undefined), turn = Math.atan2(S.dir.z, S.dir.x), ct = f(Math.cos(turn)), st = f(Math.sin(turn)), vec = (a) => 'vec3(' + a.map(f).join(', ') + ')';
+export function glass(S, around = false) {
+  const turn = Math.atan2(S.dir.z, S.dir.x), ct = f(Math.cos(turn)), st = f(Math.sin(turn)), vec = (a) => 'vec3(' + a.map(f).join(', ') + ')';
   return `varying vec3 vP; uniform float uHouse, uTime; uniform sampler2D tHigh, tSide, tLand;
 ` + AIR + LINES + `
 const vec3 SUN = ${vec(S.dir.toArray())}, ZENITH = ${vec(S.zenith)}, HORIZON = ${vec(S.horizon)}, GLOW = ${vec(S.glow)}, BRIGHT = ${vec(S.bright)}, SHADE = ${vec(S.dark)};
@@ -24,32 +25,36 @@ float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.3
 vec3 stars(vec3 d) { vec3 a = abs(d); vec2 q = (a.y > a.x && a.y > a.z ? d.xz / a.y : a.x > a.z ? d.yz / a.x + 5.0 : d.xy / a.z + 9.0) * 46.0, i = floor(q), o = vec2(h(i), h(i + 7.0)) * 0.7 + 0.15; float k = h(i + 3.0), l = length(q - i - o); return mix(vec3(1.0, 0.8, 0.6), vec3(0.7, 0.85, 1.0), h(i + 5.0)) * smoothstep(0.075, 0.0, l) * smoothstep(0.55, 1.0, k) * (0.75 + 0.25 * sin(uTime * (1.0 + 2.0 * k) + k * 90.0)); }
 vec3 cloud(vec3 c, vec4 t, float far) { vec3 k = BRIGHT * t.x * t.x * 2.0 + SHADE * t.y * t.y; return mix(c * (1.0 - t.z) + k, c, far); }
 void main() {
-  vec3 d = normalize(vP - cameraPosition); float noon = clamp((uHouse - 0.12) / 0.88, 0.0, 1.0), up = max(d.y, 0.0), to = max(dot(d, SUN), 0.0);
+  vec3 d = normalize(vP${around ? '' : ' - cameraPosition'}); float noon = clamp((uHouse - 0.12) / 0.88, 0.0, 1.0), up = max(d.y, 0.0), to = max(dot(d, SUN), 0.0);
   vec3 bare = heaven(d, SUN, ZENITH, HORIZON, GLOW), c = bare + (vec3(1.0, 0.86, 0.66) * (9.0 * smoothstep(0.99965, 0.99995, to) + 1.6 * exp((to - 1.0) * 2600.0) + 0.34 * exp((to - 1.0) * 260.0))) * noon; vec3 night = noon < 0.95 ? stars(d) * 9.0 * (1.0 - noon) : vec3(0.0); float clear = 1.0;      // clear: how much of the sky no cloud or hill hides, for the stars
   vec2 p = mat2(${ct}, ${f(-Math.sin(turn))}, ${st}, ${ct}) * d.xz / (up + 0.16) * ${f(0.27 * S.scale)} + ${f(S.seed)}, w = vec2(uTime * ${f(S.drift || 0.0016)}, uTime * 0.0004);
   c = mix(c, BRIGHT * 0.85 + GLOW * 0.3 * to * to, texture2D(tHigh, p * 0.55 + w * 0.35).a * 0.55 * smoothstep(0.05, 0.4, up));
-` + (windows ? `
-  if (vP.y < 5.0) {                                    // the windows: clouds standing over the valley
+` + (around ? `
+  vec4 land = vec4(0.0); float height = atan(d.y, length(d.xz)), over = smoothstep(0.5, 0.8, height); vec3 sky = c;
+  if (over < 1.0) {                                    // clouds standing over the valley
     float side = d.x < 0.0 ? 1.0 : 0.0, a = atan(d.z, abs(d.x)), el = atan(d.y, length(d.xz)), v = clamp(el / ${f(SIDE.top)}, 0.004, 0.996); vec2 q = vec2(a / 3.14159265 + uTime * 0.001, (v + side) * 0.5); q.x += 0.0016 * sin(uTime * 0.05 + v * 26.0 + a * 9.0);
     vec4 t = texture2D(tSide, q) * step(0.0, el); c = cloud(c, t, 0.62 * (1.0 - smoothstep(0.0, 0.42, el))); clear = 1.0 - t.z; c += GLOW * t.z * (1.0 - t.z) * 1.6 * to * to * to * to;
-    vec2 g = vec2(a / ${f(2 * LAND.wide)} + 0.5, (clamp((el - ${f(LAND.low)}) / ${f(LAND.high - LAND.low)}, 0.002, 0.998) + side) * 0.5); vec4 land = texture2D(tLand, g); float wet = el < -0.02 ? smoothstep(0.75, 0.55, land.a) * step(0.3, land.a) : 0.0;
-    if (wet > 0.0) { vec2 r = d.xz / -d.y; g.y += wet * 0.0009 * sin(r.x * 3.0 + r.y * 7.0 + uTime * 1.3) * smoothstep(-0.02, -0.08, el); land = texture2D(tLand, g); }      // the lake stirs
-    vec3 k = land.rgb / max(land.a, 0.004); k *= k * ${f(LAND.max)}; 
-    if (wet > 0.0) { vec2 r = d.xz / -d.y * 5.0, i = floor(r); float s = h(i), z = max(0.0, sin(uTime * (0.8 + 1.7 * s) + s * 80.0)); vec2 e = fract(r) - 0.5; k += BRIGHT * 2.2 * wet * step(0.8, s) * pow(z, 14.0) * smoothstep(0.42, 0.0, length(e * vec2(1.0, 1.6))) * (0.25 + to * to); }
-    float solid = clamp(el < -0.02 ? land.a * 4.0 : land.a, 0.0, 1.0); c = mix(c, k, solid); clear *= (1.0 - solid) * smoothstep(0.0, 0.12, el);
-  } else {
+    vec2 g = vec2(clamp(a / ${f(2 * LAND.wide)} + 0.5, 0.003, 0.997), (clamp((el - ${f(LAND.low)}) / ${f(LAND.high - LAND.low)}, 0.002, 0.998) + side) * 0.5); land = texture2D(tLand, g); land.rgb /= max(land.a, 0.004); clear *= (1.0 - land.a) * smoothstep(0.0, 0.12, el);
+  }
+  if (over > 0.0) { vec3 low = c; float lowClear = clear; c = sky;
 ` : '  {') + `
     p += w; p += 0.009 * sin(p.yx * vec2(11.0, 9.0) + uTime * vec2(0.031, -0.024)) + 0.003 * sin(p.yx * vec2(31.0, 37.0) - uTime * vec2(0.05, 0.043)); vec4 t = texture2D(tHigh, p); float puff = texture2D(tHigh, p * 2.3 + w * 0.8, 3.5).z * 0.6 + texture2D(tHigh, p.yx * 4.1 - w, 2.5).z * 0.4; t.xy *= mix(1.0, 0.8 + 0.44 * puff, smoothstep(0.4, 1.0, t.z)); float wisp = texture2D(tHigh, p * 5.3 - w * 1.7, 0.5).z * 0.5 + texture2D(tHigh, p.yx * 9.7 + w * 2.3, 0.5).z * 0.5, thin = clamp(t.z - (1.0 - t.z) * wisp * 1.1, 0.0, 1.0); t.xy *= thin / max(t.z, 0.02); t.z = thin;      // edges fray and dissolve
      c = cloud(c, t, 0.75 * (1.0 - smoothstep(0.08, 0.5, up))); clear = 1.0 - t.z; c += GLOW * t.z * (1.0 - t.z) * 1.0 * to * to * to * to;      // overhead: billows that slowly change shape as they drift
-  }
+` + (around ? '    c = mix(low, c, over); clear = mix(lowClear, clear, over);\n' : '') + `  }
   c = mix(c * vec3(0.02, 0.03, 0.065), c, noon) + night * clear * clear * 0.14;
-` + S.holes.filter((h) => h.nx).map((h) => `  if (vP.z > ${f(h.a)} && vP.z < ${f(h.b)}) c = mix(c, vec3(0.05, 0.036, 0.02) * (0.15 + noon), lines(vP.xz, vec2(${f(-h.w)}, ${f(h.a)}), vec2(${f(h.w)}, ${f(h.b)}), vec2(${f(h.nx)}, ${f(h.nz)})));`).join('\n') + `
+` + (around ? [] : S.holes).filter((h) => h.nx).map((h) => `  if (vP.z > ${f(h.a)} && vP.z < ${f(h.b)}) c = mix(c, vec3(0.05, 0.036, 0.02) * (0.15 + noon), lines(vP.xz, vec2(${f(-h.w)}, ${f(h.a)}), vec2(${f(h.w)}, ${f(h.b)}), vec2(${f(h.nx)}, ${f(h.nz)})));`).join('\n') + `
   gl_FragColor = vec4(c, 1.0);
 #include <tonemapping_fragment>
-#include <colorspace_fragment>
+` + (around ? '  gl_FragColor.rgb = mix(gl_FragColor.rgb, pow(land.rgb, vec3(2.2)) * mix(vec3(0.012, 0.018, 0.04), vec3(1.0), noon), land.a);      // a photograph is shown as it is\n' : '') + `#include <colorspace_fragment>
 }`;
 }
-// The valley picture, unpacked away from the main thread. Its see-through part is the sky above the ridges.
+// Sky and valley all round the Entrance Hall, as far off as can be drawn. It does not hang in the windows, so it is still there for a visitor who leans
+// out through one, and nothing that stands before it is painted twice.
+export function backdrop(S, shared) {
+  const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, depthWrite: false, uniforms: { uHouse: shared.uHouse, uTime: shared.uTime, tHigh: shared.tHigh, tSide: shared.tSide, tLand: shared.tLand }, vertexShader: 'varying vec3 vP; void main() { vP = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = vec4(p.xy, p.w * 0.999999, p.w); }', fragmentShader: glass(S, true) });
+  const o = new THREE.Mesh(new THREE.IcosahedronGeometry(10, 3), m); o.frustumCulled = false; o.matrixAutoUpdate = false; o.renderOrder = 3.5; o.userData.noShadow = true; return o;
+}
+// A picture with see-through parts, unpacked away from the main thread.
 export async function valley(url) {
   const b = await new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' }).loadAsync(url), t = new THREE.Texture(b); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t;
 }
