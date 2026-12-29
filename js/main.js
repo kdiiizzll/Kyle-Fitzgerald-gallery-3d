@@ -9,11 +9,11 @@ import { makeLabels, READ } from './labels.js';
 import { hands, makeHand, gripWrist, graspBook, POSES, DISC } from './hands.js';
 import { makePalm } from './palm.js';
 import { makeCat } from './cat.js';
-import { makeFountain } from './fountain.js';
+import { makeFountain, AT as POOL } from './fountain.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const EYE = 1.65, WALK = 1.9, SNAP = Math.PI / 6;
+const EYE = 1.65, WALK = 1.9, SNAP = Math.PI / 6, TURN = 1.9;      // metres and radians a second
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -44,9 +44,19 @@ function turnBy(a) {
   readHead(); const x = head.x, z = head.z;
   yaw += a; rig.rotation.y = yaw; placeHead(x, z);
 }
+// Walking into the fountain carries one round it, by whichever side is nearer, and on
+const RIM = 2.55; let around = 0;
+function roundPool(x, z, dx, dz) {
+  if (!fountain || !fountain.here) return false; const X = x - POOL.x, Z = z - POOL.z, far = Math.hypot(X, Z), len = Math.hypot(dx, dz); if (far > RIM + 0.5) around = 0;
+  if (len < 1e-6 || far < 1.8 || dx * X + dz * Z >= 0 || Math.hypot(X + dx, Z + dz) >= RIM) return false;
+  const along = (X * dz - Z * dx) / far; if (!around || Math.abs(along) > len * 0.25) around = along < 0 ? -1 : 1;
+  const a = Math.atan2(Z, X) + around * Math.max(Math.abs(along), len * 0.65) / RIM, r = far < RIM ? Math.min(RIM, far + len) : Math.max(RIM, far - len), nx = POOL.x + Math.cos(a) * r, nz = POOL.z + Math.sin(a) * r;
+  if (!walkable(nx, nz)) return false; placeHead(nx, nz); return true;
+}
 function step(dx, dz) {
   // Walk, sliding along walls and easels instead of stopping dead.
   readHead(); const x = head.x, z = head.z;
+  if (roundPool(x, z, dx, dz)) return;
   if (!walkable(x, z)) {
     // Leaned or stepped through something in the real room: allow any move that leads back out.
     if (walkable(x + dx * 12, z + dz * 12) || inside(x + dx, z + dz)) placeHead(x + dx, z + dz);
@@ -326,17 +336,18 @@ function movePalm(dt) { // shown while an open, empty, bare hand is held up to b
   const other = wands.find((w) => w.side !== (palm.group.visible ? palm.side : who && who.side)), j = other && other.joints; palm.update(dt, who, camera.position, j ? j['index-finger-tip'].position : null, other);
 }
 let slow = 0, fine = false;
+let spin = 0;                                     // how fast the right stick is turning the visitor
 function headsetFrame(dt) {
   // If the headset cannot keep up, spend less on the edges of the view, where the eye does not look.
   slow = Math.max(0, slow + (dt > 0.0165 ? dt : -dt)); if (slow > 1.5) { slow = 0; renderer.xr.setFoveation(Math.min(1, (renderer.xr.getFoveation() || 0) + 0.3)); }
-  let mx = 0, mz = 0;
+  let mx = 0, mz = 0, turn = 0;
   for (const w of wands) settle(w, dt);
   for (const w of wands) {
     const g = w.bare ? { axes: [], buttons: [] } : w.src && w.src.gamepad; if (!w.bare) w.puck.visible = false;
     if (!g) continue; const air = w.bare ? feel(w, dt) : null;
     const x = air ? air.x : g.axes[2] ?? g.axes[0] ?? 0, y = air ? air.y : g.axes[3] ?? g.axes[1] ?? 0;
     if (w.side === 'left') { if (Math.hypot(x, y) > 0.15) { mx = x; mz = y; } }
-    else if (Math.abs(x) > 0.6) { if (!w.turned) { turnBy(-Math.sign(x) * SNAP); w.turned = true; } }
+    else if (Math.abs(x) > 0.15 && Math.abs(x) > Math.abs(y) * 0.6) turn = -Math.sign(x) * ((Math.min(1, Math.abs(x)) - 0.15) / 0.85) ** 1.4 * TURN;      // the further it is pushed, the faster
     else if (Math.abs(y) > 0.75 && Math.abs(x) < 0.4) { if (!w.turned) { changeHeight(-Math.sign(y) * 0.1); w.turned = true; } }
     else if (Math.abs(x) < 0.3 && Math.abs(y) < 0.3) w.turned = false;
     const b = !!(g.buttons[5] && g.buttons[5].pressed);
@@ -346,6 +357,7 @@ function headsetFrame(dt) {
     if (a && !w.tuned) toggleMusic();
     w.tuned = a;
   }
+  spin += (turn - spin) * Math.min(1, dt * 14); if (!turn && Math.abs(spin) < 0.01) spin = 0; if (spin) turnBy(spin * dt);      // eases in and out
   watchHeight(dt);
   const moving = mx || mz;
   if (moving && seat) { if (!blink) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), p = world.nearest(seat.x + (mx * c + mz * s) * 0.9, seat.z + (mz * c - mx * s) * 0.9); jump(p.x, p.z); } }
@@ -438,7 +450,7 @@ function ahead(m, dist, drop) { readHead(); const a = renderer.xr.isPresenting ?
 function showCard(map) { if (notice.material.map) notice.material.map.dispose(); notice.material.map = map; notice.material.needsUpdate = true; ahead(notice, 2, 0.05); notice.userData.on = true; }
 function hideCard() { notice.userData.on = false; }
 const GUIDES = {
-  wands: ['Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn, or change height', 'Flick the right stick sideways, or up and down.'], ['Jump ahead, or sit down', 'Point at the floor, a painting, its stand or a bench, and pull the trigger.'], ['Records and the Bible', 'In the Entrance Hall. Take them with a squeeze.'], ['Change halls', 'Walk up to a door, or point and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.'], ['Use your bare hands', 'Just put the controllers down.']]],
+  wands: ['Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn, or change height', 'Push the right stick sideways, or flick it up or down.'], ['Jump ahead, or sit down', 'Point at the floor, a painting, its stand or a bench, and pull the trigger.'], ['Records and the Bible', 'In the Entrance Hall. Take them with a squeeze.'], ['Change halls', 'Walk up to a door, or point and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.'], ['Use your bare hands', 'Just put the controllers down.']]],
   hands: ['With your bare hands', [['Go somewhere, or sit down', 'Point at it, then pinch finger and thumb together.'], ['Walk', 'Pinch with your left hand, hold, and push forward.'], ['Turn', 'Pinch with your right hand, hold, and pull sideways.'], ['Records and the Bible', 'Grab them. Swipe the pages with a finger. Turn your palm over to put the Bible back.'], ['Lights, music and height', 'Look into your open palm, then touch a button.'], ['Use the controllers', 'Just pick them up.']]]
 }, boards = {};
 function showGuide() { const kind = wands.some((w) => w.bare) ? 'hands' : 'wands'; met.add(kind); guide.material.map = boards[kind] ||= board(...GUIDES[kind]); guide.material.needsUpdate = true; ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }

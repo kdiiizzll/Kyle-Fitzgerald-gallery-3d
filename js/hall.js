@@ -118,16 +118,20 @@ function relief(renderer, url) {
 
 const files = new Map();
 const unzip = (r) => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-export function fetchHall(id) {                       // also used to fetch the next hall ahead of time
-  if (!files.has(id)) files.set(id, Promise.all([fetch('halls/' + id + '.json').then((r) => { if (!r.ok) throw new Error('hall ' + id + ' is missing'); return r.json(); }), fetch('halls/' + id + '.bin').then((r) => { if (!r.ok) throw new Error('hall ' + id + ' is missing'); return unzip(r); }), fetch('halls/' + id + '-day.bin').then((r) => { if (!r.ok) throw new Error('daylight ' + id + ' is missing'); return unzip(r); })]).catch((e) => { files.delete(id); throw e; }));
+export function fetchHall(id, how = {}) {                       // also used to fetch the next hall ahead of time
+  if (!files.has(id)) files.set(id, Promise.all([fetch('halls/' + id + '.json', how).then((r) => { if (!r.ok) throw new Error('hall ' + id + ' is missing'); return r.json(); }), fetch('halls/' + id + '.bin', how).then((r) => { if (!r.ok) throw new Error('hall ' + id + ' is missing'); return unzip(r); }), fetch('halls/' + id + '-day.bin', how).then((r) => { if (!r.ok) throw new Error('daylight ' + id + ' is missing'); return unzip(r); })]).catch((e) => { files.delete(id); throw e; }));
   return files.get(id);
 }
+// Just after a hall has changed, a browser may still hold some of its old files, which do not fit the new ones. Then all three are fetched afresh.
+const drawn = (m) => !(m.map && Math.abs(m.sz[1] - 0.17) < 0.002);      // all but the first, flat nameplates: labels.js makes better ones
+const fit = ([info, bin, day]) => new DataView(day).getUint32(0, true) === info.mats.filter(drawn).reduce((a, m) => a + m.n, 0) && info.mats.every((m) => m.v + m.n * 24 <= bin.byteLength && m.i + m.t * (m.big ? 4 : 2) <= bin.byteLength);
+async function freshHall(id) { const got = await fetchHall(id).catch(() => null); if (got && fit(got)) return got; files.delete(id); return fetchHall(id, { cache: 'reload' }); }
 const haloMap = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,205,120,0.9)'); r.addColorStop(0.18, 'rgba(255,170,80,0.34)'); r.addColorStop(1, 'rgba(255,140,50,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 
 const BENCHES = { gospel: [[-1.5, -11], [1.5, -11]], judgement: [[0, -7], [0, -15]], salon: [[0, -7], [0, -15]] };
 export async function openHall(id, renderer, onProgress) {
   const step = (f) => onProgress && onProgress(f); step(0.02);
-  const [info, bin, day] = await fetchHall(id); step(0.25); info.mats = info.mats.filter((m) => !(m.map && Math.abs(m.sz[1] - 0.17) < 0.002));      // the first, flat nameplates: labels.js makes better ones
+  const [info, bin, day] = await freshHall(id); step(0.25); info.mats = info.mats.filter(drawn);
   info.mats.forEach(freshen); const H = new DataView(day), points = H.getUint32(0, true), fw = H.getUint32(4, true), fh = H.getUint32(8, true), S = SKIES[id]; let from = 32; if (points !== info.mats.reduce((a, m) => a + m.n, 0)) throw new Error('daylight ' + id + ' does not fit the hall: run tools/daylight.html');
   const urls = new Set(), wait = []; let got = 0; const tick = (p) => p.then((v) => { got++; step(0.25 + 0.7 * got / wait.length); return v; });
   info.mats.forEach((m) => { if (m.kind === 'art') urls.add('art/' + m.work + '.jpg'); if (m.map && !isSky(m) && !m.map.startsWith('agedstone')) urls.add('halls/' + m.map); }); const tex = {}, rel = {};
