@@ -14,7 +14,7 @@ function settle(secs) {
 }
 export const music = {
   player,
-  get on() { return wanted; }, get here() { return inHalls; },
+  get on() { return wanted; }, get here() { return inHalls; }, get resting() { return resting; },
   begin() { inHalls = true; player.preload = 'auto'; settle(2.5); },
   leave() { inHalls = false; settle(); },
   toggle(to = !wanted) { if (to === wanted) return; wanted = to; try { localStorage.setItem(KEY, wanted ? 'on' : 'off'); } catch { /* storage blocked */ } told.forEach((f) => f(wanted)); },

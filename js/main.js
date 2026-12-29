@@ -9,6 +9,7 @@ import { makeLabels, READ } from './labels.js';
 import { hands, makeHand, gripWrist, graspBook, POSES, DISC } from './hands.js';
 import { makePalm } from './palm.js';
 import { makeCat } from './cat.js';
+import { makeFountain } from './fountain.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -26,7 +27,7 @@ const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 90);
 const rig = new THREE.Group();                   // the visitor: feet on the floor, camera inside
 rig.add(camera); scene.add(rig);
 const soft = new THREE.HemisphereLight(0xfff0d8, 0x4a3520, 1); scene.add(soft);      // only for the hands, the controllers and the record player: the halls carry their own light
-let yaw = 0, pitch = 0, world = null, gram = null, bible = null, labels = null, cat = null, over = null;      // gram: the record player; over: the record under the mouse
+let yaw = 0, pitch = 0, world = null, gram = null, bible = null, labels = null, cat = null, fountain = null, over = null;      // gram: the record player; over: the record under the mouse
 const HOME = { x: 0, z: 3.3 }, walkable = (x, z) => !!world && world.walkable(x, z), inside = (x, z) => !world || world.inside(x, z);
 rig.position.set(HOME.x, 0, HOME.z);
 camera.position.y = EYE;
@@ -408,13 +409,13 @@ function screenFrame(dt) {
 // ---------- Going from hall to hall ----------
 const curtain = { now: 1, to: 1, time: 0.35 }; let busy = false, walked = 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const props = () => (gram ? [gram.group, bible.stand, bible.book, labels.group, cat && cat.group].filter((o) => o).filter((o) => o.visible && o.parent === scene) : []);
+const props = () => (gram ? [gram.group, bible.stand, bible.book, labels.group, cat && cat.group, fountain && fountain.group].filter((o) => o).filter((o) => o.visible && o.parent === scene) : []);
 function redraw() { const v = veil.visible, m = marker.visible, c = cards.visible; veil.visible = marker.visible = cards.visible = false; wands.forEach((w) => { w.line.visible = false; }); rig.visible = false; const away = props(); for (const o of away) o.visible = false; world.reflect(scene); for (const o of away) o.visible = true; rig.visible = true; veil.visible = v; marker.visible = m; cards.visible = c; }
 async function load(id, onProgress) {
-  const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel), cat || makeCat(shared).then((c) => { cat = c; scene.add(c.group); }).catch((e) => console.error('cat', e))]), old = world;
+  const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel), cat || makeCat(shared).then((c) => { cat = c; scene.add(c.group); }).catch((e) => console.error('cat', e)), fountain || makeFountain(shared).then((f) => { fountain = f; scene.add(f.group); }).catch((e) => console.error('fountain', e))]), old = world;
   const tags = await makeLabels(next, renderer); if (old) { scene.remove(old.scene); old.close(); }
   if (labels) { scene.remove(labels.group); labels.close(); }
-  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); if (cat) cat.place(world, shared.uHouse.value); rig.visible = false; world.shade(scene); rig.visible = true;
+  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); if (cat) cat.place(world, shared.uHouse.value); if (fountain) fountain.place(world, shared.uHouse.value); rig.visible = false; world.shade(scene); rig.visible = true;
   world.info.doors.forEach((d) => { if (d.to !== id) fetchHall(d.to).catch(() => {}); });      // have the next halls ready
 }
 async function enter(id, from) {
@@ -504,6 +505,7 @@ function frame() {
   const house = shared.uHouse;
   if (world && house.value !== want) { house.value += (want - house.value) * Math.min(1, dt * 4); if (Math.abs(house.value - want) < 0.01) { house.value = want; redraw(); } world.glows.forEach((g) => { g.material.opacity = g.userData.a * (0.25 + 0.75 * house.value); }); }
   soft.intensity = 1 * (0.2 + 0.8 * house.value); if (gram) { hands.lit(world.room, 0.25 + 0.75 * house.value); gram.update(dt, house.value, hot, readHead()); bible.update(dt, house.value); labels.light(house.value); }
+  if (fountain) fountain.update(dt, house.value, readHead(), renderer.xr.isPresenting ? headYaw() : yaw);
   if (cat && cat.update(dt, house.value, readHead(), renderer.xr.isPresenting ? headYaw() : yaw, seat, strokers(), renderer.xr.isPresenting)) strokers.felt();
   veil.visible = fade.value > 0.001 || veil.material.uniforms.uEdge.value > 0.01;
   placeCards(dt);

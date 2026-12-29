@@ -25,6 +25,12 @@ varying vec3 vP, vN, vE, vD; varying vec2 vUv; varying vec2 vAge; varying vec4 v
 uniform vec3 uSun, uSunDir; uniform float uLamp, uDaylight, uWas; uniform highp sampler2DShadow tSun; uniform sampler2D tFloor; uniform vec4 uFloor;
 uniform vec3 uColor, uGlow, uSoot, uEye, uMin, uMax; uniform vec4 uPolish; uniform float uHouse, uShine, uBump, uGrime, uBoost;
 uniform sampler2D tMap, tRelief; uniform samplerCube uRoom;
+#ifdef VEIN
+// White marble: soft clouds, with thin grey veins that wander and fade
+float h31(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float vs(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 marble(vec3 c) { vec3 p = vP * 2.1 + 31.0; float a = vs(p), b = vs(p * 2.3 + 7.0), d = vs(p * 6.1 + 3.0), w = a * 0.56 + b * 0.3 + d * 0.14, v = abs(w - 0.5), far = clamp(length(fwidth(vP)) * 60.0, 0.0, 1.0); float thin = (1.0 - smoothstep(0.0, mix(0.012, 0.04, far), v)) * smoothstep(0.35, 0.65, b) * mix(1.0, 0.4, far), haze = 1.0 - smoothstep(0.0, 0.13, v); return c * (0.93 + 0.12 * d) * mix(vec3(1.0), vec3(0.56, 0.58, 0.62), clamp(thin * 0.75 + haze * 0.2, 0.0, 1.0) * float(VEIN) * 0.01); }
+#endif
 vec3 room(vec3 r, float lod) {                       // the hall itself, seen in the polish, lined up with the real walls
   vec3 a = (uMax - vP) / r, b = (uMin - vP) / r, m = max(a, b); float t = max(0.0, min(m.x, min(m.y, m.z)));
   return textureLod(uRoom, vP + r * t - uEye, lod).rgb * (uHouse + 0.03) / (uWas + 0.03);      // fades along with the lights until it is drawn again
@@ -36,6 +42,9 @@ void main() {
   vec3 base = uColor;
   #ifdef MAP
     base *= texture2D(tMap, vUv).rgb;
+  #endif
+  #ifdef VEIN
+    base = marble(base);
   #endif
   #ifdef GLOWING
     gl_FragColor = vec4(base * uBoost, 1.0);
@@ -126,20 +135,20 @@ export async function openHall(id, renderer, onProgress) {
   const out = {}; for (const [k, make] of [['tHigh', () => relief(renderer, 'halls/outside-high.webp').then((t) => t.texture)], ...(id === 'entrance' ? [['tSide', () => relief(renderer, 'halls/outside-side.webp').then((t) => t.texture)], ['tLand', () => valley('halls/outside-land.webp')]] : [])]) wait.push(tick(make()).then((t) => { out[k] = t; }));      // what lies outside: see outside.js
   await Promise.all(wait);
 
-  const scene = new THREE.Group(), mats = [], geos = [], arts = [], doors = [];
+  const scene = new THREE.Group(), mats = [], geos = [], stood = [], arts = [], doors = [];
   for (const m of info.mats) {
     const n = m.n, w = new Uint16Array(bin, m.v, n * 12), s = new Int16Array(bin, m.v, n * 12), b = new Uint8Array(bin, m.v, n * 24), pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), uv = new Uint16Array(n * 2), li = new Uint16Array(n * 4), aux = new Uint8Array(n * 4);
     for (let i = 0, j = 0, k = 0; i < n; i++, j += 12, k += 24) { const f = i * 4, t = i * 2; pos[f] = w[j]; pos[f + 1] = w[j + 1]; pos[f + 2] = w[j + 2]; nor[t] = s[j + 4]; nor[t + 1] = s[j + 5]; uv[t] = w[j + 6]; uv[t + 1] = w[j + 7]; li[f] = w[j + 8]; li[f + 1] = w[j + 9]; li[f + 2] = w[j + 10]; aux[f] = b[k + 6]; aux[f + 1] = b[k + 7]; aux[f + 2] = b[k + 22]; aux[f + 3] = b[k + 23]; }
     const at = { aPos: new THREE.BufferAttribute(pos, 4, true), aNor: new THREE.BufferAttribute(nor, 2, true), aUv: new THREE.BufferAttribute(uv, 2, true), aLight: new THREE.BufferAttribute(li, 4, true), aAux: new THREE.BufferAttribute(aux, 4, true), aDay: new THREE.BufferAttribute(new Uint8Array(day, from, n * 4), 4, true) }, ix = m.big ? new Uint32Array(bin, m.i, m.t) : new Uint16Array(bin, m.i, m.t);
     const map = m.kind === 'art' ? tex['art/' + m.work + '.jpg'] : m.map ? (m.map.startsWith('agedstone') ? limestone(renderer) : tex['halls/' + m.map] || null) : null, pane = isSky(m), soot = SOOT[m.age] || [[0.02, 0.013, 0.008], 0.6], D = {}; from += n * 4; if (pane) D.SKY = 1;
-    if (map) D.MAP = 1; if (m.relief) D.RELIEF = 1; if (m.kind === 'glow') D.GLOWING = 1; if (m.raw) D.RAW = 1; if (m.two) D.TWO = 1; if (m.floor) D.FLOOR = 1; if (m.glowMap) D.GLOWMAP = 1;
+    if (map) D.MAP = 1; if (m.relief) D.RELIEF = 1; if (m.kind === 'glow') D.GLOWING = 1; if (m.raw) D.RAW = 1; if (m.two) D.TWO = 1; if (m.floor) D.FLOOR = 1; if (m.glowMap) D.GLOWMAP = 1; if (m.vein) D.VEIN = Math.round(m.vein * 100);
     const mat = new THREE.ShaderMaterial({ defines: D, vertexShader: VERT, fragmentShader: m.kind === 'art' ? ART : pane ? glass(S) : FRAG, side: m.two || !m.age ? THREE.DoubleSide : THREE.FrontSide, uniforms: Object.assign({}, shared, {
       uLo: { value: V(...m.lo) }, uSize: { value: V(...m.sz) }, uUv: { value: new THREE.Vector4(m.ul[0], m.ul[1], m.us[0], m.us[1]) }, tMap: { value: map }, tRelief: { value: m.relief ? rel[m.relief] : null }, uColor: { value: V(...(m.color || [1, 1, 1])) }, uGlow: { value: V(...(m.glow || [0, 0, 0])) },
       uPolish: { value: new THREE.Vector4(m.rough, m.metal, m.env, id === 'entrance' ? 0.6 : 0.75) }, uBump: { value: m.bump || 1 }, uSoot: { value: V(...soot[0]) }, uGrime: { value: soot[1] } }) });
     mats.push(mat);
     for (const c of m.cut || [[0, m.t, ...m.lo.map((v, k) => v + m.sz[k] / 2), Math.hypot(...m.sz) / 2]]) {
       const g = new THREE.BufferGeometry(); for (const k in at) g.setAttribute(k, at[k]); g.setAttribute('position', at.aPos); g.setIndex(new THREE.BufferAttribute(ix.subarray(c[0], c[0] + c[1]), 1)); g.boundingSphere = new THREE.Sphere(V(c[2], c[3], c[4]), c[5]);
-      const mesh = new THREE.Mesh(g, mat); mesh.matrixAutoUpdate = false; mesh.renderOrder = m.floor ? 2 : m.glowMap ? 3 : m.age ? 0 : 1; mesh.userData.floor = !!m.floor; geos.push(g); scene.add(mesh);
+      const mesh = new THREE.Mesh(g, mat); mesh.matrixAutoUpdate = false; mesh.renderOrder = m.floor ? 2 : m.glowMap ? 3 : m.age ? 0 : 1; mesh.userData.floor = !!m.floor; if (m.prop) stood.push(mesh); geos.push(g); scene.add(mesh);
     }
   }
   const hit = new THREE.MeshBasicMaterial({ visible: false }), pane = (w, h, x, y, z, nx, nz) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), hit); o.position.set(x + nx * 0.06, y, z + nz * 0.06); o.rotation.y = Math.atan2(nx, nz); scene.add(o); geos.push(o.geometry); return o; };
@@ -156,8 +165,8 @@ export async function openHall(id, renderer, onProgress) {
   const shadows = sunShadows(renderer, id, info), ground = new THREE.DataTexture(new Uint8Array(day, from, fw * fh * 4), fw, fh); ground.magFilter = ground.minFilter = THREE.LinearFilter; ground.needsUpdate = true; let shaded = false; const motes = dust(S, info, shared); scene.add(motes); const flocks = birds(S, id, info, shared); scene.add(flocks);
   function shade(all) { shaded = true; shadows.draw(all); }                            // everything standing in the hall casts its shadow in the sun
   function reflect(all) {                             // drawn once, and again when the lights change
-    use(); if (!shaded) shade(all); const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; const shine = shared.uShine.value; shared.uShine.value = 0; shared.uBoost.value = 2.4; shared.uRoom.value = null; motes.visible = flocks.visible = false; glows.forEach((g) => { g.visible = false; });
-    cam.update(renderer, all); shared.uWas.value = shared.uHouse.value; motes.visible = flocks.visible = true; glows.forEach((g) => { g.visible = true; }); shared.uBoost.value = 1; shared.uShine.value = 1; shared.uRoom.value = cube.texture; renderer.xr.enabled = xr; renderer.toneMapping = tone;
+    use(); if (!shaded) shade(all); const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; const shine = shared.uShine.value; shared.uShine.value = 0; shared.uBoost.value = 2.4; shared.uRoom.value = null; motes.visible = flocks.visible = false; stood.forEach((o) => { o.visible = false; }); glows.forEach((g) => { g.visible = false; });
+    cam.update(renderer, all); shared.uWas.value = shared.uHouse.value; motes.visible = flocks.visible = true; stood.forEach((o) => { o.visible = true; }); glows.forEach((g) => { g.visible = true; }); shared.uBoost.value = 1; shared.uShine.value = 1; shared.uRoom.value = cube.texture; renderer.xr.enabled = xr; renderer.toneMapping = tone;
   }
 
   // ---------- Where there is floor to stand on ----------
