@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><title>Trace the daylight</title>
+<!-- Works out how daylight from the windows spreads through a hall and saves halls/<id>-day.bin.
+     Run it again after changing a hall's shapes, colours or sun (js/sky.js). It needs a local server that accepts PUT to /halls/<id>-day.bin. -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
+<pre id="log"></pre>
+<script type="module">
+import { SKIES, freshen, isSky, DAYMAX } from '../js/sky.js';
+const say = (s) => { console.log(s); document.getElementById('log').textContent += s + '\n'; }, STONE = [0.5, 0.442, 0.35];
+const EXTRA = `
+let skyTri, sunDir, sunCol, sunHoles;
+function more(d) { skyTri = d.skyTri; sunDir = d.sunDir; sunCol = d.sunCol; return { out: 1 }; }
+function sunAt(x, y, z) { return trace(x, y, z, sunDir[0], sunDir[1], sunDir[2], 60, false) && skyTri[order[hI]] === 1; }
+function portal(d) { // sky seen directly, sampled evenly over every pane, and how open the nearest half metre is
+  const { p, n, pts, sky } = d, c = p.length / 3, o = new Float32Array(c * 4), O = 0.006, D = dirs(40);
+  for (let i = 0; i < c; i++) { const nx = n[i * 3], ny = n[i * 3 + 1], nz = n[i * 3 + 2], x = p[i * 3] + nx * O, y = p[i * 3 + 1] + ny * O, z = p[i * 3 + 2] + nz * O; let e = 0;
+    for (let s = 0; s < pts.length; s += 7) { let dx = pts[s] - x, dy = pts[s + 1] - y, dz = pts[s + 2] - z; const r2 = dx * dx + dy * dy + dz * dz, r = Math.sqrt(r2); dx /= r; dy /= r; dz /= r; const a = nx * dx + ny * dy + nz * dz, b = -(pts[s + 3] * dx + pts[s + 4] * dy + pts[s + 5] * dz); if (a <= 0.001 || b <= 0.001) continue; const k = a * b * pts[s + 6] / (Math.PI * Math.max(r2, 0.12)); if (k < 1e-5) continue; if (!trace(x, y, z, dx, dy, dz, r - 0.03, true)) e += k; }
+    frame(nx, ny, nz); let open = 0; for (let s = 0; s < 40; s++) { const a = D[s * 3], b = D[s * 3 + 1], h = D[s * 3 + 2]; open += trace(x, y, z, T0 * a + B0 * b + nx * h, T1 * a + B1 * b + ny * h, T2 * a + B2 * b + nz * h, 0.5, false) ? Math.pow(hT / 0.5, 0.7) : 1; }
+    o[i * 4] = e * sky[0]; o[i * 4 + 1] = e * sky[1]; o[i * 4 + 2] = e * sky[2]; o[i * 4 + 3] = open / 40; }
+  return { out: o, move: [o.buffer] };
+}
+function bounce(d) { // light coming back off everything else, sunlit patches included
+  const { p, n, rays } = d, c = p.length / 3, o = new Float32Array(c * 3), D = dirs(rays), O = 0.006;
+  for (let i = 0; i < c; i++) { const nx = n[i * 3], ny = n[i * 3 + 1], nz = n[i * 3 + 2], x = p[i * 3] + nx * O, y = p[i * 3 + 1] + ny * O, z = p[i * 3 + 2] + nz * O; let r = 0, g = 0, b = 0, back = 0;
+    for (let s = 0; s < rays; s++) { frame(nx, ny, nz); const a = D[s * 3], e = D[s * 3 + 1], h = D[s * 3 + 2], dx = T0 * a + B0 * e + nx * h, dy = T1 * a + B1 * e + ny * h, dz = T2 * a + B2 * e + nz * h; if (!trace(x, y, z, dx, dy, dz, 60, false)) continue; if (hB) { back++; continue; }
+      const i0 = hI, t = order[i0], w1 = hU, w2 = hV, w0 = 1 - w1 - w2, T = hT, q = t * 3, v0 = I[q] * 3, v1 = I[q + 1] * 3, v2 = I[q + 2] * 3; if (skyTri[t]) continue; let l0 = E[v0] * w0 + E[v1] * w1 + E[v2] * w2, l1 = E[v0 + 1] * w0 + E[v1 + 1] * w1 + E[v2 + 1] * w2, l2 = E[v0 + 2] * w0 + E[v1 + 2] * w1 + E[v2 + 2] * w2;
+      const k = i0 * 9; let gx = P[k + 4] * P[k + 8] - P[k + 5] * P[k + 7], gy = P[k + 5] * P[k + 6] - P[k + 3] * P[k + 8], gz = P[k + 3] * P[k + 7] - P[k + 4] * P[k + 6]; const m = Math.hypot(gx, gy, gz) || 1; if (gx * dx + gy * dy + gz * dz > 0) { gx = -gx; gy = -gy; gz = -gz; } gx /= m; gy /= m; gz /= m; const u = gx * sunDir[0] + gy * sunDir[1] + gz * sunDir[2];
+      if (u > 0.02 && sunAt(x + dx * T + gx * 0.01, y + dy * T + gy * 0.01, z + dz * T + gz * 0.01)) { l0 += u * sunCol[0]; l1 += u * sunCol[1]; l2 += u * sunCol[2]; }
+      r += alb[q] * l0; g += alb[q + 1] * l1; b += alb[q + 2] * l2; }
+    const k = 1 / Math.max(rays * 0.25, rays - back); o[i * 3] = r * k; o[i * 3 + 1] = g * k; o[i * 3 + 2] = b * k; }
+  return { out: o, move: [o.buffer] };
+}`;
+const src = (await (await fetch('tracer.js')).text()).replace('({ build, scene, direct, gather, light })', '({ build, scene, direct, gather, light, more, portal, bounce })') + EXTRA, url = URL.createObjectURL(new Blob([src]));
+const crew = Array.from({ length: Math.max(2, (navigator.hardwareConcurrency || 4) - 2) }, () => new Worker(url)), ask = (w, m) => new Promise((ok, no) => { w.onmessage = (e) => ok(e.data); w.onerror = (e) => no(new Error(e.message)); w.postMessage(m); }), all = (m) => Promise.all(crew.map((w) => ask(w, m)));
+async function share(op, p, n, width, extra) { const c = p.length / 3, out = new Float32Array(c * width); let at = 0; await Promise.all(crew.map(async (w) => { while (at < c) { const a = at, b = at = Math.min(c, at + 1500); out.set(await ask(w, { op, p: p.slice(a * 3, b * 3), n: n.slice(a * 3, b * 3), ...extra }), a * width); } })); return out; }
+async function tone(u) { const im = await createImageBitmap(await (await fetch(u)).blob()), c = new OffscreenCanvas(16, 16), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data, o = [0, 0, 0]; for (let i = 0; i < 1024; i += 4) for (let k = 0; k < 3; k++) o[k] += Math.pow(d[i + k] / 255, 2.2) / 256; return o; }
+const unfold = (x, y) => { x /= 32767; y /= 32767; let z = 1 - Math.abs(x) - Math.abs(y); if (z < 0) { const a = (1 - Math.abs(y)) * (x < 0 ? -1 : 1), b = (1 - Math.abs(x)) * (y < 0 ? -1 : 1); x = a; y = b; } const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };
+
+window.trace = async (id) => {
+  const t0 = performance.now(), S = SKIES[id], j = await (await fetch('../halls/' + id + '.json')).json(), bin = await new Response((await fetch('../halls/' + id + '.bin')).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const mats = j.mats.filter((m) => !(m.map && Math.abs(m.sz[1] - 0.17) < 0.002)).map(freshen), total = mats.reduce((a, m) => a + m.n, 0);      // the same parts, in the same order, as hall.js draws
+  const P = [], N = [], keys = new Map(), id2 = new Uint32Array(total), idx = [], cast = [], alb = [], sky = []; let base = 0;
+  for (const m of mats) { const W = new Uint16Array(bin, m.v, m.n * 12), Q = new Int16Array(bin, m.v, m.n * 12), I = m.big ? new Uint32Array(bin, m.i, m.t) : new Uint16Array(bin, m.i, m.t), out = isSky(m), glow = m.kind === 'glow' && !out; let a = m.kind === 'art' ? await tone('../art/' + m.work + '.jpg') : (m.map || '').startsWith('agedstone') ? STONE : m.map ? await tone('../halls/' + m.map) : [1, 1, 1]; a = a.map((v, k) => Math.min(0.85, v * (m.color ? m.color[k] : 1)) * (1 - 0.25 * (m.metal || 0)));
+    for (let i = 0; i < m.n; i++) { const w = i * 12, p = [0, 1, 2].map((k) => m.lo[k] + W[w + k] / 65535 * m.sz[k]), q = unfold(Q[w + 4], Q[w + 5]), k = p.map((v) => Math.round(v * 800)).join() + '|' + q.map((v) => Math.round(v * 12)).join(); let e = keys.get(k); if (e === undefined) { keys.set(k, e = P.length / 3); P.push(...p); N.push(...q); } id2[base + i] = e; }
+    for (let t = 0; t < I.length; t += 3) { idx.push(id2[base + I[t]], id2[base + I[t + 1]], id2[base + I[t + 2]]); cast.push((out || glow ? 0 : 1) | (m.two || !m.age ? 2 : 0)); alb.push(...a); sky.push(out ? 1 : 0); } base += m.n; }
+  const pos = new Float32Array(P), nor = new Float32Array(N), index = new Uint32Array(idx); say(`${id}: ${total} points, ${pos.length / 3} different, ${index.length / 3} triangles`);
+  const tree = await ask(crew[0], { op: 'build', pos, idx: index }); await all({ op: 'scene', ...tree, pos, idx: index, alb: new Float32Array(alb), emi: new Float32Array(alb.length), cast: new Uint8Array(cast), lights: [] }); await all({ op: 'more', skyTri: new Uint8Array(sky), sunDir: S.dir.toArray(), sunCol: S.sun });
+  const pts = []; for (const h of S.holes) { // points spread evenly over each pane, with the area each one stands for
+    if (h.x !== undefined) { const nz = 6, ny = 9, all = []; for (let a = 0; a < nz; a++) for (let b = 0; b < ny; b++) { const z = (a + 0.5) / nz * 2 - 1, y = h.y0 + (b + 0.5) / ny * (h.y1 - h.y0), cy = h.y1 - h.w; if (y > cy && Math.hypot(z * h.w, y - cy) > h.w) continue; all.push([h.x * 0.996, y, h.z + z * h.w]); } for (const q of all) pts.push(...q, -Math.sign(h.x), 0, 0, 2 * h.w * (h.y1 - h.y0) / (nz * ny)); }
+    else { const nx = 6, nz = Math.max(8, Math.round((h.b - h.a) / 0.95)); for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) pts.push(((a + 0.5) / nx * 2 - 1) * h.w, h.y - 0.02, h.a + (b + 0.5) / nz * (h.b - h.a), 0, -1, 0, 2 * h.w * (h.b - h.a) / (nx * nz)); } }
+  const light = { pts: new Float32Array(pts), sky: S.day }, F = { S: 0.05, x: -j.W / 2, z: -j.L }; F.w = Math.round(j.W / F.S); F.h = Math.round((j.zF + j.L) / F.S);
+  const direct = await share('portal', pos, nor, 4, light); say('  sky ' + ((performance.now() - t0) / 1000).toFixed(0) + ' s'); const c = pos.length / 3; let E = new Float32Array(c * 3), B = null; for (let i = 0; i < c; i++) for (let k = 0; k < 3; k++) E[i * 3 + k] = direct[i * 4 + k];
+  for (const rays of [48, 64, 192]) { await all({ op: 'light', E }); B = await share('bounce', pos, nor, 3, { rays }); E = new Float32Array(c * 3); for (let i = 0; i < c; i++) for (let k = 0; k < 3; k++) E[i * 3 + k] = direct[i * 4 + k] + B[i * 3 + k]; say('  bounce ' + rays + ' ' + ((performance.now() - t0) / 1000).toFixed(0) + ' s'); }
+  // Large flat pieces have points only at their corners, in the darkest places: fit those points to the light found across the whole piece.
+  const W3 = [[0.7, 0.15, 0.15], [0.15, 0.7, 0.15], [0.15, 0.15, 0.7], [0.45, 0.45, 0.1], [0.45, 0.1, 0.45], [0.1, 0.45, 0.45], [1 / 3, 1 / 3, 1 / 3]], big = [], bp = [], bn = []; for (let t = 0; t < index.length; t += 3) { const v = [index[t], index[t + 1], index[t + 2]], q = v.map((i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]), e = [[0, 1], [1, 2], [2, 0]].map(([a, b]) => Math.hypot(q[a][0] - q[b][0], q[a][1] - q[b][1], q[a][2] - q[b][2])), s = (e[0] + e[1] + e[2]) / 2, h = 2 * Math.sqrt(Math.max(0, s * (s - e[0]) * (s - e[1]) * (s - e[2]))) / (Math.max(...e) || 1); if (h < 0.06 || sky[t / 3]) continue; big.push(v);
+    for (const w of W3) { const m = [0, 1, 2].map((k) => w[0] * nor[v[0] * 3 + k] + w[1] * nor[v[1] * 3 + k] + w[2] * nor[v[2] * 3 + k]), l = Math.hypot(...m) || 1; for (let k = 0; k < 3; k++) { bp.push(w[0] * q[0][k] + w[1] * q[1][k] + w[2] * q[2][k]); bn.push(m[k] / l); } } }
+  const Bp = new Float32Array(bp), Bn = new Float32Array(bn); await all({ op: 'light', E }); const s1 = await share('portal', Bp, Bn, 4, light), s2 = await share('bounce', Bp, Bn, 3, { rays: 128 }), sam = (i, k) => k < 3 ? s1[i * 4 + k] + s2[i * 3 + k] : s1[i * 4 + 3], val = (v, k) => k < 3 ? E[v * 3 + k] : direct[v * 4 + 3], put = (v, k, x) => { if (k < 3) E[v * 3 + k] = Math.max(0, x); else direct[v * 4 + 3] = Math.min(1, Math.max(0, x)); };
+  for (let k = 0; k < 4; k++) for (let round = 0; round < 3; round++) { const up = new Map(); big.forEach((v, t) => W3.forEach((w, a) => { const s = sam(t * W3.length + a, k), r = round ? s - w.reduce((x, y, b) => x + y * val(v[b], k), 0) : s; v.forEach((i, b) => { let u = up.get(i); if (!u) up.set(i, u = [0, 0]); u[0] += r * w[b]; u[1] += round ? w[b] * w[b] : w[b]; }); })); up.forEach((u, i) => put(i, k, round ? val(i, k) + 0.35 * u[0] / u[1] : u[0] / u[1])); }
+  say('  ' + big.length + ' large pieces evened ' + ((performance.now() - t0) / 1000).toFixed(0) + ' s');
+  const fp = new Float32Array(F.w * F.h * 3), fn = new Float32Array(F.w * F.h * 3); for (let z = 0, i = 0; z < F.h; z++) for (let x = 0; x < F.w; x++, i += 3) { fp[i] = F.x + (x + 0.5) * F.S; fp[i + 1] = 0.006; fp[i + 2] = F.z + (z + 0.5) * F.S; fn[i + 1] = 1; }
+  await all({ op: 'light', E }); const fd = await share('portal', fp, fn, 4, light), fb = await share('bounce', fp, fn, 3, { rays: 160 });
+  const enc = (v) => Math.round(Math.sqrt(Math.min(1, v / DAYMAX)) * 255), head = 32, out = new Uint8Array(head + total * 4 + F.w * F.h * 4), H = new DataView(out.buffer); H.setUint32(0, total, true); H.setUint32(4, F.w, true); H.setUint32(8, F.h, true); H.setFloat32(12, F.x, true); H.setFloat32(16, F.z, true); H.setFloat32(20, F.S, true);
+  for (let i = 0; i < total; i++) { const v = id2[i]; for (let k = 0; k < 3; k++) out[head + i * 4 + k] = enc(E[v * 3 + k]); out[head + i * 4 + 3] = Math.round(direct[v * 4 + 3] * 255); }
+  const f0 = head + total * 4; for (let i = 0; i < F.w * F.h; i++) { for (let k = 0; k < 3; k++) out[f0 + i * 4 + k] = enc(fd[i * 4 + k] + fb[i * 3 + k]); out[f0 + i * 4 + 3] = Math.round(fd[i * 4 + 3] * 255); }
+  const gz = await new Response(new Blob([out]).stream().pipeThrough(new CompressionStream('gzip'))).blob(), r = await fetch('../halls/' + id + '-day.bin', { method: 'PUT', body: gz }); if (!r.ok) throw new Error('save ' + r.status); let mean = 0; for (let i = 0; i < c * 3; i++) mean += E[i] / (c * 3);
+  say(`  saved ${(gz.size / 1048576).toFixed(2)} MB, mean ${mean.toFixed(3)}, ${((performance.now() - t0) / 1000).toFixed(0)} s`);
+};
+window.ready = true;
+</script>

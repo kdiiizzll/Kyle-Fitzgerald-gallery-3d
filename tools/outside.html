@@ -1,0 +1,141 @@
+<!doctype html><meta charset="utf-8"><title>Paint the outside</title>
+<!-- Paints what lies outside the halls and saves it as pictures: halls/outside-land.webp (the valley seen from the Entrance Hall),
+     halls/outside-side.webp (clouds seen from the side, through its windows) and halls/outside-high.webp (clouds overhead).
+     js/outside.js shows them and sets them moving. It needs a local server that accepts PUT to /halls/outside-*.webp.
+     In the console: await paint('land'), paint('side') or paint('high'); add a scale such as 0.25 for a quick, unsaved look. -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
+<pre id="log"></pre>
+<script type="module">
+import * as THREE from 'three';
+import { SKIES } from '../js/sky.js';
+import { AIR, LAND, SIDE } from '../js/outside.js';
+const say = (s) => { document.getElementById('log').textContent += s + '\n'; }, S = SKIES.entrance, R = new THREE.WebGLRenderer({ canvas: document.createElement('canvas') }), gl = R.getContext(), cam = new THREE.Camera(), V3 = (a) => new THREE.Vector3(...a);
+const quad = (frag, uniforms) => { const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms, vertexShader: 'in vec3 position; void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'precision highp float; precision highp int; precision highp sampler3D; out vec4 o;\n' + frag }), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), s = new THREE.Scene(); q.frustumCulled = false; s.add(q); return s; };
+
+// ---------- Billows: a block of noise that repeats in every direction ----------
+const BLOCK = `uniform float slice, size;
+vec3 h3(vec3 p) { uvec3 q = uvec3(ivec3(p)) * uvec3(1597334673u, 3812015801u, 2798796415u); q = (q.x ^ q.y ^ q.z) * uvec3(1597334673u, 3812015801u, 2798796415u); return -1.0 + 2.0 * vec3(q) / 4294967295.0; }
+float grad(vec3 x, float f) { x *= f; vec3 p = floor(x), w = fract(x), u = w * w * w * (w * (w * 6.0 - 15.0) + 10.0); float r[8]; for (int i = 0; i < 8; i++) { vec3 c = vec3(i & 1, (i >> 1) & 1, i >> 2); r[i] = dot(h3(mod(p + c, f)), w - c); } return mix(mix(mix(r[0], r[1], u.x), mix(r[2], r[3], u.x), u.y), mix(mix(r[4], r[5], u.x), mix(r[6], r[7], u.x), u.y), u.z); }
+float cells(vec3 x, float f) { x *= f; vec3 p = floor(x), w = fract(x); float d = 9.0; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) for (int c = -1; c < 2; c++) { vec3 e = vec3(a, b, c), v = w - e - (h3(mod(p + e, f)) * 0.5 + 0.5); d = min(d, dot(v, v)); } return 1.0 - d; }
+float cf(vec3 p, float f) { return cells(p, f) * 0.625 + cells(p, f * 2.0) * 0.25 + cells(p, f * 4.0) * 0.125; }
+void main() { vec3 p = vec3(gl_FragCoord.xy / size, slice); float a = 0.0, k = 1.0, f = 4.0; for (int i = 0; i < 6; i++) { a += k * grad(p, f); k *= 0.55; f *= 2.0; } float w = cf(p, 4.0), pf = abs(mix(1.0, a * 0.5 + 0.5, 0.5) * 2.0 - 1.0);
+  o = vec4(clamp(w + pf * (1.0 - w), 0.0, 1.0), clamp(cf(p, 4.0), 0.0, 1.0), clamp(cf(p, 10.0), 0.0, 1.0), clamp(a * 0.5 + 0.5, 0.0, 1.0)); }`;
+let block = null;
+function noise() { if (block) return block.texture; const n = 128; block = new THREE.WebGL3DRenderTarget(n, n, n, { depthBuffer: false }); const t = block.texture; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.generateMipmaps = false; const u = { slice: { value: 0 }, size: { value: n } }, s = quad(BLOCK, u); for (let i = 0; i < n; i++) { u.slice.value = (i + 0.5) / n; R.setRenderTarget(block, i); R.render(s, cam); } R.setRenderTarget(null); return t; }
+
+// ---------- Clouds: light is followed through each heap. Kept: sunlight, skylight, thickness and (overhead) thin high streaks ----------
+const LIT = `
+float glowing(float t, float c) { return (0.72 * exp(-t) + 0.34 * exp(-t * 0.22)) * (1.0 + 1.1 * pow(max(c, 0.0), 3.0) * exp(-t * 0.5)); }
+vec4 pack(vec3 s) { return vec4(sqrt(clamp(s.x / 2.0, 0.0, 1.0)), sqrt(clamp(s.y, 0.0, 1.0)), clamp(s.z, 0.0, 1.0), 1.0); }
+`;
+// Rows of clouds, near to far: distance, how many round half the horizon, size, height of their feet
+const ROWS = [[4.6, 2, 1.2, 1.35], [8, 3, 1.45, 1.35], [13, 5, 1.7, 1.35], [22, 7, 2.1, 1.4], [36, 13, 2.4, 1.45]], PUFFS = 15;
+function puffs(i, back) {                             // for each cloud: first its place and size, then its puffs
+  const [r, n, big] = ROWS[i], per = Math.PI * r, a = new Float32Array((PUFFS + 1) * n * 4); let s = 1000 + i * 77 + back * 501; const h1 = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let k = 0; k < 9; k++) h1();
+  for (let k = 0; k < n; k++) { const size = big * (0.5 + 0.65 * h1()), tall = 0.65 + 0.75 * h1(), lean = (h1() - 0.5) * 0.7; let o = k * (PUFFS + 1) * 4; a[o] = (k + 0.5 + 0.55 * (h1() - 0.5)) * per / n; a[o + 1] = size; a[o + 2] = (h1() - 0.35) * 0.55;
+    for (let j = 0; j < PUFFS; j++) { o += 4; const x = j ? (h1() - 0.5) * 2.3 : lean * 0.5, e = Math.max(0, 1 - Math.abs((x - lean * 0.4) / 1.25) ** 1.7), y = 0.12 + e * tall * 0.85 * h1(); a[o] = x; a[o + 1] = y; a[o + 2] = (h1() - 0.5) * e; a[o + 3] = (0.2 + 0.24 * e) * (0.75 + 0.4 * h1()) * (1 - 0.22 * y); } }
+  const t = new THREE.DataTexture(a, PUFFS + 1, n, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t;
+}
+const SIDEWAYS = `uniform vec2 full, tile; uniform sampler3D N; uniform highp sampler2D tPuffs; uniform vec3 sun; uniform vec4 L; uniform int count, puffN, steps, back; const float PI = 3.14159265;
+` + LIT + `
+float heap(vec3 p, float fine) {                      // how deep inside a cloud: heaps of puffs with a flat foot
+  float best = -9.0, per = PI * L.x, big = L.z; for (int k = 0; k < count; k++) { vec4 c = texelFetch(tPuffs, ivec2(0, k), 0); float size = c.y, dx = mod(p.x - c.x + per * 0.5, per) - per * 0.5; float py = p.y - c.z; if (abs(dx) > size * 1.8 || py > size * 1.9 || py < -0.15 * size) continue; vec3 q = vec3(dx, py, p.z) / size; float d = 9.0;
+    for (int j = 1; j <= puffN; j++) { vec4 b = texelFetch(tPuffs, ivec2(j, k), 0); float f = length(q - b.xyz) - b.w, g = clamp(0.5 + 0.5 * (d - f) / 0.12, 0.0, 1.0); d = mix(d, f, g) - 0.12 * g * (1.0 - g); } best = max(best, min(-d, py / size * 1.1 + 0.04 * sin(dx * 5.0 / size + float(k)))); }
+  if (best < -0.3) return -1.0; float fx = floor(per * 0.42 / big + 0.5) / per, s = 0.42 / big; vec3 q = vec3(p.x * fx, p.y * s, p.z * s + L.x * 0.13); float w = textureLod(N, q, 0.0).g, v = textureLod(N, vec3(q.x * 2.0, q.yz * 2.1), 0.0).b;
+  float d = best + (w - 0.62) * 0.5 + (v - 0.6) * 0.19; if (fine > 0.5) d += (textureLod(N, vec3(q.x * 6.0, q.yz * 6.0), 0.0).b - 0.6) * 0.075; return d;
+}
+void main() { vec2 at = gl_FragCoord.xy + tile; float a = at.x / full.x * PI, el = at.y / full.y * ${SIDE.top.toFixed(4)}, big = L.z; vec3 sd = back > 0 ? normalize(vec3(0.66, 0.6, -0.46)) : normalize(vec3(sun.z, sun.y, abs(sun.x))), sum = vec3(0.0); float T = 1.0, x = a * L.x, y = tan(el) * L.x - L.w; o = vec4(0.0); if (y < -0.5 || y > big * 2.6) return;
+  float dz = big * 2.08 / float(steps), jit = fract(52.9829189 * fract(dot(at, vec2(0.06711056, 0.00583715))));
+  for (int k = 0; k < steps; k++) { if (T < 0.01) break; vec3 p = vec3(x, y, (float(k) + jit) * dz - big * 1.04); float d = heap(p, 1.0); if (d <= 0.0) continue; float t = 0.0, st = 0.05; for (int j = 0; j < 6; j++) { if (t > 6.0) break; t += smoothstep(0.0, 0.16, heap(p + sd * big * st, 0.0)) * st * (back > 0 ? 5.0 : 7.0); st *= 1.55; }
+    float hi = clamp(p.y / big, 0.0, 1.2), al = 1.0 - exp(-smoothstep(0.0, 0.16, d) * 9.0 * dz / big), am = mix(0.5, 1.0, smoothstep(0.0, 0.9, hi)) * mix(1.0, 0.72, smoothstep(0.0, 0.35, d)); sum += T * al * vec3(glowing(t, sd.z), am, 1.0); T *= 1.0 - al; }
+  o = vec4(sum, 1.0); }`;
+const ABOVE = `uniform vec2 full, tile; uniform sampler3D N; uniform float up;
+` + LIT + `
+float den(vec3 p, float fine) { vec2 q = p.xz; float big = textureLod(N, vec3(q, 0.31), 0.0).a * 0.5 + textureLod(N, vec3(q * 2.0 + 0.37, 0.77), 0.0).a * 0.3 + textureLod(N, vec3(q * 5.0 + 0.11, 0.21), 0.0).a * 0.2, cov = smoothstep(0.468, 0.64, big); if (cov <= 0.0) return 0.0;
+  float bulge = textureLod(N, vec3(q * 3.0, 0.45), 0.0).g, h = p.y - 0.34 * (1.0 - bulge) - 0.12 * (1.0 - cov), shape = textureLod(N, vec3(q.x * 3.0, p.y * 0.42 + 0.1, q.y * 3.0), 0.0).r, prof = smoothstep(0.0, 0.1, h) * (1.0 - smoothstep(0.2 + 0.5 * cov, 0.45 + 0.55 * cov, h)); float d = clamp((shape * prof - (1.0 - cov * 0.66)) / (cov * 0.66), 0.0, 1.0); if (d <= 0.0) return 0.0;
+  float w = textureLod(N, vec3(q.x * 4.0, p.y * 0.62, q.y * 4.0), 0.0).b; d -= (1.0 - w) * 0.62 * (1.0 - d); if (fine > 0.5) d -= (1.0 - textureLod(N, vec3(q.x * 11.0, p.y * 1.7, q.y * 11.0), 0.0).b) * 0.34 * (1.0 - d); return clamp(d, 0.0, 1.0); }
+void main() { vec2 u = (gl_FragCoord.xy + tile) / full; vec3 sd = normalize(vec3(cos(up), sin(up), 0.0)), sum = vec3(0.0); float T = 1.0, jit = fract(52.9829189 * fract(dot(gl_FragCoord.xy + tile, vec2(0.06711056, 0.00583715))));
+  for (float k = 0.0; k < 56.0 && T > 0.01; k++) { vec3 p = vec3(u.x, (k + jit) / 56.0, u.y); float d = den(p, 1.0); if (d <= 0.0) continue; float t = 0.0, st = 0.03; for (float j = 0.0; j < 6.0; j++) { vec3 s = sd * st; t += den(p + vec3(s.x * 0.16, s.y, s.z * 0.16), 0.0) * st * 8.0; st *= 1.6; }
+    float al = 1.0 - exp(-d * 13.0 / 56.0 * 2.0); sum += T * al * vec3(glowing(t, 0.45), mix(0.62, 1.0, smoothstep(0.1, 0.8, p.y)) * mix(1.0, 0.75, d), 1.0); T *= 1.0 - al; }
+  vec2 c = u + (vec2(textureLod(N, vec3(u, 0.13), 0.0).a, textureLod(N, vec3(u, 0.63), 0.0).a) - 0.5) * 0.1; float a = textureLod(N, vec3(c.x * 1.0, c.y * 3.0, 0.5), 0.0).a * 0.45 + textureLod(N, vec3(c.x * 2.0, c.y * 11.0, 0.2), 0.0).a * 0.3 + textureLod(N, vec3(c.x * 5.0, c.y * 27.0, 0.8), 0.0).a * 0.2, m = textureLod(N, vec3(u * 1.0, 0.9), 0.0).a;
+  o = pack(sum); o.a = smoothstep(0.44, 0.74, a) * smoothstep(0.4, 0.66, m); }`;
+
+// ---------- The land: a lake between woods and meadows, with snowy mountains behind ----------
+const VALLEY = `#define WIDE ${(2 * LAND.wide).toFixed(5)}
+#define LOW ${LAND.low.toFixed(5)}
+#define HIGH ${LAND.high.toFixed(5)}
+uniform vec2 full, tile; uniform highp sampler2D tNear; uniform float rough; uniform vec3 sun, sunc, zenith, horizon, glow; const float PI = 3.14159265, WATER = -95.0;
+` + AIR + `
+float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 nd(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0), du = 30.0 * f * f * (f * (f - 2.0) + 1.0); float a = h(i), b = h(i + vec2(1, 0)), c = h(i + vec2(0, 1)), d = h(i + 1.0); return vec3(a + (b - a) * u.x + (c - a) * u.y + (a - b - c + d) * u.x * u.y, du * (vec2(b - a, c - a) + (a - b - c + d) * u.yx)); }
+const mat2 M = mat2(0.8, -0.6, 0.6, 0.8);
+float fbm(vec2 p, int n) { float a = 0.5, s = 0.0, t = 0.0; for (int i = 0; i < n; i++) { s += a * nd(p).x; t += a; a *= 0.5; p = M * p * 2.03 + 7.1; } return s / t; }
+float peaks(vec2 p, int n) { float a = 0.0, b = 1.0; vec2 d = vec2(0.0); for (int i = 0; i < n; i++) { vec3 q = nd(p); d += q.yz; a += b * q.x / (1.0 + dot(d, d)); b *= 0.47; p = M * p * 2.0; } return a; }
+float lake(vec2 p) { vec2 q = vec2(abs(p.x) - 1950.0, p.y + (p.x > 0.0 ? 500.0 : -200.0)); float w = fbm(p / 620.0 + 3.0, 5) - 0.5; return length(q / vec2(1250.0, 2900.0)) + w * 0.75; }
+float land(vec2 p, int n) { float r = length(p), y = -34.0 - 42.0 * smoothstep(30.0, 700.0, r); y += (fbm(p / 520.0, min(n, 7)) - 0.5) * 74.0 * smoothstep(60.0, 600.0, r) + (fbm(p / 1900.0 + 5.0, 4) - 0.42) * 420.0 * smoothstep(2600.0, 5200.0, r); y -= 80.0 * (1.0 - smoothstep(0.62, 1.12, lake(p)));
+  float m = smoothstep(3300.0, 9500.0, r); if (m > 0.0) y += m * (peaks(p / 3900.0 + vec2(1.7, 4.4), n) * 1720.0 - 330.0); return y; }
+float woods(vec2 p, float y) { float r = length(p); return smoothstep(0.47, 0.54, fbm(p / 330.0 + 9.0, 5) + 0.10 * smoothstep(3200.0, 4200.0, r) - 0.3 * (1.0 - smoothstep(80.0, 170.0, r))) * smoothstep(WATER + 3.0, WATER + 12.0, y) * (1.0 - smoothstep(420.0, 700.0, y + 160.0 * fbm(p / 400.0, 3))); }
+// crowns standing on the ground: x height above it, y which tree, z how round
+vec3 crown(vec2 p, float w) { vec3 b = vec3(0.0); if (w < 0.02) return b; vec2 g = p / 9.0, i = floor(g); for (int a = -1; a < 2; a++) for (int c = -1; c < 2; c++) { vec2 e = i + vec2(a, c); float k = h(e + 0.7); if (k > w * 1.15) continue; vec2 q = (g - e - 0.5 - 0.6 * (vec2(h(e + 3.1), h(e + 8.7)) - 0.5)) * 9.0; float fir = step(0.62, h(floor(e / 9.0) + 2.0) * 0.6 + h(e + 5.0) * 0.4), rad = mix(5.2, 3.4, fir) * mix(0.75, 1.15, h(e + 1.9)), d = length(q) / rad; if (d > 1.0) continue; float top = mix(10.0, 17.0, fir) * mix(0.7, 1.15, h(e + 6.2)), y = top * mix(sqrt(1.0 - d * d) * 0.7 + 0.3 * step(d, 0.98), 1.0 - d * 0.9, fir); if (y > b.x) b = vec3(y, h(e + 4.4), fir); } return b; }
+float shade(vec3 p, vec3 d) { float s = 1.0, t = p.y > 200.0 || length(p.xz) > 3000.0 ? 60.0 : 3.0; for (int i = 0; i < 48; i++) { vec3 q = p + d * t; if (q.y > 2300.0) break; float y = land(q.xz, 6), g = q.y - y; if (t < 160.0) { if (g < 20.0) g -= crown(q.xz, woods(q.xz, y)).x; } s = min(s, 0.5 + 0.5 * g / (0.02 * t + 0.6)); if (s < 0.0) break; t += clamp(g * 0.6, 2.0 + t * 0.03, 60.0 + t * 0.3); } s = clamp(s, 0.0, 1.0); return s * s * (3.0 - 2.0 * s); }
+vec3 air(vec3 c, vec3 ro, vec3 rd, float t) { float up = ro.y + rd.y * t, low = exp(-max(0.0, (up + ro.y) * 0.5 + 100.0) / 170.0), f = 1.0 - exp(-t / 17000.0 - low * smoothstep(900.0, 9000.0, t) * 0.36); vec3 a = heaven(normalize(vec3(rd.x, 0.035, rd.z)), sun, zenith, horizon, glow); a = mix(a, zenith, 0.15) * 0.7; return mix(c, a, f); }
+vec3 paint(vec3 p, vec3 rd, float t, float y, vec3 cr, float w) {
+  vec2 q = p.xz; float r = length(q), e = max(0.35, t * 0.0011); int n = t < 2500.0 ? 9 : 11; vec3 N;
+  #define TOP(v) (land(v, n) + (cr.x > 0.0 ? crown(v, w).x : 0.0))
+  float c0 = TOP(q); N = normalize(vec3(c0 - TOP(q + vec2(e, 0.0)), e, c0 - TOP(q + vec2(0.0, e)))); vec3 G = normalize(vec3(land(q, 8) - land(q + vec2(6.0, 0.0), 8), 6.0, land(q, 8) - land(q + vec2(0.0, 6.0), 8)));
+  float patchy = fbm(q / 70.0, 5), fine = fbm(q / 1.7, 4), wide = fbm(q / 420.0 + 4.0, 4); vec3 grass = mix(vec3(0.13, 0.205, 0.035), vec3(0.27, 0.29, 0.06), smoothstep(0.3, 0.7, patchy)); grass *= 0.72 + 0.56 * fine;
+  vec2 fc = q / 210.0 + 0.35 * vec2(fbm(q / 300.0, 3), fbm(q / 300.0 + 9.0, 3)), fi = floor(fc); float fk = h(fi + 0.3), row = 0.5 + 0.5 * sin(dot(q, vec2(cos(fk * 9.0), sin(fk * 9.0))) * 1.1), flat_ = smoothstep(0.94, 0.985, G.y) * smoothstep(300.0, 480.0, r) * (1.0 - smoothstep(4600.0, 6000.0, r)); vec2 ff = abs(fract(fc) - 0.5); float hedge = smoothstep(0.47, 0.49, max(ff.x, ff.y));
+  vec3 field = fk < 0.2 ? mix(vec3(0.16, 0.2, 0.06), vec3(0.3, 0.19, 0.44), 0.35 + 0.55 * row) : fk < 0.42 ? vec3(0.46, 0.37, 0.12) * (0.85 + 0.25 * row) : fk < 0.62 ? vec3(0.2, 0.31, 0.06) * (0.8 + 0.3 * row) : grass; grass = mix(grass, mix(field * (0.8 + 0.4 * fine), vec3(0.05, 0.085, 0.02), hedge * 0.8), flat_ * 0.85);
+  float where_ = fbm(q / 34.0 + 2.0, 4); vec2 fl = q / 0.8, fj = floor(fl); float bloom = smoothstep(0.52, 0.68, where_) * step(0.45, h(fj)) * smoothstep(0.34, 0.16, length(fl - fj - 0.5 - 0.3 * (vec2(h(fj + 9.0), h(fj + 5.0)) - 0.5))) * (1.0 - smoothstep(260.0, 420.0, t)); bloom = max(bloom, smoothstep(0.55, 0.72, where_) * smoothstep(200.0, 420.0, t) * 0.24 * (1.0 - smoothstep(1500.0, 2500.0, t))); grass = mix(grass, h(floor(q / 40.0) + 4.0) > 0.45 ? vec3(0.78, 0.7, 0.48) : vec3(0.6, 0.34, 0.5), bloom * 0.8);
+  float strata = fbm(vec2(p.y / 60.0 + wide * 3.0, r / 900.0), 5); vec3 rock = mix(vec3(0.12, 0.112, 0.115), vec3(0.29, 0.262, 0.24), strata) * (0.8 + 0.4 * fbm(q / 90.0, 5)); vec3 c = mix(rock, grass, smoothstep(0.74, 0.88, G.y + 0.1 * (patchy - 0.5)) * (1.0 - smoothstep(620.0, 1000.0, p.y + 260.0 * wide)));
+  if (r > 3000.0) c = mix(c, mix(vec3(0.045, 0.085, 0.022), vec3(0.115, 0.135, 0.03), smoothstep(0.42, 0.7, fbm(q / 150.0, 5))) * (0.3 + 1.4 * fbm(q / 22.0, 5)), w * smoothstep(0.55, 0.7, G.y)); vec3 B = normalize(vec3(land(q, 7) - land(q + vec2(24.0, 0.0), 7), 24.0, land(q, 7) - land(q + vec2(0.0, 24.0), 7))); float snow = smoothstep(610.0, 830.0, p.y + 360.0 * (fbm(q / 620.0, 5) - 0.5) + 560.0 * (B.y - 0.68)) * smoothstep(0.46, 0.6, B.y * 0.5 + N.y * 0.5); N = normalize(mix(N, B, 0.45)); c = mix(c, vec3(0.72, 0.76, 0.84), snow);
+  float ao = 1.0; if (cr.x > 0.0) { float hgt = clamp(cr.x / 13.0, 0.0, 1.0); c = mix(mix(vec3(0.07, 0.125, 0.025), vec3(0.17, 0.2, 0.04), cr.y), vec3(0.028, 0.062, 0.028), cr.z); if (cr.y > 0.93 && cr.z < 0.5) c = vec3(0.32, 0.19, 0.04); c *= 0.65 + 0.7 * fbm(q * 1.3 + p.y, 3); ao = mix(0.22, 1.0, hgt); N = normalize(N + 0.7 * (vec3(h(floor(q * 1.9)), h(floor(q * 1.9) + 3.0), h(floor(q * 1.9) + 7.0)) - 0.5)); }
+  float shore = smoothstep(WATER + 4.5, WATER + 0.6, y) * step(cr.x, 0.0); c = mix(c, vec3(0.36, 0.31, 0.22), shore); float lit = max(dot(N, sun), 0.0) * shade(p + N * 0.8, sun); if (cr.x > 0.0 || snow < 0.2) lit = lit * 0.88 + 0.12 * lit * pow(1.0 - max(dot(N, -rd), 0.0), 2.0) * 3.0;
+  vec3 sky = mix(vec3(0.17, 0.2, 0.17), vec3(0.3, 0.42, 0.66), 0.5 + 0.5 * N.y) * ao; return c * (sunc * 0.86 * lit + sky * 0.5); }
+float meet(vec3 ro, vec3 rd, float t, float far, int steps, float cone, out vec3 cr, out float w, out float y) { cr = vec3(0.0); w = 0.0; float was = t; for (int i = 0; i < steps; i++) { vec3 p = ro + rd * t; if (p.y > 2100.0 && rd.y > 0.0) break; y = land(p.xz, t < 2500.0 ? 8 : 10); float g = p.y - y; cr = vec3(0.0); w = 0.0; if (g < 21.0 && t < 3000.0) { w = woods(p.xz, y); cr = crown(p.xz, w); g -= cr.x; if (g > 0.0) { g = min(g, 2.0); } } else if (g < 40.0) { w = woods(p.xz, y); g -= 9.0 * w * fbm(p.xz / 14.0, 3); } else if (t < 3000.0) g -= 18.0; if (g < t * cone) return t; was = t; t += max(g * 0.42, t * 0.0009); if (t > far) break; } return -1.0; }
+float glance(vec3 ro, vec3 rd) { float t = 40.0; for (int i = 0; i < 300; i++) { vec3 p = ro + rd * t; if (t > 26000.0 || (p.y > 2100.0 && rd.y > 0.0)) return -1.0; float g = p.y - land(p.xz, t < 2500.0 ? 6 : 8) - (t < 3200.0 ? 18.0 : 10.0); if (g < t * 0.0105) return t; t += max(g * 0.42, t * 0.002); } return t; }
+vec3 way(float a, float el, float side) { return vec3(cos(el) * cos(a) * side, sin(el), cos(el) * sin(a)); }
+// little sailing boats on the lake, and their reflections
+vec4 boats(vec3 ro, vec3 rd, float side, float far) { vec4 c = vec4(0.0); for (int i = 0; i < 7; i++) { float k = float(i) + side * 9.0, x = side * (1010.0 + 1000.0 * h(vec2(k, 2.0))), z = (side > 0.0 ? -500.0 : 200.0) + 2300.0 * (h(vec2(k, 5.0)) - 0.5), t = (x - ro.x) / rd.x; if (t < 0.0 || t > far + 40.0 || lake(vec2(x, z)) > 0.8) continue; vec3 p = ro + rd * t; float u = (p.z - z) * (h(vec2(k, 7.0)) > 0.5 ? 1.0 : -1.0), v = p.y - WATER, m = abs(v), top = 15.0; float main_ = step(1.6, m) * step(m, top) * step(0.0, u) * step(u, 6.5 * (1.0 - (m - 1.6) / top) * (1.0 + 0.25 * sin(m * 0.22))), jib = step(1.8, m) * step(m, top * 0.8) * step(u, -0.3) * step(-0.3 - 4.6 * (1.0 - m / (top * 0.8)), u), hull = step(m, 1.5) * step(abs(u - 0.6), 5.6 + m * 0.5); vec3 q = hull > 0.5 ? vec3(0.22, 0.09, 0.05) : vec3(0.7, 0.68, 0.64) * (jib > 0.5 ? 0.92 : 1.0); if (main_ + jib + hull > 0.5) c = vec4(q * (sunc * 0.5 + 0.25), v > 0.0 ? 1.0 : 0.42); } return c; }
+vec4 look(float a, float el, float side, float near) {
+  vec3 rd = way(a, el, side), ro = vec3(0.0, 2.0, 0.0), cr; float w, y, t = near < 0.0 ? -1.0 : meet(ro, rd, near, 26000.0, 620, 0.0004, cr, w, y), tw = rd.y < 0.0 ? (WATER - ro.y) / rd.y : -1.0;
+  if (tw > 0.0 && (t < 0.0 || tw < t)) { vec3 p = ro + rd * tw; float rip = 0.003 + 0.007 * smoothstep(0.35, 0.65, fbm(p.xz / vec2(260.0, 90.0), 4)); rip /= 1.0 + tw / 700.0; vec2 s = vec2(fbm(p.xz / 9.0, 4), fbm(p.xz / 9.0 + 30.0, 4)) - 0.5; vec3 N = normalize(vec3(s.x * rip * 2.0, 1.0, s.y * rip * 2.0)), rf = reflect(rd, N); rf.y = abs(rf.y) + 0.004; vec3 cr2; float w2, y2, t2 = meet(p, rf, 40.0, 24000.0, 170, 0.0012, cr2, w2, y2); vec3 c = heaven(rf, sun, zenith, horizon, glow); if (t2 > 0.0) c = air(paint(p + rf * t2, rf, tw + t2, y2, cr2, w2), p, rf, tw + t2);
+    float fres = 0.05 + 0.95 * pow(1.0 - max(dot(N, -rd), 0.0), 4.0), deep = smoothstep(0.0, 26.0, WATER - land(p.xz, 7)); vec3 body = mix(vec3(0.07, 0.2, 0.19), vec3(0.012, 0.075, 0.13), deep); c = mix(body, c, clamp(fres, 0.0, 0.9)); c += sunc * 0.35 * pow(max(dot(rf, sun), 0.0), 26.0); vec4 bt = boats(ro, rd, side, tw); c = mix(c, bt.rgb, bt.a); return vec4(air(c, ro, rd, tw), 2.0); }
+  if (t < 0.0) return vec4(0.0); vec3 p = ro + rd * t; return vec4(air(paint(p, rd, t, y, cr, w), ro, rd, t), 1.0); }
+void main() { vec2 at = gl_FragCoord.xy + tile; float half_ = full.y * 0.5, row = step(half_, floor(at.y)); vec3 c = vec3(0.0);
+  if (rough > 0.5) { float a = (at.x / full.x - 0.5) * WIDE, el = mix(LOW, HIGH, (at.y - row * half_) / half_); o = vec4(glance(vec3(0.0, 2.0, 0.0), way(a, el, row > 0.5 ? -1.0 : 1.0))); return; }      // first a rough look, to know how far each part is
+  ivec2 ns = textureSize(tNear, 0), nc = ivec2(at / full * vec2(ns)); float near = 1e9; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) { ivec2 e = clamp(nc + ivec2(i, j), ivec2(0), ns - 1); if ((e.y >= ns.y / 2) != (row > 0.5)) continue; float v = texelFetch(tNear, e, 0).x; if (v > 0.0) near = min(near, v); } near = near > 1e8 ? -1.0 : near * 0.97;
+  float n = 0.0, wet = 0.0; for (int i = 0; i < SS; i++) for (int j = 0; j < SS; j++) { vec2 f = floor(at) + (vec2(i, j) + 0.5) / float(SS); float a = (f.x / full.x - 0.5) * WIDE, el = mix(LOW, HIGH, (f.y - row * half_) / half_); vec4 s = look(a, el, row > 0.5 ? -1.0 : 1.0, near); if (s.a > 0.5) { c += s.rgb; n += 1.0; } if (s.a > 1.5) wet += 1.0; }
+  float all = float(SS * SS); o = vec4(sqrt(clamp(c / max(n, 1.0) / ${LAND.max.toFixed(2)}, 0.0, 1.0)), n / all * (1.0 - 0.5 * wet / max(n, 1.0))); }`;
+
+const JOBS = {
+  land: { w: LAND.w, h: LAND.h, frag: VALLEY, ss: 2, tile: 32, u: () => ({ sun: { value: S.dir }, sunc: { value: V3(S.sun) }, zenith: { value: V3(S.zenith) }, horizon: { value: V3(S.horizon) }, glow: { value: V3(S.glow) } }) },
+  high: { w: 2048, h: 2048, frag: ABOVE, tile: 128, split: true, u: () => ({ N: { value: noise() }, up: { value: 0.98 } }) }
+};
+const pause = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+// Draws one shader over a w x h picture, a small piece at a time so that the graphics chip is never held up
+async function cover(frag, u, w, h, n, float, label) {
+  Object.assign(u, { full: { value: new THREE.Vector2(w, h) }, tile: { value: new THREE.Vector2() } }); const s = quad(frag, u), rt = new THREE.WebGLRenderTarget(n, n, { depthBuffer: false, type: float ? THREE.FloatType : THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), Kind = float ? Float32Array : Uint8Array, all = new Kind(w * h * 4), px = new Kind(n * n * 4); let last = performance.now();
+  for (let y = 0; y < h; y += n) for (let x = 0; x < w; x += n) { u.tile.value.set(x, y); R.setRenderTarget(rt); R.render(s, cam); R.readRenderTargetPixels(rt, 0, 0, n, n, px); for (let j = 0; j < n && y + j < h; j++) all.set(px.subarray(j * n * 4, j * n * 4 + Math.min(n, w - x) * 4), ((h - 1 - y - j) * w + x) * 4); window.at = label + ' ' + Math.round(100 * (y * w + x * n) / (w * h)) + '%'; if (window.err || gl.isContextLost()) throw new Error(window.err || 'the graphics chip gave up at ' + window.at); if (performance.now() - last > 60) { await pause(); last = performance.now(); } }
+  R.setRenderTarget(null); rt.dispose(); s.children[0].material.dispose(); return all;
+}
+async function sideways(w, h) {                       // upper half: sunlit from behind the visitor; lower half: against the sun
+  const all = new Uint8ClampedArray(w * h * 4), H = h / 2, code = (v) => 255 * Math.sqrt(Math.min(1, v));
+  for (let back = 0; back < 2; back++) { const sum = new Float32Array(w * H * 4); for (let i = ROWS.length - 1; i >= 0; i--) { const [r, n, big, base] = ROWS[i], p = await cover(SIDEWAYS, { N: { value: noise() }, tPuffs: { value: puffs(i, back) }, sun: { value: S.dir }, L: { value: new THREE.Vector4(r, n, big, base) }, count: { value: n }, puffN: { value: PUFFS }, steps: { value: 56 }, back: { value: back } }, w, H, 32, true, 'side ' + back + ' row ' + i); for (let k = 0; k < sum.length; k += 4) { const a = p[k + 2]; if (a > 0) { sum[k] = sum[k] * (1 - a) + p[k]; sum[k + 1] = sum[k + 1] * (1 - a) + p[k + 1]; sum[k + 2] = sum[k + 2] * (1 - a) + a; } } await pause(); }
+    const from = back ? 0 : w * H * 4; for (let k = 0; k < sum.length; k += 4) { all[from + k] = code(sum[k] / 2); all[from + k + 1] = code(sum[k + 1]); all[from + k + 2] = 255 * sum[k + 2]; all[from + k + 3] = 255; } }
+  return all;
+}
+async function valley(w, h, ss) {
+  const cw = w >> 3, ch = (h >> 4) * 2, u = JOBS.land.u(), frag = VALLEY.replace(/\bSS\b/g, String(ss)); u.rough = { value: 1 }; u.tNear = { value: null }; const far = await cover(frag, u, cw, ch, 32, true, 'land, rough'), up = new Float32Array(far.length); for (let y = 0; y < ch; y++) up.set(far.subarray(y * cw * 4, (y + 1) * cw * 4), (ch - 1 - y) * cw * 4);
+  const t = new THREE.DataTexture(up, cw, ch, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; u.rough = { value: 0 }; u.tNear = { value: t }; return new Uint8ClampedArray((await cover(frag, u, w, h, 32, false, 'land')).buffer);
+}
+R.debug.onShaderError = (g, p, v, f) => { window.err = g.getShaderInfoLog(f) || g.getProgramInfoLog(p); };
+window.paint = async (name, scale = 1, save = scale === 1) => {
+  const J = JOBS[name] || { w: SIDE.w, h: SIDE.h, split: true }, w = Math.round(J.w * scale), h = Math.round(J.h * scale / 2) * 2, t0 = performance.now(), all = name === 'side' ? await sideways(w, h) : name === 'land' ? await valley(w, h, scale < 1 ? 1 : 2) : new Uint8ClampedArray((await cover(J.frag.replace(/\bSS\b/g, String(scale < 1 ? 1 : J.ss || 1)), J.u(), w, h, J.tile, false, name)).buffer);
+  const c = document.createElement('canvas'), g = c.getContext('2d'); let img = all;
+  if (J.split) { c.width = w * 2; c.height = h * 2; img = new Uint8ClampedArray(w * h * 16); for (let k = 0; k < 4; k++) { const ox = (k & 1) * w, oy = (k >> 1) * h; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = all[(y * w + x) * 4 + k], d = ((oy + y) * w * 2 + ox + x) * 4; img[d] = img[d + 1] = img[d + 2] = v; img[d + 3] = 255; } } } else { c.width = w; c.height = h; }
+  g.putImageData(new ImageData(img, c.width, c.height), 0, 0); window.last = c; const b = await new Promise((r) => c.toBlob(r, 'image/webp', 0.86));
+  if (save) { const q = await fetch('../halls/outside-' + name + '.webp', { method: 'PUT', body: b }); if (!q.ok) throw new Error('not saved: ' + q.status); } else { const j = await new Promise((r) => { const e = document.createElement('canvas'); e.width = c.width; e.height = c.height; const f = e.getContext('2d'); f.fillStyle = '#7fa6cf'; f.fillRect(0, 0, e.width, e.height); f.drawImage(c, 0, 0); e.toBlob(r, 'image/jpeg', 0.92); }); await fetch('/.preview/shots/outside-' + name + '.jpg', { method: 'PUT', body: j }).catch(() => {}); }
+  const line = name + ' ' + c.width + 'x' + c.height + ', ' + (b.size / 1048576).toFixed(2) + ' MB, ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s' + (save ? ', saved' : ''); say(line); return line;
+};
+</script>

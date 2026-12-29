@@ -400,7 +400,7 @@ async function load(id, onProgress) {
   const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel)]), old = world;
   const tags = await makeLabels(next, renderer); if (old) { scene.remove(old.scene); old.close(); }
   if (labels) { scene.remove(labels.group); labels.close(); }
-  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value);
+  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); rig.visible = false; world.shade(scene); rig.visible = true;
   world.info.doors.forEach((d) => { if (d.to !== id) fetchHall(d.to).catch(() => {}); });      // have the next halls ready
 }
 async function enter(id, from) {
