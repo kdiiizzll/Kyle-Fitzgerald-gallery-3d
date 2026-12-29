@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HOLD } from './holdposes.js';
 import { shapeHand, paintSkin, skin, carry, BENT, FORE } from './skin.js';
 import { makeWatch } from './watch.js';
+import { penHold } from './guestbook.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const lit = [];
@@ -19,6 +20,7 @@ export const POSES = {
   fist: { f: [1.12, 1.22, 1.24, 1.26], thumb: [0.45, 0.25, 0.75], open: 0 },
   point: { f: [0.06, 1.2, 1.24, 1.26], thumb: [0.4, 0.2, 0.7], open: 0 },
   pinch: { f: [0.76, 0.76, 0.6, 0.7], thumb: [0.12, 0.31, 0.7], open: 0.02 },
+  write: { f: [0.6, 0.72, 0.98, 1.1], thumb: [0.14, 0.33, 0.6], open: 0 },
   cradle: { f: [0.03, 0.03, 0.04, 0.06], thumb: [-0.09, 0.36, 0.2], open: 0.1 }
 };
 // Holding the open Bible: how far the wrist is below its edge and behind its cover, its tilt, the four fingers and the thumb, for a thicker and thicker pile of pages.
@@ -127,7 +129,7 @@ export async function makeHand(side, renderer) {
   };
   h.foreDir = (o) => o.copy(h.elbowAt).sub(wrist.position).normalize();
   // Where finger and thumb meet when they close, seen from the controller
-  { gripWrist(side, h.root.userData.w = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }); h.pose(POSES.pinch, h.root.userData.w); h.pinchAt = goal['index-finger-tip'].p.clone().lerp(goal['thumb-tip'].p, 0.5); h.pose(POSES.rest, h.root.userData.w); how = ''; }
+  { gripWrist(side, h.root.userData.w = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }); h.pose(POSES.pinch, h.root.userData.w); h.pinchAt = goal['index-finger-tip'].p.clone().lerp(goal['thumb-tip'].p, 0.5); h.pose(POSES.write, { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }); h.penHold = penHold(goal['index-finger-tip'].p.clone().lerp(goal['thumb-tip'].p, 0.5), goal['index-finger-phalanx-proximal'].p); h.pose(POSES.rest, h.root.userData.w); how = ''; }
   return h;
 }
 const T4 = new THREE.Matrix4(); function turn(a, b, c) { return T4.makeRotationFromEuler(E.set(a, b, c)); }

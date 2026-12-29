@@ -51,7 +51,7 @@ const TYPE = ['500 31px "Crimson Pro"', 'italic 500 31px "Crimson Pro"', '700 31
 // ---------- The rustle of a page ----------
 let sound = null, noise = null;
 export function wakeSound() { try { sound ||= new AudioContext(); if (sound.state === 'suspended') sound.resume(); } catch { /* no sound */ } }
-function rustle(k) {
+export function rustle(k) {
   if (!sound || sound.state !== 'running') return; const n = sound.sampleRate; if (!noise) { noise = sound.createBuffer(1, n, n); const d = noise.getChannelData(0); let g = 0; for (let i = 0; i < n; i++) { if (Math.random() < 0.004) g = Math.random(); g *= 0.9985; d[i] = (Math.random() * 2 - 1) * (0.3 + g); } }
   const s = sound.createBufferSource(), f = sound.createBiquadFilter(), v = sound.createGain(), t = sound.currentTime, len = 0.16 + 0.24 * k; s.buffer = noise; f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(2200 + Math.random() * 900, t); f.frequency.linearRampToValueAtTime(4600, t + len); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(0.05 * (0.5 + 0.5 * k), t + len * 0.35); v.gain.exponentialRampToValueAtTime(0.0004, t + len); s.connect(f).connect(v).connect(sound.destination); s.start(t, Math.random() * 0.5, len);
 }

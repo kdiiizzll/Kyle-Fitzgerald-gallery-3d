@@ -9,7 +9,7 @@ const PI = Math.PI, smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x
 export const TOP = { y: 1.105, z: -0.01, tilt: 0.62, w: 0.5, h: 0.43, pad: 0.039, ledge: -0.156 };
 export const onTop = () => new THREE.Matrix4().makeRotationX(TOP.tilt - PI / 2).setPosition(0, TOP.y, TOP.z);
 
-function marble(base, vein, line, o) { // stone with veins running through it; the shading in its hollows comes with the shape
+export function marble(base, vein, line, o) { // stone with veins running through it; the shading in its hollows comes with the shape
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, ...o }); m.customProgramCacheKey = () => 'stone' + line;
   m.onBeforeCompile = (s) => {
     s.uniforms.uBase = { value: new THREE.Color(base) }; s.uniforms.uVein = { value: new THREE.Color(vein) };
