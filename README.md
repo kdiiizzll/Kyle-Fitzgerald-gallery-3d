@@ -10,14 +10,16 @@ The Entrance Hall has a record player, and its music follows you through all fou
 
 Across from it, a leather King James Bible rests on a stand. In a headset, squeeze to take it: it stays in your hand as you walk, from hall to hall, and another squeeze sends it back. Turn its pages with your other hand: take a page by its edge and carry it over, or point and tap, and hold to leaf quickly. Touch a book in the contents to turn to it, and touch the red ribbon to come back to the contents. On a screen, click the Bible, then click or drag its pages.
 
+In a headset you can use the controllers or your bare hands, and change between them at any time: put the controllers down, or pick them up again. The Bible stays in your hand when you change; a record goes back to its place. With bare hands, point and pinch to choose; pinch and pull to walk (left hand) or turn (right hand); grab the records and the Bible; swipe the pages with a finger; and look into your open palm for the lights, the music and your height.
+
 Every painting has a brass nameplate beneath it and a reading stand beside it, with its description and scripture. Point at a stand and pull the trigger (or click it) to step up and read. The benches work the same way: point at one to sit down facing a painting, and walk or jump to get up.
 
 - `art/` holds the paintings.
 - `halls/` holds the halls: their shapes, their surfaces and their light, all worked out beforehand so a headset can draw them smoothly.
 - `music/` holds the six records: Bach's Prelude in C and "Jesu, Joy of Man's Desiring", Pachelbel's Canon in D, "Amazing Grace", and two pieces made for the gallery, "Lamplight" and "Candle Prayer".
 - `bible/` holds the whole King James Bible (the 1769 text, public domain, from the open-bibles collection), already set into 2,122 pages.
-- `hands/` holds the hand models, from the WebXR Input Profiles project (MIT license, included there).
-- `js/hall.js` shows a hall, `js/main.js` handles moving around and the doors, `js/labels.js` makes the nameplates and the reading stands and holds their words, `js/cards.js` letters the cards that appear in the air, `js/gramophone.js` builds the record player and its records, `js/music.js` plays the music, `js/bible.js` builds the Bible and its stand and turns the leaves, `js/pages.js` prints the pages, `js/hands.js` moves the visitor's hands.
+- `hands/` holds the hand models, from the WebXR Input Profiles project, and the licenses for them and for the hand poses (MIT).
+- `js/hall.js` shows a hall, `js/main.js` handles moving around and the doors, `js/hands.js` draws the hands and sleeves, `js/holdposes.js` holds the shape of a hand on a controller (measured by Meta), `js/palm.js` is the panel beside an open palm, `js/labels.js` makes the nameplates and the reading stands and holds their words, `js/cards.js` letters the cards that appear in the air, `js/gramophone.js` builds the record player and its records, `js/music.js` plays the music, `js/bible.js` builds the Bible and its stand and turns the leaves, `js/pages.js` prints the pages, `js/hands.js` moves the visitor's hands.
 
 There is no build step: changes to these files go live once they are pushed.
 

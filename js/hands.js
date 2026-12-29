@@ -1,6 +1,7 @@
 // The visitor's own hands. With bare hands they follow every finger; with controllers the fingers close as the buttons are pressed.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HOLD } from './holdposes.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const TONE = '#c8936c';      // a middle skin tone
@@ -22,7 +23,7 @@ export const POSES = {
 const loader = new GLTFLoader(), E = new THREE.Euler();
 
 function skin(nails) { // skin with knuckle creases, soft veins and real fingernails, all worked out on the hand at rest
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.52, specularIntensity: 0.6, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0xff9a78 });
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.52, specularIntensity: 0.6, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0xff9a78, transparent: true });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, shared, { uNail: { value: nails } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest, vRestN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position; vRestN = normal;');
@@ -45,11 +46,23 @@ function skin(nails) { // skin with knuckle creases, soft veins and real fingern
   lit.push(m); return m;
 }
 
-const cuffs = {}; function cuff(side) { // a shirt cuff and a dark sleeve, so the wrist does not simply end
-  if (!cuffs.shirt) { cuffs.shirt = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: 0.85, side: THREE.DoubleSide }); cuffs.coat = new THREE.MeshStandardMaterial({ color: 0x17151a, roughness: 0.92, side: THREE.DoubleSide }); cuffs.gold = new THREE.MeshStandardMaterial({ color: 0xd9a748, metalness: 1, roughness: 0.3 }); lit.push(cuffs.shirt, cuffs.coat, cuffs.gold); }
-  const g = new THREE.Group(), tube = (pts, m) => { const o = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), 36).rotateX(Math.PI / 2), m); o.scale.set(1.16, 0.84, 1); g.add(o); };
-  tube([[0.0285, 0.05], [0.0305, 0.012], [0.0312, 0.008], [0.0325, 0.0085], [0.0335, 0.014], [0.035, 0.05]], cuffs.shirt); tube([[0.034, 0.05], [0.036, 0.03], [0.0375, 0.026], [0.0395, 0.028], [0.041, 0.05], [0.046, 0.13], [0.05, 0.2]], cuffs.coat);
-  for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 14, 10), cuffs.gold); b.scale.y = 0.5; b.position.set(side * 0.03, -0.0235, 0.046 + i * 0.013); g.add(b); } return g;
+// A shirt cuff and a dark sleeve. At the wrist it turns with the hand; further back it bends towards the elbow, and fades out before it gets there.
+function cuff(side) {
+  const bend = { value: V(0, 0, 0) }, mats = [], cloth = (o, fades) => { const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, transparent: true, forceSinglePass: true, ...o }); mats.push(m); lit.push(m); m.customProgramCacheKey = () => 'sleeve' + !!fades;
+    m.onBeforeCompile = (s) => { s.uniforms.uBend = bend; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+      uniform vec3 uBend; varying float vBack;
+      vec3 bent(vec3 p, float z) { float a = length(uBend); if (a < 0.0005) return p; vec3 k = uBend / a; a *= smoothstep(0.004, 0.085, z); return p * cos(a) + cross(k, p) * sin(a) + k * dot(k, p) * (1.0 - cos(a)); }`)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = bent(objectNormal, position.z);').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = bent(transformed, position.z); vBack = position.z;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBack;'); if (fades) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1.0 - smoothstep(0.17, 0.245, vBack);'); };
+    return m; };
+  const shirt = cloth({ color: 0xf1ece2, roughness: 0.85 }), coat = cloth({ color: 0x17151a, roughness: 0.92 }, true), gold = cloth({ color: 0xd9a748, metalness: 1, roughness: 0.3 });
+  const g = new THREE.Group(), tube = (pts, m, folds) => { const geo = new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), 40).rotateX(Math.PI / 2).scale(1.16, 0.84, 1);
+    if (folds) { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), a = Math.atan2(p.getY(i), p.getX(i)), k = 1 + 0.028 * THREE.MathUtils.smoothstep(z, 0.05, 0.12) * Math.sin(z * 150 + 1.6 * Math.sin(a) + 0.9 * Math.sin(2 * a + 1)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, z); } geo.computeVertexNormals(); }
+    const o = new THREE.Mesh(geo, m); o.frustumCulled = false; g.add(o); };
+  const long = []; for (let z = 0.05; z <= 0.2501; z += 0.0065) long.push([0.041 + (z - 0.05) * 0.062, z]);
+  tube([[0.0285, 0.05], [0.0305, 0.012], [0.0312, 0.008], [0.0325, 0.0085], [0.0335, 0.014], [0.035, 0.05]], shirt); tube([[0.034, 0.05], [0.036, 0.03], [0.0375, 0.026], [0.0395, 0.028], ...long], coat, true);
+  for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 14, 10).scale(1, 0.5, 1).translate(side * 0.03, -0.0235, 0.046 + i * 0.013), gold); b.frustumCulled = false; g.add(b); }
+  g.userData = { bend, mats }; return g;
 }
 
 async function build(side) {
@@ -58,28 +71,50 @@ async function build(side) {
   // Each joint as seen from the one before it
   const local = {}, wristInv = bind.wrist.clone().invert(); for (const c of CHAINS) c.forEach((n, i) => { local[n] = (i ? bind[c[i - 1]].clone().invert() : wristInv.clone()).multiply(bind[n]); });
   const inMesh = mesh.matrixWorld.clone().invert(), nails = CHAINS.map((c) => { const t = c[c.length - 1]; return inMesh.clone().multiply(bones[t].matrixWorld).invert(); }); mesh.material.dispose(); mesh.material = skin(nails);
-  const sleeve = cuff(side === 'left' ? 1 : -1); root.add(sleeve); return { root, mesh, bones, local, sleeve, side };
+  mesh.material.customProgramCacheKey = () => 'skin'; const sleeve = cuff(side === 'left' ? 1 : -1); root.add(sleeve); return { root, mesh, bones, local, sleeve, side };
 }
 
-const W = new THREE.Matrix4(), M = new THREE.Matrix4(), one = V(1, 1, 1), ts = V(0, 0, 0);
+const W = new THREE.Matrix4(), M = new THREE.Matrix4(), one = V(1, 1, 1), ts = V(0, 0, 0), p1 = V(0, 0, 0), p2 = V(0, 0, 0), p3 = V(0, 0, 0), q1 = new THREE.Quaternion(), UP = V(0, 1, 0), BACK = V(0, 0, 1);
+const FORE = 0.255, UPPER = 0.29;                 // from wrist to elbow, and from elbow to shoulder
+const held = {}; for (const side of ['left', 'right']) { const s = side === 'left' ? -1 : 1; held[side] = {}; for (const n in HOLD) held[side][n] = HOLD[n].map(([x, y, z, a, b, c, d]) => ({ p: V(x * s, y, z), q: new THREE.Quaternion(a, b * s, c * s, d) })); }
 export async function makeHand(side) {
-  const h = await build(side), s = side === 'left' ? 1 : -1, now = { f: [...POSES.rest.f], thumb: [...POSES.rest.thumb], open: 0.05 }; h.root.visible = false; h.sleeve.matrixAutoUpdate = false;
-  const setBone = (n, m) => { const b = h.bones[n]; m.decompose(b.position, b.quaternion, ts); b.scale.set(1, 1, 1); };
-  h.pose = (want, wrist, dt) => { // bend towards a pose, with the wrist at a place
+  const h = await build(side), s = side === 'left' ? 1 : -1, now = { f: [...POSES.rest.f], thumb: [...POSES.rest.thumb], open: 0.05 }, press = [0, 0, 0, 0, 0]; h.root.visible = false; h.sleeve.matrixAutoUpdate = false;
+  // Every way of moving the hand sets goals; what is shown glides from one way to the next, so changing from controller to bare hand never jumps.
+  const goal = {}, was = {}; for (const n in h.bones) { goal[n] = { p: V(0, 0, 0), q: new THREE.Quaternion() }; was[n] = { p: V(0, 0, 0), q: new THREE.Quaternion() }; }
+  let how = '', t = 1; const set = (n, m) => m.decompose(goal[n].p, goal[n].q, ts), wrist = h.bones.wrist, { bend, mats } = h.sleeve.userData; mats.push(h.mesh.material); h.alpha = 0;
+  function show(kind, dt) {
+    if (kind !== how) { if (how && h.alpha > 0.05 && dt !== undefined) { for (const n in goal) { was[n].p.copy(h.bones[n].position); was[n].q.copy(h.bones[n].quaternion); } t = 0; } else t = 1; how = kind; }
+    t = dt === undefined ? 1 : Math.min(1, t + dt / 0.24); const k = t * t * (3 - 2 * t); for (const n in goal) { const b = h.bones[n], g = goal[n]; if (k === 1) { b.position.copy(g.p); b.quaternion.copy(g.q); } else { b.position.copy(was[n].p).lerp(g.p, k); b.quaternion.copy(was[n].q).slerp(g.q, k); } b.scale.set(1, 1, 1); }
+    h.sleeve.matrix.compose(wrist.position, wrist.quaternion, one); h.sleeve.matrixWorldNeedsUpdate = true;
+  }
+  h.fade = (on, dt) => { h.alpha = THREE.MathUtils.clamp(h.alpha + (on ? dt : -dt) / 0.2, 0, 1); for (const m of mats) m.opacity = h.alpha; h.root.visible = h.alpha > 0.01; };
+  h.pose = (want, at, dt) => { // bend towards a pose, with the wrist at a place
     const k = dt === undefined ? 1 : 1 - Math.exp(-dt * 16); want.f.forEach((v, i) => { now.f[i] += (v - now.f[i]) * k; }); want.thumb.forEach((v, i) => { now.thumb[i] += (v - now.thumb[i]) * k; }); now.open += (want.open - now.open) * k;
-    W.compose(wrist.position, wrist.quaternion, one); setBone('wrist', W); h.sleeve.matrix.copy(W); h.sleeve.matrixWorldNeedsUpdate = true;
+    W.compose(at.position, at.quaternion, one); set('wrist', W);
     CHAINS.forEach((c, f) => { M.copy(W); c.forEach((n, i) => {
       M.multiply(h.local[n]); if (f === 0) { if (i === 0) M.multiply(turn(-now.thumb[1], now.thumb[0] * s * -1, 0)); else if (i < 3) M.multiply(turn(-now.thumb[2] * (i === 1 ? 0.7 : 1), 0, 0)); } else { const a = now.f[f - 1], spread = (f - 2.3) * now.open; if (i === 1) M.multiply(turn(-a * 0.95, spread * s, 0)); else if (i === 2) M.multiply(turn(-a * 1.15, 0, 0)); else if (i === 3) M.multiply(turn(-a * 0.7, 0, 0)); }
-      setBone(n, M);
-    }); });
+      set(n, M);
+    }); }); show('pose', dt);
   };
-  h.follow = (joints) => { // bare hands: every joint where the headset sees it
-    for (const n in h.bones) { const j = joints[n]; if (j && j.visible) { h.bones[n].position.copy(j.position); h.bones[n].quaternion.copy(j.quaternion); } } const w = joints.wrist; if (w) { h.sleeve.matrix.compose(w.position, w.quaternion, one); h.sleeve.matrixWorldNeedsUpdate = true; }
+  h.hold = (grip, want, dt) => { // round a controller: how far the thumb, index, middle, ring and little finger are pressed
+    const k = dt === undefined ? 1 : 1 - Math.exp(-dt * 22); want.forEach((v, i) => { press[i] += (v - press[i]) * k; });
+    for (const n in goal) { const [a, b] = held[side][n], i = n[0] === 't' ? 0 : n[0] === 'i' ? 1 : n[0] === 'm' ? 2 : n[0] === 'r' ? 3 : n[0] === 'p' ? 4 : -1, v = i < 0 ? press[2] : press[i], g = goal[n]; g.p.lerpVectors(a.p, b.p, v).applyQuaternion(grip.quaternion).add(grip.position); g.q.slerpQuaternions(a.q, b.q, v).premultiply(grip.quaternion); }
+    show('hold', dt);
   };
+  h.follow = (joints, dt) => { // bare hands: every joint where the headset sees it
+    for (const n in goal) { const j = joints[n]; if (j && j.visible) { goal[n].p.copy(j.position); goal[n].q.copy(j.quaternion); } } show('follow', dt);
+  };
+  h.still = (dt) => { if (how) show(how, dt); };      // lost from sight for a moment: stay where it was
+  // The forearm: from the wrist to where the elbow must be, given where the head is and which way the body faces
+  const now3 = V(0, 0, 0); h.arm = (eye, facing, dt) => {
+    q1.setFromAxisAngle(UP, facing); const shoulder = p1.set(-s * 0.17, -0.21, 0.05).applyQuaternion(q1).add(eye), to = shoulder.sub(wrist.position), far = Math.max(0.08, to.length()), dir = to.normalize(), L = Math.min(far, FORE + UPPER - 0.004), x = (FORE * FORE + L * L - UPPER * UPPER) / (2 * L), out = Math.sqrt(Math.max(0, FORE * FORE - x * x));
+    const pole = p2.set(-s * 0.55, -1, 0.3).applyQuaternion(q1); pole.addScaledVector(dir, -pole.dot(dir)).normalize(); const elbow = p3.copy(dir).multiplyScalar(x).addScaledVector(pole, out).normalize().applyQuaternion(q1.copy(wrist.quaternion).invert());
+    const a = Math.min(1.05, BACK.angleTo(elbow) * 0.85); pole.crossVectors(BACK, elbow); if (pole.lengthSq() > 1e-8) pole.normalize().multiplyScalar(a); now3.lerp(pole, dt === undefined ? 1 : 1 - Math.exp(-dt * 14)); bend.value.copy(now3); h.bend = now3.length();
+  };
+  // Where finger and thumb meet when they close, seen from the controller
+  { gripWrist(side, h.root.userData.w = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }); h.pose(POSES.pinch, h.root.userData.w); h.pinchAt = goal['index-finger-tip'].p.clone().lerp(goal['thumb-tip'].p, 0.5); h.pose(POSES.rest, h.root.userData.w); how = ''; }
   return h;
 }
 const T4 = new THREE.Matrix4(); function turn(a, b, c) { return T4.makeRotationFromEuler(E.set(a, b, c)); }
-// Where the wrist sits when a controller is held: the palm around its handle, back of the hand outwards.
-export function gripWrist(side, out) {
-  const s = side === 'left' ? -1 : 1, X = V(0, 0, s), Y = V(s, 0, 0), Z = V(0, 1, 0); out.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1, 0, 0))); out.position.set(s * 0.028, 0.078, 0.012); return out;
-}
+// Where the wrist sits when a controller is held
+export function gripWrist(side, out) { out.position.copy(held[side].wrist[0].p); out.quaternion.copy(held[side].wrist[0].q); return out; }

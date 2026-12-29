@@ -107,7 +107,7 @@ export async function makeGramophone(changed = () => {}) {
   function landed(rec) { rec.state = 'on'; on = rec; last = rec.id; spin = 2 * Math.atan2(rec.mesh.quaternion.y, rec.mesh.quaternion.w); music.record(rec.id); music.toggle(true); try { localStorage.setItem('gallery-record', rec.id); } catch { /* storage blocked */ } changed(); }
   function tap(rec) { if (rec.state === 'on') { lift(); send(rec, 'home'); } else if (!(rec.state === 'fly' && rec.to === 'plate')) lay(rec); }
   const local = (v) => group.worldToLocal(v), hand = V(0, 0, 0);
-  function handAt(w) { const j = w.src && w.src.hand && w.hand.joints && w.hand.joints['index-finger-tip']; if (j && j.visible) j.getWorldPosition(hand); else { w.c.updateWorldMatrix(true, false); hand.set(0, 0, -0.06).applyMatrix4(w.c.matrixWorld); } return local(hand.clone()); }
+  function handAt(w) { const j = w.joints && w.joints['index-finger-tip']; if (j && j.visible) j.getWorldPosition(hand); else { w.c.updateWorldMatrix(true, false); hand.set(0, 0, -0.06).applyMatrix4(w.c.matrixWorld); } return local(hand.clone()); }
   function within(w, far) { if (!here) return null; const h = handAt(w); let best = null, bd = far; for (const r of records) { if (r.state === 'held') continue; const d = Math.min(h.distanceTo(r.mesh.position), r.state === 'home' ? h.distanceTo(r.sleeve) : 9); if (d < bd) { bd = d; best = r; } } return best; }
   { const r = find(last); r.state = 'on'; on = r; needle = music.on ? 1 : 0; music.record(r.id); music.needle(music.on); }
 
@@ -140,7 +140,7 @@ export async function makeGramophone(changed = () => {}) {
         if (r.state === 'home') { m.position.copy(r.homeAt(0.035 * r.hot)); m.quaternion.copy(r.homeQ); }
         else if (r.state === 'on') { m.position.set(PLATE.x, PLATE.y + 0.012 * r.hot * (needle < 0.6 ? 1 : 0), PLATE.z); m.quaternion.setFromAxisAngle(Y, spin); }
         else if (r.state === 'held') {
-          held.t += dt; const h = held.w, tip = h.src && h.src.hand; if (tip) { p.copy(handAt(h)); ghost.copy(eye || p); local(ghost); const a = Math.atan2(p.x - ghost.x, p.z - ghost.z); p.x += Math.sin(a) * 0.1; p.z += Math.cos(a) * 0.1; q.setFromAxisAngle(Y, a + Math.PI); } else { h.c.updateWorldMatrix(true, false); p.set(0, 0, -0.18).applyMatrix4(h.c.matrixWorld); local(p); h.c.getWorldQuaternion(q); q.premultiply(flat.copy(group.quaternion).invert()); }
+          held.t += dt; const h = held.w, tip = h.bare; if (tip) { p.copy(handAt(h)); ghost.copy(eye || p); local(ghost); const a = Math.atan2(p.x - ghost.x, p.z - ghost.z); p.x += Math.sin(a) * 0.1; p.z += Math.cos(a) * 0.1; q.setFromAxisAngle(Y, a + Math.PI); } else { h.c.updateWorldMatrix(true, false); p.set(0, 0, -0.18).applyMatrix4(h.c.matrixWorld); local(p); h.c.getWorldQuaternion(q); q.premultiply(flat.copy(group.quaternion).invert()); }
           const away = Math.hypot(p.x - PLATE.x, p.z - PLATE.z), pull = ease(clamp((0.26 - away) / 0.16, 0, 1)) * clamp((0.4 - Math.abs(p.y - PLATE.y)) / 0.15, 0, 1) * 0.75; if (pull) { p.lerp(ghost.set(PLATE.x, PLATE.y + 0.05, PLATE.z), pull); up.copy(Y).applyQuaternion(q); q.slerp(flat.setFromUnitVectors(up, Y).multiply(q), pull); }   // drawn level and centred over the turntable
           const k = 1 - Math.exp(-dt * (6 + 60 * Math.min(1, held.t * 2.5))); m.position.lerp(p, k); m.quaternion.slerp(q, k);
         } else { // on its own way: out of the sleeve, over in an arc, and down
