@@ -2,12 +2,14 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { paint, walnut, shade } from './gramophone.js';
+import { paint, shade } from './gramophone.js';
+import { makeHold, onTop, TOP, SIGN } from './hold.js';
 import { PAGE, openIndex, fetchPage, drawPage, bookAt, bookOnContents } from './pages.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (t) => t * t * (3 - 2 * t), PI = Math.PI;
 export const LEAF = { w: 0.158, h: 0.158 * PAGE.h / PAGE.w };
-const W = LEAF.w, H = LEAF.h, THICK = 0.042, BOARD = 0.0036, LAP = 0.0055, NX = 22, NY = 5, STAND = { h: 1.06, tilt: 0.5 };
+const W = LEAF.w, H = LEAF.h, THICK = 0.032, BOARD = 0.0036, LAP = 0.0055, NX = 22, NY = 5, REST = 1.35;      // its size on the stand
+export const HELD = 1.6;                         // it grows to this many times its size when a visitor picks it up
 const CLOSED = 'gallery-bible';
 
 // ---------- The binding ----------
@@ -18,7 +20,7 @@ let grainMap = null; function grain() { // the pebbled skin of the leather, as h
 const DISPLAY = '"Cormorant Garamond", Georgia, serif';
 function tooled(w, h, f) { // black leather with gold: returns its colour and its metal
   const draw = (gold, ground) => (x) => { x.fillStyle = ground; x.fillRect(0, 0, w, h); x.fillStyle = x.strokeStyle = gold; f(x, w, h); };
-  return { map: canvas(w, h, draw('#e2b565', '#191315')), metalnessMap: plain(canvas(w, h, draw('#0040ff', '#00a000'))), roughnessMap: null };
+  const fine = (d) => canvas(w * 2, h * 2, (x) => { x.scale(2, 2); d(x); }); return { map: fine(draw('#e2b565', '#191315')), metalnessMap: plain(fine(draw('#0040ff', '#00a000'))), roughnessMap: null };
 }
 function leather(t) { const m = new THREE.MeshStandardMaterial({ color: t ? 0xffffff : 0x191315, metalness: t ? 1 : 0, roughness: t ? 1 : 0.62, bumpMap: grain(), bumpScale: 0.9 }); if (t) { m.map = t.map; m.metalnessMap = m.roughnessMap = t.metalnessMap; } return m; }
 function boardShape(side) { // one cover, hinged at x = 0; side -1 is the front cover
@@ -28,17 +30,24 @@ function boardShape(side) { // one cover, hinged at x = 0; side -1 is the front 
 }
 
 // ---------- Pages as textures: the open ones and their neighbours are kept ready ----------
-function printer(renderer, slots = 9) {
-  const pool = Array.from({ length: slots }, () => { const c = document.createElement('canvas'); c.width = PAGE.w; c.height = PAGE.h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return { c, x: c.getContext('2d', { alpha: false }), t, p: -1, used: 0, ready: false, lit: -1 }; }), wish = []; let busy = false, tick = 0;
-  async function draw(s, p, lit) { s.p = p; s.ready = false; s.lit = lit; try { await fetchPage(p); if (s.p !== p) return; drawPage(s.x, p, lit); s.t.needsUpdate = true; renderer.initTexture(s.t); s.ready = true; } catch (e) { console.error(e); if (s.p === p) { s.p = -1; s.used = 0; } } }
+// Printed at one and a half times the layout's size on a headset, twice on a computer: enough for the page to stay crisp held close to the eyes.
+const FINE = /Quest|OculusBrowser/i.test(navigator.userAgent) ? 1.5 : 2;
+function printer(renderer, slots = 8) {
+  const press = document.createElement('canvas'), x = press.getContext('2d'); press.width = PAGE.w * FINE; press.height = PAGE.h * FINE; x.fontKerning = 'normal'; if ('textRendering' in x) x.textRendering = 'geometricPrecision';      // one sheet, used for every page
+  const pool = Array.from({ length: slots }, () => { const t = new THREE.CanvasTexture(press); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { t, p: -1, used: 0, ready: false, lit: -1 }; }), wish = []; let busy = false, tick = 0;
+  const print = (s, p, lit) => { x.setTransform(FINE, 0, 0, FINE, 0, 0); drawPage(x, p, lit); s.t.needsUpdate = true; renderer.initTexture(s.t); };
+  async function draw(s, p, lit) { s.p = p; s.ready = false; s.lit = lit; try { await fetchPage(p); if (s.p !== p) return; print(s, p, lit); s.ready = true; } catch (e) { console.error(e); if (s.p === p) { s.p = -1; s.used = 0; } } }
+  const again = () => pool.forEach((s) => { s.p = -1; s.ready = false; s.used = 0; }); renderer.domElement.addEventListener('webglcontextrestored', again);
+  if (!TYPE.every((f) => document.fonts.check(f, 'Aa'))) document.fonts.addEventListener('loadingdone', again);      // the proper typeface came late: print the pages again
   return {
-    get(p, lit = -1) { tick++; let s = pool.find((q) => q.p === p); if (!s) { s = pool.reduce((a, b) => (a.used <= b.used ? a : b)); s.used = tick; draw(s, p, lit); } else if (s.lit !== lit && s.ready) { s.lit = lit; drawPage(s.x, p, lit); s.t.needsUpdate = true; } s.used = tick; return s; },
+    get(p, lit = -1) { tick++; let s = pool.find((q) => q.p === p); if (!s) { s = pool.reduce((a, b) => (a.used <= b.used ? a : b)); s.used = tick; draw(s, p, lit); } else if (s.lit !== lit && s.ready) { s.lit = lit; print(s, p, lit); } s.used = tick; return s; },
     ready: (p) => pool.some((q) => q.p === p && q.ready),
     soon(list) { wish.length = 0; wish.push(...list); },
     async work() { if (busy) return; while (wish.length) { const p = wish.shift(); if (pool.some((q) => q.p === p)) continue; busy = true; const s = pool.reduce((a, b) => (a.used <= b.used ? a : b)); s.used = tick; await draw(s, p, -1); busy = false; return; } }
   };
 }
 
+const TYPE = ['500 31px "Crimson Pro"', 'italic 500 31px "Crimson Pro"', '700 31px "Crimson Pro"', '700 40px "Cormorant Garamond"'];
 // ---------- The rustle of a page ----------
 let sound = null, noise = null;
 export function wakeSound() { try { sound ||= new AudioContext(); if (sound.state === 'suspended') sound.resume(); } catch { /* no sound */ } }
@@ -48,20 +57,21 @@ function rustle(k) {
 }
 
 export async function makeBible(renderer, changed = () => {}) {
-  const [info] = await Promise.all([openIndex(), Promise.race([Promise.all(['500 31px "Crimson Pro"', 'italic 500 31px "Crimson Pro"', '700 31px "Crimson Pro"', '700 40px "Cormorant Garamond"'].map((f) => document.fonts.load(f, 'Aa’'))).catch(() => {}), new Promise((r) => setTimeout(r, 4000))])]), last = Math.floor(info.pages / 2) - 1;
+  const [info] = await Promise.all([openIndex(), Promise.race([Promise.all(TYPE.map((f) => document.fonts.load(f, 'Aa’'))).catch(() => {}), new Promise((r) => setTimeout(r, 4000))])]), last = Math.floor(info.pages / 2) - 1;
   const book = new THREE.Group(), lit = [], std = (o) => { const m = new THREE.MeshStandardMaterial(o); lit.push(m); return m; }, dimmed = [], prints = printer(renderer);
 
   // Covers and spine
   const front = tooled(700, Math.round(700 * (H + LAP * 2) / (W + LAP)), (x, w, h) => { x.lineWidth = 5; x.strokeRect(34, 34, w - 68, h - 68); x.lineWidth = 2; x.strokeRect(46, 46, w - 92, h - 92); x.textAlign = 'center'; x.font = '700 124px ' + DISPLAY; x.fillText('HOLY', w / 2, h * 0.4); x.fillText('BIBLE', w / 2, h * 0.4 + 128); x.fillRect(w / 2 - 9, h * 0.6 + 6, 18, 128); x.fillRect(w / 2 - 42, h * 0.6 + 42, 84, 18); });
-  const spineArt = tooled(256, 1160, (x, w, h) => { for (const y of [0.1, 0.27, 0.62, 0.82]) for (const d of [-26, 26]) x.fillRect(0, h * y + d - 2, w, 4); x.textAlign = 'center'; x.font = '700 66px ' + DISPLAY; x.fillText('HOLY', w / 2, h * 0.42); x.fillText('BIBLE', w / 2, h * 0.42 + 72); x.font = '600 34px ' + DISPLAY; x.fillText('KING JAMES', w / 2, h * 0.715); x.fillText('VERSION', w / 2, h * 0.715 + 38); x.fillRect(w / 2 - 4, h * 0.875, 8, 62); x.fillRect(w / 2 - 20, h * 0.875 + 18, 40, 8); });
+  const spineArt = tooled(200, 1160, (x, w, h) => { for (const y of [0.1, 0.27, 0.62, 0.82]) for (const d of [-26, 26]) x.fillRect(0, h * y + d - 2, w, 4); x.textAlign = 'center'; x.font = '700 58px ' + DISPLAY; x.fillText('HOLY', w / 2, h * 0.42); x.fillText('BIBLE', w / 2, h * 0.42 + 66); x.font = '600 29px ' + DISPLAY; x.fillText('KING JAMES', w / 2, h * 0.715); x.fillText('VERSION', w / 2, h * 0.715 + 38); x.fillRect(w / 2 - 4, h * 0.875, 8, 62); x.fillRect(w / 2 - 20, h * 0.875 + 18, 40, 8); });
   const mFront = leather(front), mBack = leather(null), mSpine = leather(spineArt); mSpine.side = THREE.DoubleSide; lit.push(mFront, mBack, mSpine); mBack.bumpMap = grain(); for (const m of [mFront, mBack]) m.bumpMap = grain();
   const leftHalf = new THREE.Group(), rightHalf = new THREE.Group(), leftBoard = new THREE.Mesh(boardShape(-1), mFront), rightBoard = new THREE.Mesh(boardShape(1), mBack); leftHalf.add(leftBoard); rightHalf.add(rightBoard); book.add(leftHalf, rightHalf);
   const SN = 20, SR = 60, spineGeo = new THREE.PlaneGeometry(1, 1, SN, SR), spine = new THREE.Mesh(spineGeo, mSpine); spine.frustumCulled = false; book.add(spine);
   // Page blocks: a paper surface, and three gilded edges
   const gilt = std({ map: canvas(64, 256, (x, w, h) => { x.fillStyle = '#d9a94f'; x.fillRect(0, 0, w, h); for (let i = 0; i < h; i++) { x.fillStyle = i % 2 ? 'rgba(120,76,20,' + (0.15 + Math.random() * 0.4) + ')' : 'rgba(255,232,170,' + Math.random() * 0.35 + ')'; x.fillRect(0, i, w, 1); } }), metalness: 0.75, roughness: 0.36, side: THREE.DoubleSide });
-  // Small print seen from arm's length turns pale: look at a sharper copy of the page, and press the ink a little harder
+  // Small print seen from arm's length shimmers or turns pale: look at four places inside every dot of the view, in a sharper copy of the page, and press the ink a little harder
   const inked = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
-      vec3 ink = texture2D(map, vMapUv, -0.6).rgb; diffuseColor.rgb *= ink * pow(clamp(ink / vec3(0.905, 0.838, 0.7), 0.0, 1.0), vec3(0.75));
+      vec2 ax = dFdx(vMapUv), ay = dFdy(vMapUv); vec3 ink = (texture2D(map, vMapUv + ax * 0.125 + ay * 0.375, -1.0).rgb + texture2D(map, vMapUv - ax * 0.125 - ay * 0.375, -1.0).rgb + texture2D(map, vMapUv + ax * 0.375 - ay * 0.125, -1.0).rgb + texture2D(map, vMapUv - ax * 0.375 + ay * 0.125, -1.0).rgb) * 0.25;
+      diffuseColor.rgb *= ink * pow(clamp(ink / vec3(0.905, 0.838, 0.7), 0.0, 1.0), vec3(0.6));
     #endif`); };
   const sheet = (o) => { const m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, ...o }); dimmed.push(m); m.onBeforeCompile = inked; m.customProgramCacheKey = () => 'inked'; return m; };
   function grid(ny, flip) { const g = new THREE.BufferGeometry(), n = (NX + 1) * ny, uv = new Float32Array(n * 2), ix = []; for (let j = 0; j < ny; j++) for (let i = 0; i <= NX; i++) { const k = j * (NX + 1) + i; uv[k * 2] = flip ? 1 - i / NX : i / NX; uv[k * 2 + 1] = j / (ny - 1); if (j < ny - 1 && i < NX) { const a = k, b = k + 1, c = k + NX + 1, d = c + 1; if (flip) ix.push(a, c, b, b, c, d); else ix.push(a, b, c, b, d, c); } } g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(ix); return g; }
@@ -87,7 +97,8 @@ export async function makeBible(renderer, changed = () => {}) {
 
   // ---------- A ribbon to come back to the contents ----------
   const silk = std({ color: 0x9c1420, roughness: 0.45, side: THREE.DoubleSide }), RN = 26, ribbonGeo = new THREE.PlaneGeometry(1, 1, 1, RN), ribbon = new THREE.Mesh(ribbonGeo, silk); ribbon.frustumCulled = false; book.add(ribbon);
-  function layRibbon(t) { const p = ribbonGeo.attributes.position; for (let j = 0; j <= RN; j++) { const v = j / RN, y = H / 2 - v * (H + 0.042), over = Math.max(0, -H / 2 - y), z = over ? Math.max(0.001, rise(1, 0.0058) + 0.0007 - over * 0.25 - over * over * 9) : rise(1, 0.0058) + 0.0007, sway = over * Math.sin(t * 1.1) * 0.08 * open, wide = 0.0027; for (let i = 0; i < 2; i++) p.setXYZ(j * 2 + i, 0.0058 + (i ? wide : -wide) + sway + over * 0.12, y - (over > 0.04 && i ? 0.004 : 0), open > 0.02 ? z : over ? THICK / 2 - over * 0.2 : THICK / 2); } p.needsUpdate = true; ribbonGeo.computeVertexNormals(); }
+  let tail = 0;      // how much of its end hangs out: none while the book stands on its ledge
+  function layRibbon(t) { const p = ribbonGeo.attributes.position; for (let j = 0; j <= RN; j++) { const v = j / RN, y = H / 2 - v * (H + 0.042 * tail), over = Math.max(0, -H / 2 - y), z = over ? Math.max(0.001, rise(1, 0.0058) + 0.0007 - over * 0.25 - over * over * 9) : rise(1, 0.0058) + 0.0007, sway = over * Math.sin(t * 1.1) * 0.08 * open, wide = 0.0027; for (let i = 0; i < 2; i++) p.setXYZ(j * 2 + i, 0.0058 + (i ? wide : -wide) + sway + over * 0.12, y - (over > 0.04 && i ? 0.004 : 0), open > 0.02 ? z : over ? THICK / 2 - over * 0.2 : THICK / 2); } p.needsUpdate = true; ribbonGeo.computeVertexNormals(); }
 
   // ---------- Leaves in the air ----------
   const leaves = Array.from({ length: 4 }, () => { const a = grid(NY, false), b = grid(NY, true); b.setAttribute('position', a.attributes.position); b.setAttribute('color', a.attributes.color); const f = new THREE.Mesh(a, sheet({})), k = new THREE.Mesh(b, sheet({})); f.frustumCulled = k.frustumCulled = false; f.visible = k.visible = false; book.add(f, k); return { f, k, geo: a }; });
@@ -107,19 +118,15 @@ export async function makeBible(renderer, changed = () => {}) {
   let blur = null; const filler = () => { if (!blur) { const c = document.createElement('canvas'); c.width = 256; c.height = 364; const x = c.getContext('2d'); x.fillStyle = '#f2ead8'; x.fillRect(0, 0, 256, 364); x.fillStyle = 'rgba(50,38,28,0.55)'; for (let k = 0; k < 2; k++) for (let y = 32; y < 346; y += 8.8) { const end = 104 * (Math.random() < 0.2 ? 0.55 : 1); for (let a = 0; a < end;) { const b = Math.min(end - a, 5 + Math.random() * 15); x.fillRect(18 + k * 113 + a, y, b, 2.6); a += b + 3; } } blur = new THREE.CanvasTexture(c); blur.colorSpace = THREE.SRGBColorSpace; } return blur; };
 
   // ---------- The stand it rests on ----------
-  const stand = new THREE.Group(), wood = std({ map: walnut(), color: 0x9c8478, roughness: 0.36 }), brass = std({ color: 0xd9a748, metalness: 1, roughness: 0.24 });
-  { const parts = { w: [], b: [] }, add = (k, g, x, y, z, rx = 0, wide = 1) => { g = g.index ? g.toNonIndexed() : g; if (k === 'w') { const p = g.attributes.position, u = g.attributes.uv, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const side = Math.abs(n.getX(i)) > 0.6; u.setXY(i, p.getY(i) * 0.9 + (wide > 1 ? p.getX(i) : 0), (side ? p.getZ(i) : p.getX(i)) * 2); } } g.rotateX(rx).translate(x, y, z); for (const q of Object.keys(g.attributes)) if (!/^(position|normal|uv)$/.test(q)) g.deleteAttribute(q); parts[k].push(g); }, bx = (w, h, d, r = 0.006) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), lathe = (pts) => new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), 40);
-    add('w', lathe([[0.0, 0], [0.19, 0], [0.195, 0.02], [0.185, 0.04], [0.13, 0.055], [0.085, 0.09], [0.06, 0.14], [0.048, 0.2], [0.042, 0.42], [0.046, 0.6], [0.06, 0.66], [0.05, 0.7], [0.036, 0.74], [0.036, 0.86], [0.055, 0.93], [0.06, 0.96], [0, 0.97]]), 0, 0, 0); for (const [r, y] of [[0.0625, 0.66], [0.0495, 0.2], [0.187, 0.044]]) add('b', new THREE.TorusGeometry(r, 0.0035, 10, 48).rotateX(PI / 2), 0, y, 0);
-    const c = Math.cos(STAND.tilt), s = Math.sin(STAND.tilt), on = (y, z) => [STAND.h + y * s + z * c, -y * c + z * s]; const top = (k, g, x, y, z) => { const [a, b] = on(y, z); add(k, g, x, a, b, STAND.tilt - PI / 2, 2); }; top('w', bx(0.46, 0.36, 0.022, 0.008), 0, 0, -0.012); top('w', bx(0.46, 0.022, 0.05, 0.007), 0, -0.169, 0.012); top('b', bx(0.44, 0.005, 0.004, 0.002), 0, 0.162, 0.0); add('w', bx(0.14, 0.07, 0.08, 0.012), 0, 0.985, 0);
-    stand.add(new THREE.Mesh(mergeGeometries(parts.w), wood), new THREE.Mesh(mergeGeometries(parts.b), brass)); }
-  const plate = std({ map: canvas(900, 150, (x, w, h) => { x.fillStyle = '#1b100a'; x.fillRect(0, 0, w, h); x.strokeStyle = x.fillStyle = '#e3bd72'; x.lineWidth = 2; x.strokeRect(5, 5, w - 10, h - 10); x.textAlign = 'center'; x.font = '600 50px ' + DISPLAY; x.fillText('Take the Bible with you as you walk', w / 2, 64); x.font = '500 33px ' + DISPLAY; x.fillText('Hold it in one hand and turn its pages with the other', w / 2, 114); }), roughness: 0.42 }), sign = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.065), plate);
-  { const c = Math.cos(STAND.tilt), s = Math.sin(STAND.tilt); sign.position.set(0, STAND.h - 0.169 * s - 0.028, 0.169 * c + 0.03); sign.rotation.x = -0.12; stand.add(sign); }
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72), new THREE.MeshBasicMaterial({ map: shade(0.72, 0.72, 0.34), color: 0, transparent: true, opacity: 0.75, depthWrite: false })); shadow.rotation.x = -PI / 2; shadow.position.y = 0.012; shadow.renderOrder = 3; stand.add(shadow);
-  const lamp = new THREE.PointLight(0xffdfae, 2.2, 5, 0); lamp.position.set(0.5, 2.5, 1.5); stand.add(lamp);
-  const unseen = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }), standHit = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.42, 0.42), unseen); standHit.position.set(0, STAND.h + 0.05, 0); standHit.userData.bible = 'stand'; stand.add(standHit);
+  const stand = new THREE.Group(), hold = makeHold((m) => lit.push(m)); stand.add(hold);
+  const plate = std({ map: canvas(1350, 240, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#c99a45'); g.addColorStop(0.5, '#e2bb68'); g.addColorStop(1, '#c2913d'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = '#4a3010'; x.lineWidth = 5; x.strokeRect(16, 16, w - 32, h - 32); x.fillStyle = '#24140a'; x.textAlign = 'center'; x.font = '700 84px ' + DISPLAY; x.fillText('Take the Bible with you as you walk', w / 2, 112); x.font = '600 54px ' + DISPLAY; x.fillText('Hold it in one hand and turn its pages with the other', w / 2, 186); }), metalness: 0.25, roughness: 0.42 }); plate.map.anisotropy = 16; plate.emissiveMap = plate.map; plate.emissive.set(0x4a4a4a);
+  const brass = std({ color: 0xd9a748, metalness: 1, roughness: 0.3 }), sign = new THREE.Mesh(new RoundedBoxGeometry(0.38, 0.0676, 0.008, 3, 0.003), brass), face = new THREE.Mesh(new THREE.PlaneGeometry(0.374, 0.0638), plate); face.position.z = 0.0043; sign.add(face); sign.position.set(0, SIGN.y, SIGN.z); sign.rotation.x = SIGN.rx; stand.add(sign);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.86), new THREE.MeshBasicMaterial({ map: shade(0.86, 0.86, 0.36), color: 0, transparent: true, opacity: 0.62, depthWrite: false })); shadow.rotation.x = -PI / 2; shadow.position.y = 0.012; shadow.renderOrder = 3; stand.add(shadow);
+  const lamp = new THREE.PointLight(0xffdfae, 2.2, 5, 0); lamp.position.set(0.85, 2.7, 1.55); stand.add(lamp);
+  const unseen = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }), standHit = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.42, 0.46), unseen); standHit.position.set(0, TOP.y + 0.03, TOP.z); standHit.userData.bible = 'stand'; stand.add(standHit);
   const pageHit = new THREE.Mesh(new THREE.PlaneGeometry(W * 2 + 0.03, H + 0.09), unseen); pageHit.position.set(0, -0.02, THICK / 2 + 0.004); pageHit.userData.bible = 'page'; book.add(pageHit);
   // Resting place, in the stand's own space: closed, face up
-  const rest = new THREE.Object3D(); { const c = Math.cos(STAND.tilt), s = Math.sin(STAND.tilt); rest.quaternion.setFromEuler(new THREE.Euler(STAND.tilt - PI / 2, 0, 0)); rest.position.set(-W / 2, STAND.h - 0.039 * s + (BOARD + 0.0005) * c, 0.039 * c + (BOARD + 0.0005) * s); stand.add(rest); }
+  const rest = new THREE.Object3D(); { onTop().multiply(new THREE.Matrix4().makeTranslation(-W / 2 * REST, TOP.ledge + (H / 2 + 0.004) * REST, TOP.pad + BOARD * REST)).decompose(rest.position, rest.quaternion, V(1, 1, 1)); stand.add(rest); }
 
   // ---------- State ----------
   let at = 1, base = 1, state = 'stand', turns = [], drag = null, time = 0, seen = 1, want = 0, fly = null, glow = -1, warm = 0, held = null, riffle = 0, here = true;
@@ -139,18 +146,18 @@ export async function makeBible(renderer, changed = () => {}) {
   reshape(); layRibbon(0);
   const api = {
     book, stand, info, standHit, pageHit, tap, turn, jump, uvOf, on,
-    get at() { return at; }, get last() { return last; }, get state() { return state; }, get open() { return open; }, get holder() { return held; }, get turning() { return turns.length; }, get dragging() { return drag; }, pagesNow: () => [leftOf(at), rightOf(at)], ready: (p) => prints.ready(p),
+    get at() { return at; }, get last() { return last; }, get state() { return state; }, get open() { return open; }, get holder() { return held; }, get size() { return book.scale.x; }, get turning() { return turns.length; }, get dragging() { return drag; }, pagesNow: () => [leftOf(at), rightOf(at)], ready: (p) => prints.ready(p),
     name() { const i = bookAt(rightOf(at)); return i < 0 ? '' : info.books[i].name; },
     get here() { return here; }, get hits() { return state === 'held' ? [pageHit] : state === 'stand' && here ? [standHit] : []; },
     wake() { warm = 12; for (const g of [book, stand]) g.traverse((o) => { if (o.userData.cull === undefined) o.userData.cull = o.frustumCulled; o.frustumCulled = false; }); },
-    place(hall, house) { // on the right of the Entrance Hall, across from the record player. Its leather is lit by whichever hall it is carried through.
-      seen = 0.2 + 0.8 * house; here = stand.visible = hall.id === 'entrance'; lit.forEach((m) => { m.envMap = hall.room; m.needsUpdate = true; }); if (state !== 'held') api.settle(); api.wake(); if (!here) return; const x = hall.info.W / 2 - 0.62, z = -3; stand.position.set(x, 0, z); stand.rotation.y = -PI / 2; stand.updateMatrixWorld(true); hall.block((a, b) => a > x - 0.42 && Math.abs(b - z) < 0.42); api.spot = { x: x - 0.75, z, yaw: -PI / 2 }; if (state !== 'held') api.settle(); api.wake(); },
-    settle() { state = 'stand'; fly = null; open = want = 0; held = null; riffle = 0; drag = null; turns = []; base = at; leaves.forEach((l) => { l.f.visible = l.k.visible = false; }); stand.parent.add(book); rest.matrixWorld.decompose(book.position, book.quaternion, tmp); shape = null; book.scale.setScalar(1); book.visible = here; },
-    take(who, rig) { if (state === 'held') return; rig.attach(book); state = 'held'; held = who; book.visible = true; want = 1; fly = { t: 0, p: book.position.clone(), q: book.quaternion.clone() }; prints.get(leftOf(at)); prints.get(rightOf(at)); near(); changed(); },
-    back(scene) { if (state !== 'held') return; scene.attach(book); state = 'home'; held = null; drag = null; want = 0; fly = { t: 0, p: book.position.clone(), q: book.quaternion.clone() }; keep(); changed(); },
+    place(hall, house) { // at the front of the Entrance Hall, below the painting. Its leather is lit by whichever hall it is carried through.
+      seen = 0.2 + 0.8 * house; here = stand.visible = hall.id === 'entrance'; lit.forEach((m) => { m.envMap = hall.room; m.needsUpdate = true; }); if (state !== 'held') api.settle(); api.wake(); if (!here) return; const x = 0, z = -12.4; stand.position.set(x, 0, z); stand.updateMatrixWorld(true); hall.block((a, b) => Math.hypot(a - x, b - z) < 0.48); api.spot = { x, z: z + 0.68, yaw: 0 }; if (state !== 'held') api.settle(); api.wake(); },
+    settle() { state = 'stand'; fly = null; open = want = 0; held = null; riffle = 0; drag = null; turns = []; base = at; leaves.forEach((l) => { l.f.visible = l.k.visible = false; }); stand.parent.add(book); rest.matrixWorld.decompose(book.position, book.quaternion, tmp); shape = null; book.scale.setScalar(REST); book.visible = here; },
+    take(who, rig) { if (state === 'held') return; rig.attach(book); state = 'held'; held = who; book.visible = true; want = 1; fly = { t: 0, p: book.position.clone(), q: book.quaternion.clone(), s: book.scale.x }; prints.get(leftOf(at)); prints.get(rightOf(at)); near(); changed(); },
+    back(scene) { if (state !== 'held') return; scene.attach(book); state = 'home'; held = null; drag = null; want = 0; fly = { t: 0, p: book.position.clone(), q: book.quaternion.clone(), s: book.scale.x }; keep(); changed(); },
     // Where the book should be, in the space of the visitor's feet; it eases there from the stand, then stays with the hand
-    follow(p, q, dt) { if (state !== 'held') return; if (fly) { fly.t = Math.min(1, fly.t + dt / 0.7); const k = ease(fly.t); book.position.copy(fly.p).lerp(p, k); book.position.y += Math.sin(k * PI) * 0.08; book.quaternion.copy(fly.q).slerp(q, k); if (fly.t === 1) fly = null; } else { const k = 1 - Math.exp(-dt * 22); book.position.lerp(p, k); book.quaternion.slerp(q, k); } },
-    touch: (world) => { const p = local(tmp.copy(world)); return { ...uvOf(p), z: p.z - THICK / 2 }; },
+    follow(p, q, dt) { if (state !== 'held') return; const size = held === 'screen' ? 1 : HELD; if (fly) { fly.t = Math.min(1, fly.t + dt / 0.7); const k = ease(fly.t); book.position.copy(fly.p).lerp(p, k); book.position.y += Math.sin(k * PI) * 0.08; book.quaternion.copy(fly.q).slerp(q, k); book.scale.setScalar(fly.s + (size - fly.s) * k); if (fly.t === 1) fly = null; } else { const k = 1 - Math.exp(-dt * 22); book.position.lerp(p, k); book.quaternion.slerp(q, k); } },
+    touch: (world) => { const p = local(tmp.copy(world)); return { ...uvOf(p), z: (p.z - THICK / 2) * book.scale.x }; },
     // A hand takes hold of a leaf and carries it over; let go past the middle and it falls to the other side
     grab(q) { if (drag || on(q) !== 'page' || Math.abs(q.x) < 0.02) return false; const t = turn(q.side); if (!t) return false; t.held = t.drawn = true; drag = { t, x: q.x, x0: q.x, side: q.side, long: 0 }; return true; },
     move(q) { if (drag) { drag.x = q.x; } },
@@ -162,7 +169,7 @@ export async function makeBible(renderer, changed = () => {}) {
     update(dt, house) {
       time += dt; const level = (0.2 + 0.8 * house) / seen, page = 0.36 + 0.6 * house; lit.forEach((m) => { m.envMapIntensity = level; }); lamp.intensity = 2.2 * (0.12 + 0.88 * house); dimmed.forEach((m) => m.color.setScalar(page));
       open += clamp(want - open, -dt / 0.75, dt / 0.75); const soft = ease(clamp(open, 0, 1));
-      if (state === 'home') { fly.t = Math.min(1, fly.t + dt / 1.05); const k = ease(fly.t); if (here) rest.matrixWorld.decompose(tmp, rq, rs); else { tmp.copy(fly.p); tmp.y += 0.1; rq.copy(fly.q); book.scale.setScalar(Math.max(0.001, 1 - ease(clamp((k - 0.55) / 0.45, 0, 1)))); } book.position.copy(fly.p).lerp(tmp, k); book.position.y += Math.sin(k * PI) * 0.18; book.quaternion.copy(fly.q).slerp(rq, k); if (fly.t === 1 && open === 0) api.settle(); }
+      if (state === 'home') { fly.t = Math.min(1, fly.t + dt / 1.05); const k = ease(fly.t); if (here) rest.matrixWorld.decompose(tmp, rq, rs); else { tmp.copy(fly.p); tmp.y += 0.1; rq.copy(fly.q); } book.scale.setScalar(here ? fly.s + (REST - fly.s) * k : Math.max(0.001, fly.s * (1 - ease(clamp((k - 0.55) / 0.45, 0, 1))))); book.position.copy(fly.p).lerp(tmp, k); book.position.y += Math.sin(k * PI) * 0.18; book.quaternion.copy(fly.q).slerp(rq, k); if (fly.t === 1 && open === 0) api.settle(); }
       if (drag) drag.long += dt; if (riffle && state === 'held') { api.wait = (api.wait || 0) - dt; if (api.wait <= 0) { api.runs = (api.runs || 0) + 1; const n = api.runs < 8 ? 1 : api.runs < 20 ? 3 : 12; turn(riffle, at + riffle * n, 0.3); api.wait = 0.085; } } else { if (api.runs) keep(); api.runs = 0; api.wait = 0; }
       // Leaves
       for (const t of turns) {
@@ -171,7 +178,7 @@ export async function makeBible(renderer, changed = () => {}) {
       }
       while (turns.length && ((turns[0].t >= 1 && !turns[0].held) || (turns[0].undo && turns[0].t <= 0))) { const t = turns.shift(); if (t.undo) { at = t.from; near(); } else base = t.to; t.leaf.f.visible = t.leaf.k.visible = false; if (!turns.length) { base = at; keep(); changed(); } }
       const target = THICK * clamp((at + 0.5) / (last + 1), 0.03, 0.97); thickL += (target - thickL) * Math.min(1, dt * 7); if (Math.abs(target - thickL) < 0.00002) thickL = target;
-      const real = open; open = soft; if (shape !== thickL + ':' + open) reshape(); layRibbon(time);
+      tail += clamp((state === 'held' ? 1 : 0) - tail, -dt * 2.5, dt * 2.5); const real = open; open = soft; if (shape !== thickL + ':' + open) reshape(); layRibbon(time);
       if (real > 0.002) {
         const fwd = !turns.length || turns[0].dir > 0, end = turns.length ? turns[turns.length - 1].to : at, quick = turns.length > 1 || riffle !== 0; const idle = turns.find((t) => t.wait > 0), beneath = idle ? idle.from : end; show(L.top, leftOf(fwd ? base : beneath), quick); show(R.top, rightOf(fwd ? beneath : base), quick);
         turns.forEach((t, i) => { t.leaf.f.visible = t.leaf.k.visible = !(t.wait > 0); if (t.wait > 0) return; const lo = Math.min(t.from, t.to), hi = Math.max(t.from, t.to); show(t.leaf.f, rightOf(lo), quick); show(t.leaf.k, leftOf(hi), quick); const s = t.held || t.drawn ? t.t : ease(t.t); bend(t.leaf, t.dir > 0 ? s : 1 - s, t.held ? 0.12 : 0.2, t.dir > 0 ? turns.length - i : i, t.dir > 0 ? i : turns.length - i); });

@@ -4,7 +4,7 @@ import { openHall, fetchHall, shared } from './hall.js';
 import { board, sign } from './cards.js';
 import { music } from './music.js';
 import { makeGramophone } from './gramophone.js';
-import { makeBible, wakeSound, LEAF } from './bible.js';
+import { makeBible, wakeSound, LEAF, HELD } from './bible.js';
 import { makeLabels, READ } from './labels.js';
 import { hands, makeHand, gripWrist, POSES } from './hands.js';
 import { makePalm } from './palm.js';
@@ -133,7 +133,7 @@ function choose(h, glide) {
   if (!h) return;
   if (h.kind === 'door') enter(h.door.to, world.id);
   else if (h.kind === 'record') gram.tap(h.record);
-  else if (h.kind === 'bible') { if (glide) takeOnScreen(); }
+  else if (h.kind === 'bible') { if (glide) takeOnScreen(); else { const s = bible.spot, p = world.nearest(s.x, s.z); jump(p.x, p.z, s.yaw, -0.4); } }
   else if (h.kind === 'console') { const s = gram.spot, p = world.nearest(glide ? s.back + Math.max(0, 1.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect) - 1.5) : s.x, s.z);      // further back on a narrow screen, to see all of it
     (glide || jump)(p.x, p.z, s.yaw, -0.24); }
   else if (h.kind === 'seat') sitAt(h, glide || jump);
@@ -202,11 +202,11 @@ const nearStand = (w) => bible.here && bible.state === 'stand' && fingertip(w).d
 function useBible(w, how, h) {
   if (bible.holder === w) { if (how === 'grip') bible.back(scene); else if (!w.bare) bible.turn(1); return true; }      // a bare hand lets go by turning its palm over
   if (bible.state === 'held' && how !== 'grasp') {
-    const q = pageAt(w), close = Math.abs(q.z) < 0.1 && bible.on(q);
+    const q = pageAt(w), close = Math.abs(q.z) < 0.13 && bible.on(q);
     if (close) { if (close === 'page' && bible.grab(q)) { reading.by = w; reading.how = 'carry'; } else bible.tap(q); buzz(w, 0.35, 25); return true; }
     if (h && h.kind === 'page') { const at = bible.on(h.q); bible.tap(h.q); if (at === 'page') { reading.by = w; reading.how = 'hold'; reading.dir = h.q.side; reading.long = 0; } buzz(w, 0.25, 20); return true; }
   }
-  if (!gram.holding(w) && (nearStand(w) || (h && h.kind === 'bible'))) { bible.take(w, rig); w.up = false; buzz(w, 0.6, 50); return true; }
+  if (!gram.holding(w) && (nearStand(w) || (h && h.kind === 'bible' && Math.hypot(h.point.x - readHead().x, h.point.z - head.z) < 2.2))) { bible.take(w, rig); w.up = false; buzz(w, 0.6, 50); return true; }      // from further off, choosing it walks up to it
   return false;
 }
 function letPage(w) { if (reading.by !== w) return false; const over = reading.how === 'carry' && bible.drop(); bible.riffle(0); reading.by = null; return over; }
@@ -220,9 +220,9 @@ function holdBible(dt) {
     beside = w.side === 'left' ? 0.045 : -0.045;      // the palm lies next to the spine, so the ribbon hangs free
     const j = w.joints && w.joints['middle-finger-phalanx-proximal'], wrist = j && w.joints.wrist; if (!w.src || (w.bare ? !j : !w.c.visible)) return void bible.follow(bp, bq, dt);      // out of sight for a moment: it waits where it is
     if (j && wrist) { // on the open palm, tipped a little towards the eyes
-      by.set(0, 0, -1).applyQuaternion(wrist.quaternion); bz.set(0, -1, 0).applyQuaternion(wrist.quaternion); bx.copy(camera.position).sub(j.position).normalize(); bz.multiplyScalar(0.8).addScaledVector(bx, 0.6).normalize(); by.addScaledVector(bz, -by.dot(bz)).normalize(); bp.copy(j.position).addScaledVector(bz, 0.034).addScaledVector(by, 0.02);
+      by.set(0, 0, -1).applyQuaternion(wrist.quaternion); bz.set(0, -1, 0).applyQuaternion(wrist.quaternion); bx.copy(camera.position).sub(j.position).normalize(); bz.multiplyScalar(0.8).addScaledVector(bx, 0.6).normalize(); by.addScaledVector(bz, -by.dot(bz)).normalize(); bp.copy(j.position).addScaledVector(bz, 0.034).addScaledVector(by, 0.02 + LEAF.h * (HELD - 1) / 2);
     } else { // held up from below by its spine
-      w.c.updateMatrix(); const f = bx.set(0, 0, -1).applyQuaternion(w.c.quaternion).clone(), u = by.set(0, 1, 0).applyQuaternion(w.c.quaternion).clone(); by.copy(u).multiplyScalar(0.64).addScaledVector(f, 0.77).normalize(); bz.copy(u).multiplyScalar(0.77).addScaledVector(f, -0.64).normalize(); bp.copy(w.c.position).addScaledVector(f, 0.02).addScaledVector(by, LEAF.h / 2 + 0.035);
+      w.c.updateMatrix(); const f = bx.set(0, 0, -1).applyQuaternion(w.c.quaternion).clone(), u = by.set(0, 1, 0).applyQuaternion(w.c.quaternion).clone(); by.copy(u).multiplyScalar(0.64).addScaledVector(f, 0.77).normalize(); bz.copy(u).multiplyScalar(0.77).addScaledVector(f, -0.64).normalize(); bp.copy(w.c.position).addScaledVector(f, 0.02).addScaledVector(by, LEAF.h * HELD / 2 + 0.035);
     }
     bx.crossVectors(by, bz); bp.addScaledVector(bx, beside); bq.setFromRotationMatrix(basis.makeBasis(bx, by, bz));
   }
@@ -261,8 +261,8 @@ function moveHands(dt) {
     const g = w.src.gamepad || { buttons: [], axes: [] }, val = (i) => (g.buttons[i] ? g.buttons[i].value : 0), touched = (i) => !!(g.buttons[i] && g.buttons[i].touched), down = (i) => !!(g.buttons[i] && g.buttons[i].pressed);
     w.grip.updateMatrix(); gripWrist(w.side, spot); spot.position.applyMatrix4(w.grip.matrix); spot.quaternion.premultiply(w.grip.quaternion);
     if (holding && bible.state === 'held') { // behind the book, with the thumb hooked over the edge of the pages, however thick they are
-      const k = w.side === 'left' ? -1 : 1, z = clamp((bible.height(k) - 0.001) / 0.04, 0, 1); cradle.thumb[0] = -0.312 + 0.485 * z; cradle.thumb[1] = 0.199 + 0.34 * z; cradle.thumb[2] = 0.134 + 0.065 * z;
-      held.position.set(k * 0.045, -LEAF.h / 2 - 0.103, -0.013).applyQuaternion(bible.book.quaternion).add(bible.book.position); held.quaternion.setFromRotationMatrix(basis.makeBasis(bx.set(-1, 0, 0), by.set(0, 0, -1), bz.set(0, -1, 0))).multiply(tilt).premultiply(bible.book.quaternion);
+      const k = w.side === 'left' ? -1 : 1, z = clamp((bible.height(k) * HELD - 0.001) / 0.04, 0, 1); cradle.thumb[0] = -0.312 + 0.485 * z; cradle.thumb[1] = 0.199 + 0.34 * z; cradle.thumb[2] = 0.134 + 0.065 * z;
+      held.position.set(k * 0.045, -LEAF.h * HELD / 2 - 0.103, -0.013).applyQuaternion(bible.book.quaternion).add(bible.book.position); held.quaternion.setFromRotationMatrix(basis.makeBasis(bx.set(-1, 0, 0), by.set(0, 0, -1), bz.set(0, -1, 0))).multiply(tilt).premultiply(bible.book.quaternion);
       const near = clamp((0.34 - held.position.distanceTo(spot.position)) / 0.2, 0, 1); w.reach = held.position.distanceTo(spot.position); spot.position.lerp(held.position, near); spot.quaternion.slerp(held.quaternion, near); m.pose(near > 0.3 ? cradle : POSES.rest, spot, dt);
     } else {
       // Holding a leaf or a record, the hand is drawn the last little way so that finger and thumb really close on it
@@ -293,10 +293,10 @@ function feel(w, dt) {
   // A finger on the page: a tap chooses a book in the contents, a stroke turns the leaf
   if (bible.state === 'held' && !w.pinch && !gram.holding(w)) {
     const q = pageAt(w), there = bible.on(q);
-    if (w.touch) { const t = w.touch; t.t += dt; if (t.leaf) { if (Math.abs(q.z) > 0.075 || reading.by !== w) { letPage(w); w.touch = null; w.off = 9; } } else if ((t.q.x - q.x) * t.q.side > 0.022 && q.z < 0.05 && !reading.by && t.what !== 'ribbon' && bible.grab(t.q)) { t.leaf = true; reading.by = w; reading.how = 'carry'; } else if (q.z > 0.022 || !there) { if (t.t < 0.7 && there && t.what !== 'page' && t.what === there) bible.tap(t.q); w.touch = null; } }
+    if (w.touch) { const t = w.touch; t.t += dt; if (t.leaf) { if (Math.abs(q.z) > 0.12 || reading.by !== w) { letPage(w); w.touch = null; w.off = 9; } } else if ((t.q.x - q.x) * t.q.side > 0.022 && q.z < 0.065 && !reading.by && t.what !== 'ribbon' && bible.grab(t.q)) { t.leaf = true; reading.by = w; reading.how = 'carry'; } else if (q.z > 0.034 || !there) { if (t.t < 0.7 && there && t.what !== 'page' && t.what === there) bible.tap(t.q); w.touch = null; } }
     else { // a touch counts only when a finger comes down on the open page from in front; a hand brushing past the book does nothing
-      w.off = there && q.z > 0.018 && q.z < 0.2 && bible.open === 1 ? 0 : w.off + dt; bx.copy(j['index-finger-tip'].position).sub(j['index-finger-phalanx-distal'].position).normalize(); by.set(0, 0, 1).applyQuaternion(bible.book.quaternion);
-      if (there && q.z < 0.01 && q.z > -0.03 && w.off < 0.8 && bx.dot(by) < 0.35) w.touch = { q, what: there, t: 0, leaf: false };
+      w.off = there && q.z > 0.02 && q.z < 0.2 && bible.open === 1 ? 0 : there && q.z > -0.035 ? w.off + dt : 9; bx.copy(j['index-finger-tip'].position).sub(j['index-finger-phalanx-distal'].position).normalize(); by.set(0, 0, 1).applyQuaternion(bible.book.quaternion);
+      if (there && q.z < 0.013 && q.z > -0.035 && w.off < 0.8 && bx.dot(by) < 0.35) w.touch = { q, what: there, t: 0, leaf: false };
     }
   } else if (w.touch && !w.touch.leaf) w.touch = null;
   // Pinch and pull, like a small joystick in the air
@@ -311,7 +311,7 @@ function movePalm(dt) { // shown while an open, empty, bare hand is held up to b
   let who = null; for (const w of wands) { const j = w.joints; if (!j || bible.holder === w || w.pinch || gram.holding(w) || reading.by === w) continue; palmAt.copy(j['middle-finger-phalanx-proximal'].position).lerp(j.wrist.position, 0.35); palmDir.set(0, -1, 0).applyQuaternion(j.wrist.quaternion); bx.copy(camera.position).sub(palmAt); const far = bx.length(); bx.divideScalar(far); by.set(0, 0, 1).applyQuaternion(camera.quaternion); const open = palm.shown && palm.side === w.side; if (far < 0.75 && curl(j) > (open ? 1.3 : 1.45) && palmDir.dot(bx) > (open ? 0.5 : 0.72) && by.dot(bx) > (open ? 0.6 : 0.75)) { who = { side: w.side, at: palmAt.clone() }; if (open || !palm.side) break; } }
   const other = wands.find((w) => w.side !== (palm.group.visible ? palm.side : who && who.side)), j = other && other.joints; palm.update(dt, who, camera.position, j ? j['index-finger-tip'].position : null, other);
 }
-let slow = 0;
+let slow = 0, fine = false;
 function headsetFrame(dt) {
   // If the headset cannot keep up, spend less on the edges of the view, where the eye does not look.
   slow = Math.max(0, slow + (dt > 0.0165 ? dt : -dt)); if (slow > 1.5) { slow = 0; renderer.xr.setFoveation(Math.min(1, (renderer.xr.getFoveation() || 0) + 0.3)); }
@@ -343,8 +343,9 @@ function headsetFrame(dt) {
   let shown = null; hot.length = 0;
   for (const w of wands) { const by = w.src && gram.near(w), busy = gram.holding(w); if (by) hot.push(by); w.line.visible = !!w.src && w.c.visible && w === active && !(w.pinch && w.pinch.pull) && !w.touch && !(palm.shown && palm.side === w.side) && !by && !busy && bible.holder !== w && reading.how !== 'carry'; if (w.line.visible) { shown = aimFrom(w); w.line.scale.z = shown ? o3.distanceTo(shown.point) : 4; } }
   if (shown && shown.record) hot.push(shown.record);
+  const near = bible.state === 'held'; if (near !== fine) { fine = near; renderer.xr.setFoveation(near ? 0 : 0.4); }      // while reading, the whole view is drawn sharply, not only its middle
   movePalm(dt); if (shown && shown.kind === 'palm') palm.aimed(shown);
-  let row = -1; if (bible.state === 'held') { if (shown && shown.kind === 'page') row = bible.on(shown.q); for (const w of wands) if (w.src && bible.holder !== w) { const q = pageAt(w); if (Math.abs(q.z) < 0.07) { const b = bible.on(q); if (typeof b === 'number') row = b; w.line.visible = false; } if (reading.by === w && reading.how === 'carry') bible.move(q); } } bible.glow(typeof row === 'number' ? row : -1);
+  let row = -1; if (bible.state === 'held') { if (shown && shown.kind === 'page') row = bible.on(shown.q); for (const w of wands) if (w.src && bible.holder !== w) { const q = pageAt(w); if (Math.abs(q.z) < 0.1) { const b = bible.on(q); if (typeof b === 'number') row = b; w.line.visible = false; } if (reading.by === w && reading.how === 'carry') bible.move(q); } } bible.glow(typeof row === 'number' ? row : -1);
   showMarker(shown); holdBible(dt); moveHands(dt);
 }
 
@@ -446,7 +447,7 @@ async function enterVR() {
 }
 renderer.xr.addEventListener('sessionstart', () => {
   readHead(); xrStart = 3; gram.wake(); bible.wake(); if (bible.state === 'held') bible.back(scene); bibleLabel(); const up = seat ? world.nearest(head.x, head.z) : head; seat = null; rig.userData.from = { x: up.x, z: up.z, yaw };
-  glideTo = null; keys.clear(); renderer.xr.setFoveation(0.4); met.clear(); face.first = true;
+  glideTo = null; keys.clear(); renderer.xr.setFoveation(0.4); fine = false; met.clear(); face.first = true;
 });
 renderer.xr.addEventListener('sessionend', () => {
   for (const w of wands) { gram.let(w); w.was = null; w.gone = w.blind = 9; w.pinch = w.touch = null; w.grasp = w.puck.visible = w.line.visible = false; } palm.group.visible = false;
