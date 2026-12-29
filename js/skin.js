@@ -24,7 +24,7 @@ export function shapeHand(geometry, toWrist, wristBone, s) {
   // The open rim, as one ring of points round the wrist
   const at = (i) => P[i].x.toFixed(5) + ',' + P[i].y.toFixed(5) + ',' + P[i].z.toFixed(5), edges = new Map(); for (let i = 0; i < out.length; i += 3) for (let k = 0; k < 3; k++) { const a = at(out[i + k]), b = at(out[i + (k + 1) % 3]); if (edges.has(b + '|' + a)) edges.delete(b + '|' + a); else edges.set(a + '|' + b, out[i + k]); }
   const round = (p) => { const a = Math.atan2(p.y, p.x * s); return a / (2 * Math.PI) + 0.5; }, rim = [...edges.values()].filter((i) => P[i].z > 0).sort((a, b) => round(P[a]) - round(P[b]));
-  const ROWS = 11, END = 0.13, cols = rim.length + 1, first = P.length, on = (a, z) => { const k = THREE.MathUtils.smoothstep(z, 0.01, 0.12); return [Math.cos(a) * (0.0272 + 0.0058 * k), Math.sin(a) * (0.0185 + 0.0085 * k)]; };
+  const ROWS = 11, END = 0.13, cols = rim.length + 1, first = P.length, on = (a, z) => { const k = THREE.MathUtils.smoothstep(z, 0.01, 0.12); return [Math.cos(a) * (0.0286 + 0.0046 * k), Math.sin(a) * (0.0202 + 0.0068 * k)]; };
   for (let r = 0; r <= ROWS; r++) for (let c = 0; c < cols; c++) {
     const i = rim[c % rim.length], p = P[i], t = r / ROWS, z = p.z + (END - p.z) * t, k = THREE.MathUtils.smoothstep(z - p.z, 0, 0.03), a = Math.atan2(p.y / 0.0185, p.x / 0.0272), [x, y] = on(a, z);
     P.push(V(p.x + (x - p.x) * k, p.y + (y - p.y) * k, z)); const o = V(Math.cos(a) / 0.0272, Math.sin(a) / 0.0185, 0).normalize().multiplyScalar(k).addScaledVector(N[i], 1 - k).normalize(); N.push(o); const u = c === rim.length ? 1 + round(P[rim[0]]) : round(p); U.push([0.672 + 0.316 * u / 1.04, 0.697 + 0.288 * t]); B.push([[wristBone, 1]]);
@@ -116,15 +116,23 @@ export function paintSkin(renderer, left, right, joints) { // both hands lie on 
   again(); renderer.domElement.addEventListener('webglcontextrestored', () => setTimeout(again, 0));
 }
 
-// ---------- The bend at the wrist, shared by skin, sleeve and watch ----------
-export const BENT = /* glsl */`uniform vec3 uBend; vec3 bent(vec3 p, float z) { float a = length(uBend); if (a < 0.0005) return p; vec3 k = uBend / a; a *= smoothstep(-0.014, 0.034, z); return p * cos(a) + cross(k, p) * sin(a) + k * dot(k, p) * (1.0 - cos(a)); }`;
-export const bentBy = (z) => THREE.MathUtils.smoothstep(z, -0.014, 0.034);
+// ---------- The bends at wrist and elbow, shared by skin, sleeve and watch ----------
+// The arm curves through each joint like a hose round a drum, so nothing folds sharply or gets thinner.
+export const FORE = 0.262, JOINT = [-0.02, 0.034], ELBOW = [FORE - 0.05, FORE + 0.05];
+const num = (v) => v.toFixed(4);
+export const BENT = /* glsl */`uniform vec3 uBend, uElbow;
+  vec3 spun(vec3 p, vec3 k, float a) { return p * cos(a) + cross(k, p) * sin(a) + k * dot(k, p) * (1.0 - cos(a)); }
+  vec3 curved(vec3 p, float z, vec3 b, float z0, float z1, float isPoint) { float a = length(b); if (a < 0.0005) return p; vec3 k = b / a; float t = clamp((z - z0) / (z1 - z0), 0.0, 1.0), w = a * t, r = (z1 - z0) / a; if (isPoint < 0.5) return spun(p, k, w); return vec3(0.0, 0.0, z0) + r * (vec3(0.0, 0.0, 1.0) * sin(w) + vec3(k.y, -k.x, 0.0) * (1.0 - cos(w))) + spun(p - vec3(0.0, 0.0, mix(z0, z1, t)), k, w); }
+  vec3 bent(vec3 p, float z, float isPoint) { return curved(curved(p, z, uElbow, ${num(ELBOW[0])}, ${num(ELBOW[1])}, isPoint), z, uBend, ${num(JOINT[0])}, ${num(JOINT[1])}, isPoint); }`;
+// The same for something fastened to the forearm: where it is, as seen from the wrist
+const kk = V(0, 0, 0), qq = new THREE.Quaternion(), pp = V(0, 0, 0), ones = V(1, 1, 1);
+export function carry(bend, z, out) { const a = bend.length(), [z0, z1] = JOINT, t = THREE.MathUtils.clamp((z - z0) / (z1 - z0), 0, 1), w = a * t; if (a < 5e-4) return out.makeTranslation(0, 0, z); kk.copy(bend).divideScalar(a); qq.setFromAxisAngle(kk, w); const r = (z1 - z0) / a; pp.set(0, 0, z - (z0 + (z1 - z0) * t)).applyQuaternion(qq); pp.x += r * kk.y * (1 - Math.cos(w)); pp.y -= r * kk.x * (1 - Math.cos(w)); pp.z += z0 + r * Math.sin(w); return out.compose(pp, qq, ones); }
 
 // ---------- The skin as it is seen ----------
 export function skin(bend) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, transparent: true }); m.customProgramCacheKey = () => 'skin';
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, skinMaps, { uBend: bend }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSkin; ' + BENT).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = bent(objectNormal, position.z);').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin = uv; transformed = bent(transformed, position.z);');
+    Object.assign(s.uniforms, skinMaps, { uBend: bend, uElbow: { value: V(0, 0, 0) } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSkin; ' + BENT).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = bent(objectNormal, position.z, 0.0);').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin = uv; transformed = bent(transformed, position.z, 1.0);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSkin; uniform sampler2D uRelief, uColourMap; vec3 even, fleshy;').replace('#include <color_fragment>', '#include <color_fragment>\nvec3 tint = texture2D(uColourMap, vSkin).rgb, rel = texture2D(uRelief, vSkin, -0.5).rgb; diffuseColor.rgb = tint * tint;')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = rel.b;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
