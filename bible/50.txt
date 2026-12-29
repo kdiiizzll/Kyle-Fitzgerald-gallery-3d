@@ -1,409 +1,279 @@
 @1
 CCHAPTER 1
-DP jaul and Timotheus, the
-EP jservants of Jesus Christ, to all
-jthe saints in Christ Jesus which
-jare at Philippi, with the bishops
-land deacons:
-J#2;Grace _be_ unto you, and peace,
-jfrom God our Father, and _from_ the
-lLord Jesus Christ.
-J#3;I thank my God upon every
-lremembrance of you,
-J#4;Always in every prayer of mine
-jfor you all making request with
-ljoy,
-J#5;For your fellowship in the
-jgospel from the first day until
-lnow;
-J#6;Being confident of this very
-jthing, that he which hath begun a
-jgood work in you will perform _it_
-luntil the day of Jesus Christ:
-J#7;Even as it is meet for me to
-jthink this of you all, because I
-jhave you in my heart; inasmuch
-jas both in my bonds, and in the
-jdefence and confirmation of the
-jgospel, ye all are partakers of mylgrace.
-J#8;For God is my record, how
-jgreatly I long after you all in the
-lbowels of Jesus Christ.
-J#9;And this I pray, that your love
-jmay abound yet more and more in
-lknowledge and _in_ all judgment;
-J#10;That ye may approve things
-jthat are excellent; that ye may be
-jsincere and without offence till
-lthe day of Christ;
-J#11;Being filled with the fruits of
-jrighteousness, which are by Jesus
-jChrist, unto the glory and praise
-lof God.
-J#12;¶ But I would ye should
-junderstand, brethren, that the
-jthings _which happened_ unto me
-jhave fallen out rather unto the
-lfurtherance of the gospel;
-J#13;So that my bonds in Christ are
-jmanifest in all the palace, and in
-lall other _places;_
-J#14;And many of the brethren in
-jthe Lord, waxing confident by my
-jbonds, are much more bold to
-lspeak the word without fear.@1–2
-J#15;Some indeed preach Christ
-jeven of envy and strife; and some
-lalso of good will:
-J#16;The one preach Christ of
-jcontention, not sincerely,
-jsupposing to add affliction to my
-lbonds:
-J#17;But the other of love, knowing
-jthat I am set for the defence of the
-lgospel.
-J#18;What then? notwithstanding,
-jevery way, whether in pretence,
-jor in truth, Christ is preached;
-jand I therein do rejoice, yea, and
-lwill rejoice.
-J#19;For I know that this shall turn
-jto my salvation through your
-jprayer, and the supply of the
-lSpirit of Jesus Christ,
-J#20;According to my earnest
-jexpectation and _my_ hope, that
-jin nothing I shall be ashamed,
-jbut _that_ with all boldness, as
-jalways, _so_ now also Christ shall be
-jmagnified in my body, whether _it
-l_be_ by life, or by death.
-J#21;For to me to live _is_ Christ, and
-lto die _is_ gain.
-J#22;But if I live in the flesh, this _is_
-jthe fruit of my labour: yet what I
-lshall choose I wot not.
-J#23;For I am in a strait betwixt
-jtwo, having a desire to depart,
-jand to be with Christ; which is far
-lbetter:J#24;Nevertheless to abide in the
-lflesh _is_ more needful for you.
-J#25;And having this confidence,
-jI know that I shall abide and
-jcontinue with you all for your
-lfurtherance and joy of faith;
-J#26;That your rejoicing may be
-jmore abundant in Jesus Christ for
-lme by my coming to you again.
-J#27;Only let your conversation be
-jas it becometh the gospel of
-jChrist: that whether I come and
-jsee you, or else be absent, I may
-jhear of your affairs, that ye stand
-jfast in one spirit, with one mind
-jstriving together for the faith of
-lthe gospel;
-J#28;And in nothing terrified
-jby your adversaries: which is
-jto them an evident token of
-jperdition, but to you of salvation,
-land that of God.
-J#29;For unto you it is given in
-jthe behalf of Christ, not only to
-jbelieve on him, but also to suffer
-lfor his sake;
-J#30;Having the same conflict
-jwhich ye saw in me, and now hear
-l_to be_ in me.
+DP jaul and Timotheus, the servants of Jesus Christ, to
+EP jall the saints in Christ Jesus which are at Philippi,
+lwith the bishops and deacons:
+J#2;Grace _be_ unto you, and peace, from God our Father,
+land _from_ the Lord Jesus Christ.
+L#3;I thank my God upon every remembrance of you,
+J#4;Always in every prayer of mine for you all making
+lrequest with joy,
+J#5;For your fellowship in the gospel from the first day
+luntil now;
+J#6;Being confident of this very thing, that he which
+jhath begun a good work in you will perform _it_ until the
+lday of Jesus Christ:
+J#7;Even as it is meet for me to think this of you all,
+jbecause I have you in my heart; inasmuch as both in
+jmy bonds, and in the defence and confirmation of the
+lgospel, ye all are partakers of my grace.
+J#8;For God is my record, how greatly I long after you all
+lin the bowels of Jesus Christ.@1
+J#9;And this I pray, that your love may abound yet more
+land more in knowledge and _in_ all judgment;
+J#10;That ye may approve things that are excellent; that
+jye may be sincere and without offence till the day of
+lChrist;
+J#11;Being filled with the fruits of righteousness, which
+lare by Jesus Christ, unto the glory and praise of God.
+J#12;¶ But I would ye should understand, brethren, that
+jthe things _which happened_ unto me have fallen out
+lrather unto the furtherance of the gospel;
+J#13;So that my bonds in Christ are manifest in all the
+lpalace, and in all other _places;_
+J#14;And many of the brethren in the Lord, waxing
+jconfident by my bonds, are much more bold to speak
+lthe word without fear.
+J#15;Some indeed preach Christ even of envy and strife;
+land some also of good will:
+J#16;The one preach Christ of contention, not sincerely,
+lsupposing to add affliction to my bonds:
+J#17;But the other of love, knowing that I am set for the
+ldefence of the gospel.
+J#18;What then? notwithstanding, every way, whether
+jin pretence, or in truth, Christ is preached; and I
+ltherein do rejoice, yea, and will rejoice.
+J#19;For I know that this shall turn to my salvation
+jthrough your prayer, and the supply of the Spirit of
+lJesus Christ,@1
+J#20;According to my earnest expectation and _my_ hope,
+jthat in nothing I shall be ashamed, but _that_ with
+jall boldness, as always, _so_ now also Christ shall be
+jmagnified in my body, whether _it be_ by life, or by
+ldeath.
+L#21;For to me to live _is_ Christ, and to die _is_ gain.
+J#22;But if I live in the flesh, this _is_ the fruit of my labour:
+lyet what I shall choose I wot not.
+J#23;For I am in a strait betwixt two, having a desire to
+ldepart, and to be with Christ; which is far better:
+J#24;Nevertheless to abide in the flesh _is_ more needful
+lfor you.
+J#25;And having this confidence, I know that I shall
+jabide and continue with you all for your furtherance
+land joy of faith;
+J#26;That your rejoicing may be more abundant in Jesus
+lChrist for me by my coming to you again.
+J#27;Only let your conversation be as it becometh the
+jgospel of Christ: that whether I come and see you, or
+jelse be absent, I may hear of your affairs, that ye stand
+jfast in one spirit, with one mind striving together for
+lthe faith of the gospel;
+J#28;And in nothing terrified by your adversaries: which
+jis to them an evident token of perdition, but to you of
+lsalvation, and that of God.
+J#29;For unto you it is given in the behalf of Christ, not
+lonly to believe on him, but also to suffer for his sake;@1–2
+J#30;Having the same conflict which ye saw in me, and
+lnow hear _to be_ in me.
 CCHAPTER 2
-DI jf _there be_ therefore any
-EI jconsolation in Christ, if any
-jcomfort of love, if any fellowship
-jof the Spirit, if any bowels and
-lmercies,@2
-J#2;Fulfil ye my joy, that ye be
-jlikeminded, having the same love,
-l_being_ of one accord, of one mind.
-J#3;_Let_ nothing _be done_ through
-jstrife or vainglory; but in
-jlowliness of mind let each esteem
-lother better than themselves.
-J#4;Look not every man on his own
-jthings, but every man also on the
-lthings of others.
-J#5;Let this mind be in you, which
-lwas also in Christ Jesus:
-J#6;Who, being in the form of God,
-jthought it not robbery to be equal
-lwith God:
-J#7;But made himself of no
-jreputation, and took upon him
-jthe form of a servant, and was
-lmade in the likeness of men:
-J#8;And being found in fashion
-jas a man, he humbled himself,
-jand became obedient unto death,
-leven the death of the cross.
-J#9;Wherefore God also hath
-jhighly exalted him, and given
-jhim a name which is above every
-lname:
-J#10;That at the name of Jesus every
-jknee should bow, of _things _ in
-jheaven, and _things_ in earth, and
-l_things_ under the earth;
-J#11;And _that_ every tongue should
-jconfess that Jesus Christ _is_ Lord,
-lto the glory of God the Father.
-J#12;¶ Wherefore, my beloved, as
-jye have always obeyed, not as injmy presence only, but now much
-jmore in my absence, work out
-jyour own salvation with fear and
-ltrembling.
-J#13;For it is God which worketh in
-jyou both to will and to do of _his_
-lgood pleasure.
-J#14;Do all things without
-lmurmurings and disputings:
-J#15;That ye may be blameless
-jand harmless, the sons of God,
-jwithout rebuke, in the midst of
-ja crooked and perverse nation,
-jamong whom ye shine as lights in
-lthe world;
-J#16;Holding forth the word of life;
-jthat I may rejoice in the day of
-jChrist, that I have not run in vain,
-lneither laboured in vain.
-J#17;Yea, and if I be offered upon the
-jsacrifice and service of your faith,
-lI joy, and rejoice with you all.
-J#18;For the same cause also do ye
-ljoy, and rejoice with me.
-J#19;¶ But I trust in the Lord Jesus
-jto send Timotheus shortly unto
-jyou, that I also may be of good
-lcomfort, when I know your state.
-J#20;For I have no man likeminded,
-jwho will naturally care for your
-lstate.
-J#21;For all seek their own, not the
-lthings which are Jesus Christ’s.
-J#22;But ye know the proof of him,
-jthat, as a son with the father, he
-jhath served with me in the gospel.@2–3
-J#23;Him therefore I hope to send
-jpresently, so soon as I shall see
-lhow it will go with me.
-J#24;But I trust in the Lord that I
-lalso myself shall come shortly.
-J#25;Yet I supposed it necessary
-jto send to you Epaphroditus,
-jmy brother, and companion in
-jlabour, and fellow soldier, but
-jyour messenger, and he that
+DI jf _there be_ therefore any consolation in Christ, if any
+EI jcomfort of love, if any fellowship of the Spirit, if any
+lbowels and mercies,
+J#2;Fulfil ye my joy, that ye be likeminded, having the
+lsame love, _being_ of one accord, of one mind.
+J#3;_Let_ nothing _be done_ through strife or vainglory; but
+jin lowliness of mind let each esteem other better than
+lthemselves.
+J#4;Look not every man on his own things, but every
+lman also on the things of others.
+J#5;Let this mind be in you, which was also in Christ
+lJesus:
+J#6;Who, being in the form of God, thought it not
+lrobbery to be equal with God:
+J#7;But made himself of no reputation, and took upon
+lhim the form of a servant, and was made in the
+llikeness of men:
+J#8;And being found in fashion as a man, he humbled
+jhimself, and became obedient unto death, even the
+ldeath of the cross.
+J#9;Wherefore God also hath highly exalted him, and
+lgiven him a name which is above every name:@2
+J#10;That at the name of Jesus every knee should bow, of
+j_things _ in heaven, and _things_ in earth, and _things_ under
+lthe earth;
+J#11;And _that_ every tongue should confess that Jesus
+lChrist _is_ Lord, to the glory of God the Father.
+L#12;¶ Wherefore, my beloved, as ye have always
+jobeyed, not as in my presence only, but now much
+jmore in my absence, work out your own salvation with
+lfear and trembling.
+J#13;For it is God which worketh in you both to will and
+lto do of _his_ good pleasure.
+L#14;Do all things without murmurings and disputings:
+J#15;That ye may be blameless and harmless, the sons
+jof God, without rebuke, in the midst of a crooked and
+jperverse nation, among whom ye shine as lights in the
+lworld;
+J#16;Holding forth the word of life; that I may rejoice in
+jthe day of Christ, that I have not run in vain, neither
+llaboured in vain.
+J#17;Yea, and if I be offered upon the sacrifice and service
+lof your faith, I joy, and rejoice with you all.
+J#18;For the same cause also do ye joy, and rejoice with
+lme.
+J#19;¶ But I trust in the Lord Jesus to send Timotheus
+jshortly unto you, that I also may be of good comfort,
+lwhen I know your state.@2
+J#20;For I have no man likeminded, who will naturally
+lcare for your state.
+J#21;For all seek their own, not the things which are
+lJesus Christ’s.
+J#22;But ye know the proof of him, that, as a son with
+lthe father, he hath served with me in the gospel.
+J#23;Him therefore I hope to send presently, so soon as I
+lshall see how it will go with me.
+J#24;But I trust in the Lord that I also myself shall come
+lshortly.
+L#25;Yet I supposed it necessary to send to you
+jEpaphroditus, my brother, and companion in labour,
+jand fellow soldier, but your messenger, and he that
 lministered to my wants.
-J#26;For he longed after you all,
-jand was full of heaviness, because
-jthat ye had heard that he had
-lbeen sick.
-J#27;For indeed he was sick nigh
-junto death: but God had mercy on
-jhim; and not on him only, but on
-jme also, lest I should have sorrow
-lupon sorrow.
-J#28;I sent him therefore the more
-jcarefully, that, when ye see him
-jagain, ye may rejoice, and that I
-lmay be the less sorrowful.
-J#29;Receive him therefore in the
-jLord with all gladness; and hold
-lsuch in reputation:
-J#30;Because for the work of Christ
-jhe was nigh unto death, not
-jregarding his life, to supply your
-llack of service toward me.
+L#26;For he longed after you all, and was full of
+jheaviness, because that ye had heard that he had been
+lsick.
+J#27;For indeed he was sick nigh unto death: but God
+jhad mercy on him; and not on him only, but on me
+lalso, lest I should have sorrow upon sorrow.
+J#28;I sent him therefore the more carefully, that, when
+jye see him again, ye may rejoice, and that I may be the
+lless sorrowful.
+J#29;Receive him therefore in the Lord with all gladness;
+land hold such in reputation:@2–3
+J#30;Because for the work of Christ he was nigh unto
+jdeath, not regarding his life, to supply your lack of
+lservice toward me.
 CCHAPTER 3
-DF jinally, my brethren, rejoice in
-EF jthe Lord. To write the same
-jthings to you, to me indeed _is_ notlgrievous, but for you _it is_ safe.
-J#2;¶ Beware of dogs, beware
-jof evil workers, beware of the
-lconcision.
-J#3;For we are the circumcision,
-jwhich worship God in the spirit,
-jand rejoice in Christ Jesus, and
-lhave no confidence in the flesh.
-J#4;Though I might also have
-jconfidence in the flesh. If any
-jother man thinketh that he hath
-jwhereof he might trust in the
-lflesh, I more:
-J#5;Circumcised the eighth day, of
-jthe stock of Israel, _of_ the tribe
-jof Benjamin, an Hebrew of the
-jHebrews; as touching the law, a
-lPharisee;
-J#6;Concerning zeal, persecuting
-jthe church; touching the
-jrighteousness which is in the law,
-lblameless.
-J#7;But what things were gain to
-jme, those I counted loss for
-lChrist.
-J#8;Yea doubtless, and I count all
-jthings _but_ loss for the excellency
-jof the knowledge of Christ Jesus
-jmy Lord: for whom I have suffered
-jthe loss of all things, and do count
-jthem _but_ dung, that I may win
-lChrist,
-J#9;And be found in him, not
-jhaving mine own righteousness,
-jwhich is of the law, but that
-jwhich is through the faith of@3–4
-jChrist, the righteousness which is
+DF jinally, my brethren, rejoice in the Lord. To write
+EF lthe same things to you, to me indeed _is_ not
+lgrievous, but for you _it is_ safe.
+J#2;¶ Beware of dogs, beware of evil workers, beware of
+lthe concision.
+J#3;For we are the circumcision, which worship God
+jin the spirit, and rejoice in Christ Jesus, and have no
+lconfidence in the flesh.
+J#4;Though I might also have confidence in the flesh. If
+jany other man thinketh that he hath whereof he might
+ltrust in the flesh, I more:
+J#5;Circumcised the eighth day, of the stock of Israel, _of_
+jthe tribe of Benjamin, an Hebrew of the Hebrews; as
+ltouching the law, a Pharisee;
+J#6;Concerning zeal, persecuting the church; touching
+lthe righteousness which is in the law, blameless.
+J#7;But what things were gain to me, those I counted
+lloss for Christ.
+J#8;Yea doubtless, and I count all things _but_ loss for the
+jexcellency of the knowledge of Christ Jesus my Lord:
+jfor whom I have suffered the loss of all things, and do
+lcount them _but_ dung, that I may win Christ,@3
+L#9;And be found in him, not having mine own
+jrighteousness, which is of the law, but that which is
+jthrough the faith of Christ, the righteousness which is
 lof God by faith:
-J#10;That I may know him, and
-jthe power of his resurrection, and
-jthe fellowship of his sufferings,
-jbeing made conformable unto his
-ldeath;
-J#11;If by any means I might attain
-lunto the resurrection of the dead.
-J#12;Not as though I had already
-jattained, either were already
-jperfect: but I follow after, if that
-jI may apprehend that for which
-jalso I am apprehended of Christ
-lJesus.
-J#13;Brethren, I count not myself to
-jhave apprehended: but _this _ one
-jthing _I do,_ forgetting those things
-jwhich are behind, and reaching
-jforth unto those things which are
-lbefore,
-J#14;I press toward the mark for the
-jprize of the high calling of God in
+L#10;That I may know him, and the power of
+jhis resurrection, and the fellowship of his sufferings,
+lbeing made conformable unto his death;
+J#11;If by any means I might attain unto the resurrection
+lof the dead.
+J#12;Not as though I had already attained, either were
+lalready perfect: but I follow after, if that I may
+japprehend that for which also I am apprehended of
 lChrist Jesus.
-J#15;Let us therefore, as many as
-jbe perfect, be thus minded: and
-jif in any thing ye be otherwise
-jminded, God shall reveal even this
-lunto you.
-J#16;Nevertheless, whereto we
-jhave already attained, let us walk
-jby the same rule, let us mind the
-lsame thing.
-J#17;Brethren, be followers
-jtogether of me, and mark them
-jwhich walk so as ye have us for anlensample.
-J#18;(For many walk, of whom I
-jhave told you often, and now tell
-jyou even weeping, _that they are_
-jthe enemies of the cross of Christ:
-J#19;Whose end _is_ destruction,
-jwhose God _is their_ belly, and
-j_whose_ glory _is_ in their shame, who
-lmind earthly things.)
-J#20;For our conversation is in
-jheaven; from whence also we look
-jfor the Saviour, the Lord Jesus
-lChrist:
-J#21;Who shall change our vile
-jbody, that it may be fashioned like
-junto his glorious body, according
-jto the working whereby he is able
-jeven to subdue all things unto
-lhimself.
+J#13;Brethren, I count not myself to have apprehended:
+jbut _this _ one thing _I do,_ forgetting those things which
+lare behind, and reaching forth unto those things
+lwhich are before,
+J#14;I press toward the mark for the prize of the high
+lcalling of God in Christ Jesus.
+J#15;Let us therefore, as many as be perfect, be thus
+jminded: and if in any thing ye be otherwise minded,
+lGod shall reveal even this unto you.
+J#16;Nevertheless, whereto we have already attained, let
+lus walk by the same rule, let us mind the same thing.
+J#17;Brethren, be followers together of me, and mark
+lthem which walk so as ye have us for an ensample.@3–4
+J#18;(For many walk, of whom I have told you often, and
+jnow tell you even weeping, _that they are_ the enemies of
+lthe cross of Christ:
+J#19;Whose end _is_ destruction, whose God _is their_ belly,
+jand _whose_ glory _is_ in their shame, who mind earthly
+lthings.)
+J#20;For our conversation is in heaven; from whence
+lalso we look for the Saviour, the Lord Jesus Christ:
+J#21;Who shall change our vile body, that it may be
+jfashioned like unto his glorious body, according to the
+jworking whereby he is able even to subdue all things
+lunto himself.
 CCHAPTER 4
-DT jherefore, my brethren dearly
-ET jbeloved and longed for, my
-jjoy and crown, so stand fast in the
-lLord, _my_ dearly beloved.
-J#2;I beseech Euodias, and beseech
-jSyntyche, that they be of the same
-lmind in the Lord.
-J#3;And I intreat thee also, true
-jyokefellow, help those women
-jwhich laboured with me in the
-jgospel, with Clement also, and
-j_with_ other my fellowlabourers,
-jwhose names _are_ in the book of
-llife.@4
-J#4;Rejoice in the Lord alway: _and_
-lagain I say, Rejoice.
-J#5;Let your moderation be known
-lunto all men. The Lord _is_ at hand.
-J#6;Be careful for nothing; but
-jin every thing by prayer and
-jsupplication with thanksgiving
-jlet your requests be made known
-lunto God.
-J#7;And the peace of God, which
-jpasseth all understanding, shall
-jkeep your hearts and minds
+DT jherefore, my brethren dearly beloved and longed
+ET jfor, my joy and crown, so stand fast in the Lord,
+l_my_ dearly beloved.
+J#2;I beseech Euodias, and beseech Syntyche, that they
+lbe of the same mind in the Lord.
+J#3;And I intreat thee also, true yokefellow, help those
+jwomen which laboured with me in the gospel, with
+lClement also, and _with_ other my fellowlabourers,
+lwhose names _are_ in the book of life.
+L#4;Rejoice in the Lord alway: _and_ again I say, Rejoice.
+J#5;Let your moderation be known unto all men. The
+lLord _is_ at hand.@4
+J#6;Be careful for nothing; but in every thing by prayer
+jand supplication with thanksgiving let your requests
+lbe made known unto God.
+L#7;And the peace of God, which passeth
+jall understanding, shall keep your hearts and minds
 lthrough Christ Jesus.
-J#8;Finally, brethren, whatsoever
-jthings are true, whatsoever
-jthings _are_ honest, whatsoever
-jthings _are_ just, whatsoever things
-j_are_ pure, whatsoever things _are_
-jlovely, whatsoever things _are_ of
-jgood report; if _there be_ any virtue,
-jand if _there be_ any praise, think on
-lthese things.
-J#9;Those things, which ye have
-jboth learned, and received, and
-jheard, and seen in me, do: and the
-lGod of peace shall be with you.
-J#10;¶ But I rejoiced in the Lord
-jgreatly, that now at the last your
-jcare of me hath flourished again;
-jwherein ye were also careful, but
-lye lacked opportunity.
-J#11;Not that I speak in respect
-jof want: for I have learned, in
-jwhatsoever state I am, _therewith_
-lto be content.J#12;I know both how to be abased,
-jand I know how to abound: every
-jwhere and in all things I am
-jinstructed both to be full and to
-jbe hungry, both to abound and to
+L#8;Finally, brethren, whatsoever things are true,
+jwhatsoever things _are_ honest, whatsoever things _are_
+jjust, whatsoever things _are_ pure, whatsoever things
+j_are_ lovely, whatsoever things _are_ of good report; if _there_
+j_be_ any virtue, and if _there be_ any praise, think on these
+lthings.
+L#9;Those things, which ye have both learned, and
+jreceived, and heard, and seen in me, do: and the God of
+lpeace shall be with you.
+J#10;¶ But I rejoiced in the Lord greatly, that now at the
+jlast your care of me hath flourished again; wherein ye
+lwere also careful, but ye lacked opportunity.
+J#11;Not that I speak in respect of want: for I have
+jlearned, in whatsoever state I am, _therewith_ to be
+lcontent.
+J#12;I know both how to be abased, and I know how to
+jabound: every where and in all things I am instructed
+jboth to be full and to be hungry, both to abound and to
 lsuffer need.
-J#13;I can do all things through
-lChrist which strengtheneth me.
-J#14;Notwithstanding ye have well
-jdone, that ye did communicate
-lwith my affliction.
-J#15;Now ye Philippians know
-jalso, that in the beginning of
-jthe gospel, when I departed
-jfrom Macedonia, no church
-jcommunicated with me as
-jconcerning giving and receiving,
-lbut ye only.
-J#16;For even in Thessalonica ye
-jsent once and again unto my
-lnecessity.
-J#17;Not because I desire a gift: but
-jI desire fruit that may abound to
-lyour account.
-J#18;But I have all, and abound:
-jI am full, having received of
-jEpaphroditus the things _which
-j_were sent_ from you, an odour
-jof a sweet smell, a sacrifice
+L#13;I can do all things through Christ which
+lstrengtheneth me.@4
+J#14;Notwithstanding ye have well done, that ye did
+lcommunicate with my affliction.
+L#15;Now ye Philippians know also,
+jthat in the beginning of the gospel, when I departed
+jfrom Macedonia, no church communicated with me as
+lconcerning giving and receiving, but ye only.
+J#16;For even in Thessalonica ye sent once and again
+lunto my necessity.
+J#17;Not because I desire a gift: but I desire fruit that
+lmay abound to your account.
+L#18;But I have all, and abound: I am full,
+jhaving received of Epaphroditus the things _which were_
+j_sent_ from you, an odour of a sweet smell, a sacrifice
 lacceptable, wellpleasing to God.
-J#19;But my God shall supply all
-jyour need according to his riches
-lin glory by Christ Jesus.
-J#20;Now unto God and our Father
-l_be_ glory for ever and ever. Amen.@4
-J#21;¶ Salute every saint in Christ
-jJesus. The brethren which are
-lwith me greet you.
-J#22;All the saints salute you,
-jchiefly they that are of Caesar’slhousehold.
-J#23;¶ The grace of our Lord Jesus
-lChrist _be_ with you all. Amen.
+J#19;But my God shall supply all your need according to
+lhis riches in glory by Christ Jesus.
+J#20;Now unto God and our Father _be_ glory for ever and
+lever. Amen.
+J#21;¶ Salute every saint in Christ Jesus. The brethren
+lwhich are with me greet you.
+J#22;All the saints salute you, chiefly they that are of
+lCaesar’s household.
+J#23;¶ The grace of our Lord Jesus Christ _be_ with you all.
+lAmen.

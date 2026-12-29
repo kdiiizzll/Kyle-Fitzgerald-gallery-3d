@@ -239,6 +239,12 @@ function useBible(w, how, h) {
 function letPage(w) { if (reading.by !== w) return false; const over = reading.how === 'carry' && bible.drop(); bible.riffle(0); reading.by = null; return over; }
 function buzz(w, a, ms) { try { const g = w.src && w.src.gamepad, h = g && (g.hapticActuators || [])[0]; if (h) h.pulse(a, ms); } catch { /* no rumble */ } }
 const bp = V(0, 0, 0), bq = new THREE.Quaternion(), bx = V(0, 0, 0), by = V(0, 0, 0), bz = V(0, 0, 0), basis = new THREE.Matrix4();
+// The open pages turn most of the way towards the eyes, about the hand that holds them; turned well away, the book is left as it is held
+const toEye = new THREE.Quaternion(), some = new THREE.Quaternion();
+function faceEyes(hand, up, out, reach) {
+  const e = bp.copy(camera.position).sub(hand).addScaledVector(up, -reach).normalize(), off = Math.acos(clamp(out.dot(e), -1, 1)), t = clamp((off - 1.1) / 0.9, 0, 1), k = 0.85 * (1 - t * t * (3 - 2 * t));
+  some.identity().slerp(toEye.setFromUnitVectors(out, e), k); up.applyQuaternion(some); out.applyQuaternion(some);
+}
 function holdBible(dt) {
   if (reading.by && reading.how === 'hold') { reading.long += dt; if (reading.long > 0.55) bible.riffle(reading.dir); }
   const w = bible.holder; let beside = 0; if (bible.state !== 'held') return;
@@ -247,9 +253,9 @@ function holdBible(dt) {
     beside = w.side === 'left' ? 0.045 : -0.045;      // the palm lies next to the spine, so the ribbon hangs free
     const j = w.joints && w.joints['middle-finger-phalanx-proximal'], wrist = j && w.joints.wrist; if (!w.src || (w.bare ? !j : !w.c.visible)) return void bible.follow(bp, bq, dt);      // out of sight for a moment: it waits where it is
     if (j && wrist) { // on the open palm, tipped a little towards the eyes
-      by.set(0, 0, -1).applyQuaternion(wrist.quaternion); bz.set(0, -1, 0).applyQuaternion(wrist.quaternion); bx.copy(camera.position).sub(j.position).normalize(); bz.multiplyScalar(0.8).addScaledVector(bx, 0.6).normalize(); by.addScaledVector(bz, -by.dot(bz)).normalize(); bp.copy(j.position).addScaledVector(bz, 0.034).addScaledVector(by, 0.02 + LEAF.h * (HELD - 1) / 2);
+      by.set(0, 0, -1).applyQuaternion(wrist.quaternion); bz.set(0, -1, 0).applyQuaternion(wrist.quaternion); bx.copy(camera.position).sub(j.position).normalize(); bz.multiplyScalar(0.8).addScaledVector(bx, 0.6).normalize(); by.addScaledVector(bz, -by.dot(bz)).normalize(); faceEyes(j.position, by, bz, 0.02 + LEAF.h * (HELD - 1) / 2); bp.copy(j.position).addScaledVector(bz, 0.034).addScaledVector(by, 0.02 + LEAF.h * (HELD - 1) / 2);
     } else { // held up from below by its spine
-      w.c.updateMatrix(); const f = bx.set(0, 0, -1).applyQuaternion(w.c.quaternion).clone(), u = by.set(0, 1, 0).applyQuaternion(w.c.quaternion).clone(); by.copy(u).multiplyScalar(0.64).addScaledVector(f, 0.77).normalize(); bz.copy(u).multiplyScalar(0.77).addScaledVector(f, -0.64).normalize(); bp.copy(w.c.position).addScaledVector(f, 0.02).addScaledVector(by, LEAF.h * HELD / 2 + 0.035);
+      w.c.updateMatrix(); const f = bx.set(0, 0, -1).applyQuaternion(w.c.quaternion).clone(), u = by.set(0, 1, 0).applyQuaternion(w.c.quaternion).clone(); by.copy(u).multiplyScalar(0.64).addScaledVector(f, 0.77).normalize(); bz.copy(u).multiplyScalar(0.77).addScaledVector(f, -0.64).normalize(); faceEyes(w.c.position, by, bz, LEAF.h * HELD / 2 + 0.035); bp.copy(w.c.position).addScaledVector(f, 0.02).addScaledVector(by, LEAF.h * HELD / 2 + 0.035);
     }
     bx.crossVectors(by, bz); bp.addScaledVector(bx, beside); bq.setFromRotationMatrix(basis.makeBasis(bx, by, bz));
   }
@@ -351,8 +357,8 @@ function movePalm(dt) { // shown while an open, empty, bare hand is held up to b
 let slow = 0, fine = false;
 let spin = 0;                                     // how fast the right stick is turning the visitor
 function headsetFrame(dt) {
-  // If the headset cannot keep up, spend less on the edges of the view, where the eye does not look.
-  slow = Math.max(0, slow + (dt > 0.0165 ? dt : -dt)); if (slow > 1.5) { slow = 0; renderer.xr.setFoveation(Math.min(1, (renderer.xr.getFoveation() || 0) + 0.3)); }
+  // If the headset cannot keep up, spend less on the edges of the view, where the eye does not look. Never while reading: the page has to stay sharp wherever it is held.
+  slow = Math.max(0, slow + (dt > 0.0165 ? dt : -dt)); if (slow > 1.5) { slow = 0; if (!fine) renderer.xr.setFoveation(Math.min(1, (renderer.xr.getFoveation() || 0) + 0.3)); }
   let mx = 0, mz = 0, turn = 0;
   for (const w of wands) settle(w, dt);
   for (const w of wands) {

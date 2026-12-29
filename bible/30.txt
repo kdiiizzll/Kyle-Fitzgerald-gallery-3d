@@ -1,746 +1,484 @@
 @1
 CCHAPTER 1
-DT jhe words of Amos, who
-ET jwas among the herdmen of
-jTekoa, which he saw concerning
-jIsrael in the days of Uzziah king
-jof Judah, and in the days of
-jJeroboam the son of Joash king
-jof Israel, two years before the
-learthquake.
-J#2;And he said, The LORD will
-jroar from Zion, and utter his
-jvoice from Jerusalem; and the
-jhabitations of the shepherds shall
-jmourn, and the top of Carmel
-lshall wither.
-J#3;Thus saith the LORD; For three
-jtransgressions of Damascus, and
-jfor four, I will not turn away
-j_the punishment_ thereof; because
-jthey have threshed Gilead with
-lthreshing instruments of iron:
-J#4;But I will send a fire into
-jthe house of Hazael, which shall
-ldevour the palaces of Ben-hadad.
-J#5;I will break also the bar of
-jDamascus, and cut off the
-jinhabitant from the plain of Aven,jand him that holdeth the sceptre
-jfrom the house of Eden: and
-jthe people of Syria shall go into
-lcaptivity unto Kir, saith the LORD.
-J#6;¶ Thus saith the LORD; For three
-jtransgressions of Gaza, and for
-jfour, I will not turn away _the
-j_punishment_ thereof; because they
-jcarried away captive the whole
-jcaptivity, to deliver _them_ up to
-lEdom:
-J#7;But I will send a fire on the wall
-jof Gaza, which shall devour the
-lpalaces thereof:
-J#8;And I will cut off the
-jinhabitant from Ashdod, and him
-jthat holdeth the sceptre from
-jAshkelon, and I will turn mine
-jhand against Ekron: and the
-jremnant of the Philistines shall
-lperish, saith the Lord GOD.
-J#9;¶ Thus saith the LORD; For three
-jtransgressions of Tyrus, and for
-jfour, I will not turn away _the
-j_punishment_ thereof; because they
-jdelivered up the whole captivity
-jto Edom, and remembered not
-lthe brotherly covenant:@1–2
-J#10;But I will send a fire on the
-jwall of Tyrus, which shall devour
-lthe palaces thereof.
-J#11;¶ Thus saith the LORD; For
-jthree transgressions of Edom, and
-jfor four, I will not turn away
-j_the punishment_ thereof; because
-jhe did pursue his brother with
-jthe sword, and did cast off all
-jpity, and his anger did tear
-jperpetually, and he kept his
-lwrath for ever:
-J#12;But I will send a fire upon
-jTeman, which shall devour the
-lpalaces of Bozrah.
-J#13;¶ Thus saith the LORD; For
-jthree transgressions of the
-jchildren of Ammon, and for four, I
-jwill not turn away _the punishment_
-jthereof; because they have ripped
-jup the women with child of
-jGilead, that they might enlarge
-ltheir border:
-J#14;But I will kindle a fire in
-jthe wall of Rabbah, and it shall
-jdevour the palaces thereof, with
-jshouting in the day of battle,
-jwith a tempest in the day of the
+DT jhe words of Amos, who was among the herdmen
+ET jof Tekoa, which he saw concerning Israel in the
+ldays of Uzziah king of Judah, and in the days
+jof Jeroboam the son of Joash king of Israel, two years
+lbefore the earthquake.
+J#2;And he said, The LORD will roar from Zion, and utter
+jhis voice from Jerusalem; and the habitations of the
+jshepherds shall mourn, and the top of Carmel shall
+lwither.
+L#3;Thus saith the LORD; For three transgressions
+jof Damascus, and for four, I will not turn away _the_
+j_punishment_ thereof; because they have threshed Gilead
+lwith threshing instruments of iron:
+J#4;But I will send a fire into the house of Hazael, which
+lshall devour the palaces of Ben-hadad.
+J#5;I will break also the bar of Damascus, and cut off
+jthe inhabitant from the plain of Aven, and him that
+jholdeth the sceptre from the house of Eden: and the@1
+jpeople of Syria shall go into captivity unto Kir, saith
+lthe LORD.
+J#6;¶ Thus saith the LORD; For three transgressions of
+jGaza, and for four, I will not turn away _the punishment_
+jthereof; because they carried away captive the whole
+lcaptivity, to deliver _them_ up to Edom:
+J#7;But I will send a fire on the wall of Gaza, which shall
+ldevour the palaces thereof:
+J#8;And I will cut off the inhabitant from Ashdod, and
+jhim that holdeth the sceptre from Ashkelon, and I will
+jturn mine hand against Ekron: and the remnant of the
+lPhilistines shall perish, saith the Lord GOD.
+J#9;¶ Thus saith the LORD; For three transgressions of
+jTyrus, and for four, I will not turn away _the punishment_
+jthereof; because they delivered up the whole captivity
+jto Edom, and remembered not the brotherly covenant:
+J#10;But I will send a fire on the wall of Tyrus, which
+lshall devour the palaces thereof.
+J#11;¶ Thus saith the LORD; For three transgressions of
+jEdom, and for four, I will not turn away _the punishment_
+jthereof; because he did pursue his brother with the
+jsword, and did cast off all pity, and his anger did tear
+lperpetually, and he kept his wrath for ever:
+J#12;But I will send a fire upon Teman, which shall
+ldevour the palaces of Bozrah.
+J#13;¶ Thus saith the LORD; For three transgressions of
+jthe children of Ammon, and for four, I will not turn@1–2
+jaway _the punishment_ thereof; because they have ripped
+jup the women with child of Gilead, that they might
+lenlarge their border:
+J#14;But I will kindle a fire in the wall of Rabbah, and
+jit shall devour the palaces thereof, with shouting in
+jthe day of battle, with a tempest in the day of the
 lwhirlwind:
-J#15;And their king shall go into
-jcaptivity, he and his princes
-ltogether, saith the LORD.CCHAPTER 2
-DT jhus saith the LORD; For three
-ET jtransgressions of Moab, and
-jfor four, I will not turn away _the
-j_punishment_ thereof; because he
-jburned the bones of the king of
-lEdom into lime:
-J#2;But I will send a fire upon
-jMoab, and it shall devour the
-jpalaces of Kirioth: and Moab
-jshall die with tumult, with
-jshouting, _and_ with the sound of
-lthe trumpet:
-J#3;And I will cut off the judge from
-jthe midst thereof, and will slay
-jall the princes thereof with him,
-lsaith the LORD.
-J#4;¶ Thus saith the LORD; For three
-jtransgressions of Judah, and for
-jfour, I will not turn away _the
-j_punishment_ thereof; because they
-jhave despised the law of the
-jLORD, and have not kept his
-jcommandments, and their lies
-jcaused them to err, after the
-lwhich their fathers have walked:
-J#5;But I will send a fire upon
-jJudah, and it shall devour the
-lpalaces of Jerusalem.
-J#6;¶ Thus saith the LORD; For three
-jtransgressions of Israel, and for
-jfour, I will not turn away _the
-j_punishment_ thereof; because they
-jsold the righteous for silver, and
-lthe poor for a pair of shoes;@2–3
-J#7;That pant after the dust of the
-jearth on the head of the poor, and
-jturn aside the way of the meek:
-jand a man and his father will go
-jin unto the _same_ maid, to profane
-lmy holy name:
-J#8;And they lay _themselves_ down
-jupon clothes laid to pledge by
-jevery altar, and they drink the
-jwine of the condemned in the
-lhouse of their god.
-J#9;¶ Yet destroyed I the Amorite
-jbefore them, whose height _was _
-jlike the height of the cedars, and
-jhe _was_ strong as the oaks; yet
-jI destroyed his fruit from above,
+J#15;And their king shall go into captivity, he and his
+lprinces together, saith the LORD.
+CCHAPTER 2
+DT jhus saith the LORD; For three transgressions of
+ET lMoab, and for four, I will not turn away _the_
+j_punishment_ thereof; because he burned the bones of
+lthe king of Edom into lime:
+J#2;But I will send a fire upon Moab, and it shall devour
+jthe palaces of Kirioth: and Moab shall die with tumult,
+lwith shouting, _and_ with the sound of the trumpet:
+J#3;And I will cut off the judge from the midst thereof,
+jand will slay all the princes thereof with him, saith the
+lLORD.
+J#4;¶ Thus saith the LORD; For three transgressions of
+jJudah, and for four, I will not turn away _the punishment_
+jthereof; because they have despised the law of the
+jLORD, and have not kept his commandments, and their
+jlies caused them to err, after the which their fathers
+lhave walked:@2
+J#5;But I will send a fire upon Judah, and it shall devour
+lthe palaces of Jerusalem.
+J#6;¶ Thus saith the LORD; For three transgressions of
+jIsrael, and for four, I will not turn away _the punishment_
+jthereof; because they sold the righteous for silver, and
+lthe poor for a pair of shoes;
+J#7;That pant after the dust of the earth on the head of
+jthe poor, and turn aside the way of the meek: and a
+jman and his father will go in unto the _same_ maid, to
+lprofane my holy name:
+J#8;And they lay _themselves_ down upon clothes laid to
+jpledge by every altar, and they drink the wine of the
+lcondemned in the house of their god.
+J#9;¶ Yet destroyed I the Amorite before them, whose
+jheight _was _ like the height of the cedars, and he _was_
+jstrong as the oaks; yet I destroyed his fruit from above,
 land his roots from beneath.
-J#10;Also I brought you up from the
-jland of Egypt, and led you forty
-jyears through the wilderness, to
-lpossess the land of the Amorite.
-J#11;And I raised up of your sons for
-jprophets, and of your young men
-jfor Nazarites. _Is it_ not even thus,
-jO ye children of Israel? saith the
-lLORD.
-J#12;But ye gave the Nazarites wine
-jto drink; and commanded the
-lprophets, saying, Prophesy not.
-J#13;Behold, I am pressed under
-jyou, as a cart is pressed _that is_ full
-lof sheaves.
-J#14;Therefore the flight shall
-jperish from the swift, and the
-jstrong shall not strengthen his
-jforce, neither shall the mightyldeliver himself:
-J#15;Neither shall he stand that
-jhandleth the bow; and _he that is
-j__ swift of foot shall not deliver
-j_himself:_ neither shall he that
-lrideth the horse deliver himself.
-J#16;And _he that is_ courageous
-jamong the mighty shall flee away
-lnaked in that day, saith the LORD.
+J#10;Also I brought you up from the land of Egypt, and
+jled you forty years through the wilderness, to possess
+lthe land of the Amorite.
+J#11;And I raised up of your sons for prophets, and of
+jyour young men for Nazarites. _Is it_ not even thus, O ye
+lchildren of Israel? saith the LORD.
+L#12;But ye gave the Nazarites wine to drink; and
+lcommanded the prophets, saying, Prophesy not.
+J#13;Behold, I am pressed under you, as a cart is pressed
+l_that is_ full of sheaves.@2–3
+J#14;Therefore the flight shall perish from the swift, and
+jthe strong shall not strengthen his force, neither shall
+lthe mighty deliver himself:
+J#15;Neither shall he stand that handleth the bow; and
+j_he that is _ swift of foot shall not deliver _himself:_ neither
+lshall he that rideth the horse deliver himself.
+J#16;And _he that is_ courageous among the mighty shall
+lflee away naked in that day, saith the LORD.
 CCHAPTER 3
-DH jear this word that the LORD
-EH jhath spoken against you, O
-jchildren of Israel, against the
-jwhole family which I brought up
-lfrom the land of Egypt, saying,
-J#2;You only have I known of all
-jthe families of the earth: therefore
-jI will punish you for all your
-liniquities.
-J#3;Can two walk together, except
-lthey be agreed?
-J#4;Will a lion roar in the forest,
-jwhen he hath no prey? will a
-jyoung lion cry out of his den, if he
-lhave taken nothing?
-J#5;Can a bird fall in a snare upon
-jthe earth, where no gin _is _ for him?
-jshall _one_ take up a snare from the
-jearth, and have taken nothing at
-lall?
-J#6;Shall a trumpet be blown in the
-jcity, and the people not be afraid?
-jshall there be evil in a city, and the
-lLORD hath not done _it?_@3–4
-J#7;Surely the Lord GOD will do
-jnothing, but he revealeth his
-jsecret unto his servants the
-lprophets.
-J#8;The lion hath roared, who will
-jnot fear? the Lord GOD hath
-lspoken, who can but prophesy?
-J#9;¶ Publish in the palaces at
-jAshdod, and in the palaces in the
-jland of Egypt, and say, Assemble
-jyourselves upon the mountains
-jof Samaria, and behold the great
-jtumults in the midst thereof,
-jand the oppressed in the midst
-lthereof.
-J#10;For they know not to do
-jright, saith the LORD, who store
-jup violence and robbery in their
-lpalaces.
-J#11;Therefore thus saith the Lord
-jGOD; An adversary _there shall be_
-jeven round about the land; and
-jhe shall bring down thy strength
-jfrom thee, and thy palaces shall
-lbe spoiled.
-J#12;Thus saith the LORD; As the
-jshepherd taketh out of the mouth
-jof the lion two legs, or a piece
-jof an ear; so shall the children of
-jIsrael be taken out that dwell in
-jSamaria in the corner of a bed,
-land in Damascus _in_ a couch.
-J#13;Hear ye, and testify in the
-jhouse of Jacob, saith the Lord
-lGOD, the God of hosts,J#14;That in the day that I shall visit
-jthe transgressions of Israel upon
-jhim I will also visit the altars of
-jBethel: and the horns of the altar
-jshall be cut off, and fall to the
-lground.
-J#15;And I will smite the winter
-jhouse with the summer house;
-jand the houses of ivory shall
-jperish, and the great houses shall
-lhave an end, saith the LORD.
+DH jear this word that the LORD hath spoken against
+EH lyou, O children of Israel, against the whole
+jfamily which I brought up from the land of Egypt,
+lsaying,
+J#2;You only have I known of all the families of the
+jearth: therefore I will punish you for all your iniquities.
+L#3;Can two walk together, except they be agreed?
+J#4;Will a lion roar in the forest, when he hath no prey?
+jwill a young lion cry out of his den, if he have taken
+lnothing?
+J#5;Can a bird fall in a snare upon the earth, where no
+jgin _is _ for him? shall _one_ take up a snare from the earth,
+land have taken nothing at all?
+J#6;Shall a trumpet be blown in the city, and the people
+jnot be afraid? shall there be evil in a city, and the LORD
+lhath not done _it?_@3
+L#7;Surely the Lord GOD will do nothing, but he
+lrevealeth his secret unto his servants the prophets.
+J#8;The lion hath roared, who will not fear? the Lord
+lGOD hath spoken, who can but prophesy?
+L#9;¶ Publish in the palaces at Ashdod,
+jand in the palaces in the land of Egypt, and say,
+jAssemble yourselves upon the mountains of Samaria,
+jand behold the great tumults in the midst thereof, and
+lthe oppressed in the midst thereof.
+J#10;For they know not to do right, saith the LORD, who
+lstore up violence and robbery in their palaces.
+J#11;Therefore thus saith the Lord GOD; An adversary
+j_there shall be_ even round about the land; and he shall
+jbring down thy strength from thee, and thy palaces
+lshall be spoiled.
+J#12;Thus saith the LORD; As the shepherd taketh out of
+jthe mouth of the lion two legs, or a piece of an ear;
+jso shall the children of Israel be taken out that dwell
+jin Samaria in the corner of a bed, and in Damascus _in_
+la couch.
+J#13;Hear ye, and testify in the house of Jacob, saith the
+lLord GOD, the God of hosts,
+J#14;That in the day that I shall visit the transgressions
+jof Israel upon him I will also visit the altars of Bethel:
+jand the horns of the altar shall be cut off, and fall to
+lthe ground.@3–4
+J#15;And I will smite the winter house with the summer
+jhouse; and the houses of ivory shall perish, and the
+lgreat houses shall have an end, saith the LORD.
 CCHAPTER 4
-DH jear this word, ye kine of
-EH jBashan, that _are_ in the
-jmountain of Samaria, which
-joppress the poor, which crush the
-jneedy, which say to their masters,
+DH jear this word, ye kine of Bashan, that _are_ in the
+EH jmountain of Samaria, which oppress the poor,
+jwhich crush the needy, which say to their masters,
 lBring, and let us drink.
-J#2;The Lord GOD hath sworn by
-jhis holiness, that, lo, the days
-jshall come upon you, that he will
-jtake you away with hooks, and
-lyour posterity with fishhooks.
-J#3;And ye shall go out at the
-jbreaches, every _cow at that which
-j_is _ before her; and ye shall cast
-j_them_ into the palace, saith the
+J#2;The Lord GOD hath sworn by his holiness, that, lo,
+jthe days shall come upon you, that he will take you
+laway with hooks, and your posterity with fishhooks.
+J#3;And ye shall go out at the breaches, every _cow at that_
+j_which is _ before her; and ye shall cast _them_ into the
+lpalace, saith the LORD.
+L#4;¶ Come to Bethel, and transgress; at Gilgal
+jmultiply transgression; and bring your sacrifices every
+lmorning, _and_ your tithes after three years:
+J#5;And offer a sacrifice of thanksgiving with leaven,
+jand proclaim _and_ publish the free offerings: for this
+lliketh you, O ye children of Israel, saith the Lord GOD.
+J#6;¶ And I also have given you cleanness of teeth in all
+jyour cities, and want of bread in all your places: yet
+lhave ye not returned unto me, saith the LORD.
+J#7;And also I have withholden the rain from you, when
+j_there were_ yet three months to the harvest: and I caused
+jit to rain upon one city, and caused it not to rain upon@4
+janother city: one piece was rained upon, and the piece
+lwhereupon it rained not withered.
+J#8;So two _or_ three cities wandered unto one city, to
+jdrink water; but they were not satisfied: yet have ye
+lnot returned unto me, saith the LORD.
+J#9;I have smitten you with blasting and mildew: when
+jyour gardens and your vineyards and your fig trees and
+jyour olive trees increased, the palmerworm devoured
+j_them:_ yet have ye not returned unto me, saith the LORD.
+J#10;I have sent among you the pestilence after the
+jmanner of Egypt: your young men have I slain with the
+jsword, and have taken away your horses; and I have
+jmade the stink of your camps to come up unto your
+jnostrils: yet have ye not returned unto me, saith the
 lLORD.
-J#4;¶ Come to Bethel, and
-jtransgress; at Gilgal multiply
-jtransgression; and bring your
-jsacrifices every morning, _and_
-lyour tithes after three years:
-J#5;And offer a sacrifice of
-jthanksgiving with leaven, and@4–5
-jproclaim _and_ publish the free
-jofferings: for this liketh you, O ye
-jchildren of Israel, saith the Lord
-lGOD.
-J#6;¶ And I also have given you
-jcleanness of teeth in all your
-jcities, and want of bread in all
-jyour places: yet have ye not
-jreturned unto me, saith the LORD.
-J#7;And also I have withholden the
-jrain from you, when _there were_ yet
-jthree months to the harvest: and
-jI caused it to rain upon one city,
-jand caused it not to rain upon
-janother city: one piece was rained
-jupon, and the piece whereupon it
-lrained not withered.
-J#8;So two _or_ three cities wandered
-junto one city, to drink water; but
-jthey were not satisfied: yet have
-jye not returned unto me, saith the
-lLORD.
-J#9;I have smitten you with
-jblasting and mildew: when your
-jgardens and your vineyards and
-jyour fig trees and your olive
-jtrees increased, the palmerworm
-jdevoured _them:_ yet have ye not
-jreturned unto me, saith the LORD.
-J#10;I have sent among you the
-jpestilence after the manner of
-jEgypt: your young men have I
-jslain with the sword, and have
-jtaken away your horses; and I
-jhave made the stink of your
-jcamps to come up unto yourjnostrils: yet have ye not returned
+J#11;I have overthrown _some_ of you, as God overthrew
+jSodom and Gomorrah, and ye were as a firebrand
+jplucked out of the burning: yet have ye not returned
 lunto me, saith the LORD.
-J#11;I have overthrown _some_ of
-jyou, as God overthrew Sodom
-jand Gomorrah, and ye were as
-ja firebrand plucked out of the
-jburning: yet have ye not returned
-lunto me, saith the LORD.
-J#12;Therefore thus will I do unto
-jthee, O Israel: _and_ because I will
-jdo this unto thee, prepare to meet
-lthy God, O Israel.
-J#13;For, lo, he that formeth the
-jmountains, and createth the
-jwind, and declareth unto man
-jwhat _is_ his thought, that maketh
-jthe morning darkness, and
-jtreadeth upon the high places of
-jthe earth, The LORD, The God of
-lhosts, _is_ his name.
+J#12;Therefore thus will I do unto thee, O Israel: _and_
+jbecause I will do this unto thee, prepare to meet thy
+lGod, O Israel.
+L#13;For, lo, he that formeth the mountains, and
+jcreateth the wind, and declareth unto man what _is_
+jhis thought, that maketh the morning darkness, and
+jtreadeth upon the high places of the earth, The LORD,
+lThe God of hosts, _is_ his name.@5
 CCHAPTER 5
-DH jear ye this word which I
-EH jtake up against you, _even_ a
-llamentation, O house of Israel.
-J#2;The virgin of Israel is fallen; she
-jshall no more rise: she is forsaken
-jupon her land; _there is_ none to
-lraise her up.
-J#3;For thus saith the Lord GOD;
-jThe city that went out _by_ a
-jthousand shall leave an hundred,
-jand that which went forth _by_ an
-jhundred shall leave ten, to the
-lhouse of Israel.@5
-J#4;¶ For thus saith the LORD unto
-jthe house of Israel, Seek ye me,
-land ye shall live:
-J#5;But seek not Bethel, nor enter
-jinto Gilgal, and pass not to
-jBeer-sheba: for Gilgal shall surely
-jgo into captivity, and Bethel shall
-lcome to nought.
-J#6;Seek the LORD, and ye shall live;
-jlest he break out like fire in the
-jhouse of Joseph, and devour _it,_
-jand _there be_ none to quench _it_ in
-lBethel.
-J#7;Ye who turn judgment
-jto wormwood, and leave off
+DH jear ye this word which I take up against you, _even_
+EH la lamentation, O house of Israel.
+J#2;The virgin of Israel is fallen; she shall no more rise:
+jshe is forsaken upon her land; _there is_ none to raise her
+lup.
+J#3;For thus saith the Lord GOD; The city that went out
+j_by_ a thousand shall leave an hundred, and that which
+jwent forth _by_ an hundred shall leave ten, to the house
+lof Israel.
+J#4;¶ For thus saith the LORD unto the house of Israel,
+lSeek ye me, and ye shall live:
+L#5;But seek not Bethel, nor enter into Gilgal, and
+jpass not to Beer-sheba: for Gilgal shall surely go into
+lcaptivity, and Bethel shall come to nought.
+J#6;Seek the LORD, and ye shall live; lest he break out
+jlike fire in the house of Joseph, and devour _it,_ and _there_
+l_be_ none to quench _it_ in Bethel.
+J#7;Ye who turn judgment to wormwood, and leave off
 lrighteousness in the earth,
-J#8;_Seek him_ that maketh the seven
-jstars and Orion, and turneth
-jthe shadow of death into the
-jmorning, and maketh the day
-jdark with night: that calleth for
-jthe waters of the sea, and poureth
-jthem out upon the face of the
-learth: The LORD _is_ his name:
-J#9;That strengtheneth the spoiled
-jagainst the strong, so that the
-jspoiled shall come against the
-lfortress.
-J#10;They hate him that rebuketh
-jin the gate, and they abhor him
-lthat speaketh uprightly.
-J#11;Forasmuch therefore as your
-jtreading _is_ upon the poor, and ye
-jtake from him burdens of wheat:
-jye have built houses of hewn
-jstone, but ye shall not dwell injthem; ye have planted pleasant
-jvineyards, but ye shall not drink
-lwine of them.
-J#12;For I know your manifold
-jtransgressions and your mighty
-jsins: they afflict the just, they take
-ja bribe, and they turn aside the
-lpoor in the gate _from their right._
-J#13;Therefore the prudent shall
-jkeep silence in that time; for it _is_
-lan evil time.
-J#14;Seek good, and not evil, that ye
-jmay live: and so the LORD, the God
-jof hosts, shall be with you, as ye
-lhave spoken.
-J#15;Hate the evil, and love the
-jgood, and establish judgment in
-jthe gate: it may be that the LORD
-jGod of hosts will be gracious unto
-lthe remnant of Joseph.
-J#16;Therefore the LORD, the God
-jof hosts, the Lord, saith thus;
-jWailing _shall be_ in all streets; and
-jthey shall say in all the highways,
-jAlas! alas! and they shall call the
-jhusbandman to mourning, and
-jsuch as are skilful of lamentation
-lto wailing.
-J#17;And in all vineyards _shall be_
-jwailing: for I will pass through
-lthee, saith the LORD.
-J#18;Woe unto you that desire the
-jday of the LORD! to what end _is _
-jit for you? the day of the LORD _is_
-ldarkness, and not light.@5–6
-J#19;As if a man did flee from a lion,
-jand a bear met him; or went into
-jthe house, and leaned his hand on
-lthe wall, and a serpent bit him.
-J#20;_Shall_ not the day of the LORD _be_
-jdarkness, and not light? even very
-ldark, and no brightness in it?
-J#21;¶ I hate, I despise your feast
-jdays, and I will not smell in your
-lsolemn assemblies.
-J#22;Though ye offer me burnt
-jofferings and your meat offerings,
-jI will not accept _them:_ neither
-jwill I regard the peace offerings of
-lyour fat beasts.
-J#23;Take thou away from me the
-jnoise of thy songs; for I will not
-lhear the melody of thy viols.
-J#24;But let judgment run down
-jas waters, and righteousness as a
-lmighty stream.
-J#25;Have ye offered unto me
-jsacrifices and offerings in the
-jwilderness forty years, O house of
-lIsrael?
-J#26;But ye have borne the
-jtabernacle of your Moloch and
-jChiun your images, the star of
-jyour god, which ye made to
-lyourselves.
-J#27;Therefore will I cause you to go
-jinto captivity beyond Damascus,
-jsaith the LORD, whose name _is_ The
-lGod of hosts.CCHAPTER 6
-DW joe to them _that are_ at ease
-EW jin Zion, and trust in the
-jmountain of Samaria, _which are_
-jnamed chief of the nations, to
-lwhom the house of Israel came!
-J#2;Pass ye unto Calneh, and see;
-jand from thence go ye to Hamath
-jthe great: then go down to Gath of
-jthe Philistines: _be they_ better than
-jthese kingdoms? or their border
-lgreater than your border?
-J#3;Ye that put far away the evil
-jday, and cause the seat of violence
-lto come near;
-J#4;That lie upon beds of ivory, and
-jstretch themselves upon their
-jcouches, and eat the lambs out of
-jthe flock, and the calves out of the
-lmidst of the stall;
-J#5;That chant to the sound of
-jthe viol, _and_ invent to themselves
-jinstruments of musick, like
-lDavid;
-J#6;That drink wine in bowls,
-jand anoint themselves with the
-jchief ointments: but they are
-jnot grieved for the affliction of
-lJoseph.
-J#7;¶ Therefore now shall they go
-jcaptive with the first that go
-jcaptive, and the banquet of them
-jthat stretched themselves shall be
-lremoved.@6–7
-J#8;The Lord GOD hath sworn by
-jhimself, saith the LORD the God
-jof hosts, I abhor the excellency
-jof Jacob, and hate his palaces:
-jtherefore will I deliver up the city
-lwith all that is therein.
-J#9;And it shall come to pass, if
-jthere remain ten men in one
-lhouse, that they shall die.
-J#10;And a man’s uncle shall take
-jhim up, and he that burneth him,
-jto bring out the bones out of the
-jhouse, and shall say unto him that
-j_is _ by the sides of the house, _Is there_
-jyet _any_ with thee? and he shall
-jsay, No. Then shall he say, Hold
-jthy tongue: for we may not make
+J#8;_Seek him_ that maketh the seven stars and Orion, and
+jturneth the shadow of death into the morning, and
+jmaketh the day dark with night: that calleth for the
+jwaters of the sea, and poureth them out upon the face
+lof the earth: The LORD _is_ his name:@5
+J#9;That strengtheneth the spoiled against the strong,
+lso that the spoiled shall come against the fortress.
+J#10;They hate him that rebuketh in the gate, and they
+labhor him that speaketh uprightly.
+J#11;Forasmuch therefore as your treading _is_ upon the
+jpoor, and ye take from him burdens of wheat: ye have
+jbuilt houses of hewn stone, but ye shall not dwell in
+jthem; ye have planted pleasant vineyards, but ye shall
+lnot drink wine of them.
+J#12;For I know your manifold transgressions and your
+jmighty sins: they afflict the just, they take a bribe, and
+lthey turn aside the poor in the gate _from their right._
+J#13;Therefore the prudent shall keep silence in that
+ltime; for it _is_ an evil time.
+J#14;Seek good, and not evil, that ye may live: and so the
+jLORD, the God of hosts, shall be with you, as ye have
+lspoken.
+J#15;Hate the evil, and love the good, and establish
+jjudgment in the gate: it may be that the LORD God of
+lhosts will be gracious unto the remnant of Joseph.
+J#16;Therefore the LORD, the God of hosts, the Lord,
+jsaith thus; Wailing _shall be_ in all streets; and they shall
+jsay in all the highways, Alas! alas! and they shall call
+jthe husbandman to mourning, and such as are skilful
+lof lamentation to wailing.
+J#17;And in all vineyards _shall be_ wailing: for I will pass
+lthrough thee, saith the LORD.@5
+J#18;Woe unto you that desire the day of the LORD! to
+jwhat end _is _ it for you? the day of the LORD _is_ darkness,
+land not light.
+J#19;As if a man did flee from a lion, and a bear met him;
+jor went into the house, and leaned his hand on the
+lwall, and a serpent bit him.
+J#20;_Shall_ not the day of the LORD _be_ darkness, and not
+llight? even very dark, and no brightness in it?
+J#21;¶ I hate, I despise your feast days, and I will not
+lsmell in your solemn assemblies.
+J#22;Though ye offer me burnt offerings and your meat
+jofferings, I will not accept _them:_ neither will I regard
+lthe peace offerings of your fat beasts.
+J#23;Take thou away from me the noise of thy songs; for
+lI will not hear the melody of thy viols.
+L#24;But let judgment run down as waters, and
+lrighteousness as a mighty stream.
+J#25;Have ye offered unto me sacrifices and offerings in
+lthe wilderness forty years, O house of Israel?
+J#26;But ye have borne the tabernacle of your Moloch
+jand Chiun your images, the star of your god, which ye
+lmade to yourselves.
+L#27;Therefore will I cause you to go into captivity
+jbeyond Damascus, saith the LORD, whose name _is_ The
+lGod of hosts.@6
+CCHAPTER 6
+DW joe to them _that are_ at ease in Zion, and trust
+EW jin the mountain of Samaria, _which are_ named
+jchief of the nations, to whom the house of Israel came!
+J#2;Pass ye unto Calneh, and see; and from thence go
+jye to Hamath the great: then go down to Gath of
+jthe Philistines: _be they_ better than these kingdoms? or
+ltheir border greater than your border?
+J#3;Ye that put far away the evil day, and cause the seat
+lof violence to come near;
+J#4;That lie upon beds of ivory, and stretch themselves
+jupon their couches, and eat the lambs out of the flock,
+land the calves out of the midst of the stall;
+J#5;That chant to the sound of the viol, _and_ invent to
+lthemselves instruments of musick, like David;
+J#6;That drink wine in bowls, and anoint themselves
+jwith the chief ointments: but they are not grieved for
+lthe affliction of Joseph.
+J#7;¶ Therefore now shall they go captive with the first
+lthat go captive, and the banquet of them that
+lstretched themselves shall be removed.
+J#8;The Lord GOD hath sworn by himself, saith the LORD
+jthe God of hosts, I abhor the excellency of Jacob, and
+jhate his palaces: therefore will I deliver up the city
+lwith all that is therein.@6–7
+J#9;And it shall come to pass, if there remain ten men in
+lone house, that they shall die.
+J#10;And a man’s uncle shall take him up, and he that
+jburneth him, to bring out the bones out of the house,
+jand shall say unto him that _is _ by the sides of the house,
+j_Is there_ yet _any_ with thee? and he shall say, No. Then
+jshall he say, Hold thy tongue: for we may not make
 lmention of the name of the LORD.
-J#11;For, behold, the LORD
-jcommandeth, and he will smite
-jthe great house with breaches,
-land the little house with clefts.
-J#12;¶ Shall horses run upon
-jthe rock? will _one_ plow _there_
-jwith oxen? for ye have turned
-jjudgment into gall, and the fruit
-lof righteousness into hemlock:
-J#13;Ye which rejoice in a thing of
-jnought, which say, Have we not
-jtaken to us horns by our own
-lstrength?
-J#14;But, behold, I will raise up
-jagainst you a nation, O house of
-jIsrael, saith the LORD the God of
-jhosts; and they shall afflict you
-jfrom the entering in of Hemathlunto the river of the wilderness.
+J#11;For, behold, the LORD commandeth, and he will
+jsmite the great house with breaches, and the little
+lhouse with clefts.
+J#12;¶ Shall horses run upon the rock? will _one_ plow
+j_there_ with oxen? for ye have turned judgment into gall,
+land the fruit of righteousness into hemlock:
+J#13;Ye which rejoice in a thing of nought, which say,
+lHave we not taken to us horns by our own strength?
+J#14;But, behold, I will raise up against you a nation, O
+jhouse of Israel, saith the LORD the God of hosts; and
+jthey shall afflict you from the entering in of Hemath
+lunto the river of the wilderness.
 CCHAPTER 7
-DT jhus hath the Lord GOD
-ET jshewed unto me; and,
-jbehold, he formed grasshoppers
-jin the beginning of the shooting
-jup of the latter growth; and, lo,
-j_it was_ the latter growth after the
-lking’s mowings.
-J#2;And it came to pass, _that_ when
-jthey had made an end of eating
-jthe grass of the land, then I said, O
-jLord GOD, forgive, I beseech thee:
-jby whom shall Jacob arise? for he
-l_is_ small.
-J#3;The LORD repented for this: It
-lshall not be, saith the LORD.
-J#4;¶ Thus hath the Lord GOD
-jshewed unto me: and, behold,
-jthe Lord GOD called to contend
-jby fire, and it devoured the great
-ldeep, and did eat up a part.
-J#5;Then said I, O Lord GOD, cease,
-jI beseech thee: by whom shall
-lJacob arise? for he _is_ small.
-J#6;The LORD repented for this:
-jThis also shall not be, saith the
-lLord GOD.
-J#7;¶ Thus he shewed me: and,
-jbehold, the Lord stood upon a
-jwall _made_ by a plumbline, with a
-lplumbline in his hand.
-J#8;And the LORD said unto me,
-jAmos, what seest thou? And I
-jsaid, A plumbline. Then said@7–8
-jthe Lord, Behold, I will set a
-jplumbline in the midst of my
-jpeople Israel: I will not again pass
-lby them any more:
-J#9;And the high places of Isaac
-jshall be desolate, and the
-jsanctuaries of Israel shall be laid
-jwaste; and I will rise against
-jthe house of Jeroboam with the
-lsword.
-J#10;¶ Then Amaziah the priest of
-jBethel sent to Jeroboam king
-jof Israel, saying, Amos hath
-jconspired against thee in the
-jmidst of the house of Israel: the
-jland is not able to bear all his
-lwords.
-J#11;For thus Amos saith, Jeroboam
-jshall die by the sword, and Israel
-jshall surely be led away captive
-lout of their own land.
-J#12;Also Amaziah said unto Amos,
-jO thou seer, go, flee thee away
-jinto the land of Judah, and there
-leat bread, and prophesy there:
-J#13;But prophesy not again any
-jmore at Bethel: for it _is_ the king’s
-lchapel, and it _is_ the king’s court.
-J#14;¶ Then answered Amos, and
-jsaid to Amaziah, I _was_ no prophet,
-jneither _was_ I a prophet’s son; but
-jI _was_ an herdman, and a gatherer
-lof sycomore fruit:
-J#15;And the LORD took me as I
-jfollowed the flock, and the LORD
-jsaid unto me, Go, prophesy untolmy people Israel.
-J#16;¶ Now therefore hear thou the
-jword of the LORD: Thou sayest,
-jProphesy not against Israel, and
-jdrop not _thy word_ against the
-lhouse of Isaac.
-J#17;Therefore thus saith the LORD;
-jThy wife shall be an harlot in
-jthe city, and thy sons and thy
-jdaughters shall fall by the sword,
-jand thy land shall be divided
-jby line; and thou shalt die in
-ja polluted land: and Israel shall
-jsurely go into captivity forth of
-lhis land.
+DT jhus hath the Lord GOD shewed unto me; and,
+ET jbehold, he formed grasshoppers in the beginning
+jof the shooting up of the latter growth; and, lo, _it was_
+lthe latter growth after the king’s mowings.@7
+J#2;And it came to pass, _that_ when they had made an
+jend of eating the grass of the land, then I said, O
+jLord GOD, forgive, I beseech thee: by whom shall Jacob
+larise? for he _is_ small.
+J#3;The LORD repented for this: It shall not be, saith the
+lLORD.
+J#4;¶ Thus hath the Lord GOD shewed unto me: and,
+jbehold, the Lord GOD called to contend by fire, and it
+ldevoured the great deep, and did eat up a part.
+J#5;Then said I, O Lord GOD, cease, I beseech thee: by
+lwhom shall Jacob arise? for he _is_ small.
+J#6;The LORD repented for this: This also shall not be,
+lsaith the Lord GOD.
+J#7;¶ Thus he shewed me: and, behold, the Lord stood
+jupon a wall _made_ by a plumbline, with a plumbline in
+lhis hand.
+J#8;And the LORD said unto me, Amos, what seest thou?
+jAnd I said, A plumbline. Then said the Lord, Behold, I
+jwill set a plumbline in the midst of my people Israel: I
+lwill not again pass by them any more:
+J#9;And the high places of Isaac shall be desolate, and
+jthe sanctuaries of Israel shall be laid waste; and I will
+lrise against the house of Jeroboam with the sword.
+L#10;¶ Then Amaziah the priest of Bethel sent to
+jJeroboam king of Israel, saying, Amos hath conspired
+jagainst thee in the midst of the house of Israel: the
+lland is not able to bear all his words.@7–8
+J#11;For thus Amos saith, Jeroboam shall die by the
+jsword, and Israel shall surely be led away captive out
+lof their own land.
+J#12;Also Amaziah said unto Amos, O thou seer, go, flee
+jthee away into the land of Judah, and there eat bread,
+land prophesy there:
+J#13;But prophesy not again any more at Bethel: for it _is_
+lthe king’s chapel, and it _is_ the king’s court.
+J#14;¶ Then answered Amos, and said to Amaziah, I _was_
+jno prophet, neither _was_ I a prophet’s son; but I _was_ an
+lherdman, and a gatherer of sycomore fruit:
+J#15;And the LORD took me as I followed the flock, and
+jthe LORD said unto me, Go, prophesy unto my people
+lIsrael.
+J#16;¶ Now therefore hear thou the word of the LORD:
+jThou sayest, Prophesy not against Israel, and drop not
+l_thy word_ against the house of Isaac.
+J#17;Therefore thus saith the LORD; Thy wife shall be an
+jharlot in the city, and thy sons and thy daughters shall
+jfall by the sword, and thy land shall be divided by line;
+jand thou shalt die in a polluted land: and Israel shall
+lsurely go into captivity forth of his land.
 CCHAPTER 8
-DT jhus hath the Lord GOD
-ET jshewed unto me: and behold
-la basket of summer fruit.
-J#2;And he said, Amos, what seest
-jthou? And I said, A basket of
-jsummer fruit. Then said the LORD
-junto me, The end is come upon
-jmy people of Israel; I will not
+DT jhus hath the Lord GOD shewed unto me: and
+ET lbehold a basket of summer fruit.@8
+J#2;And he said, Amos, what seest thou? And I said, A
+jbasket of summer fruit. Then said the LORD unto me,
+jThe end is come upon my people of Israel; I will not
 lagain pass by them any more.
-J#3;And the songs of the temple
-jshall be howlings in that day,
-jsaith the Lord GOD: _there shall be_
-jmany dead bodies in every place;
-jthey shall cast _them_ forth with
+J#3;And the songs of the temple shall be howlings in
+jthat day, saith the Lord GOD: _there shall be_ many dead
+jbodies in every place; they shall cast _them_ forth with
 lsilence.
-J#4;¶ Hear this, O ye that swallow
-jup the needy, even to make the
-lpoor of the land to fail,@8–9
-J#5;Saying, When will the new
-jmoon be gone, that we may sell
-jcorn? and the sabbath, that we
-jmay set forth wheat, making the
-jephah small, and the shekel great,
-jand falsifying the balances by
-ldeceit?
-J#6;That we may buy the poor for
-jsilver, and the needy for a pair of
-jshoes; _yea,_ and sell the refuse of
-lthe wheat?
-J#7;The LORD hath sworn by the
-jexcellency of Jacob, Surely I will
-lnever forget any of their works.
-J#8;Shall not the land tremble for
-jthis, and every one mourn that
-jdwelleth therein? and it shall rise
-jup wholly as a flood; and it shall
-jbe cast out and drowned, as _by_ the
-lflood of Egypt.
-J#9;And it shall come to pass in that
-jday, saith the Lord GOD, that I will
-jcause the sun to go down at noon,
-jand I will darken the earth in the
-lclear day:
-J#10;And I will turn your feasts
-jinto mourning, and all your songs
-jinto lamentation; and I will bring
-jup sackcloth upon all loins, and
-jbaldness upon every head; and I
-jwill make it as the mourning of an
-jonly _son,_ and the end thereof as a
-lbitter day.
-J#11;¶ Behold, the days come, saith
-jthe Lord GOD, that I will send a
-jfamine in the land, not a famine ofjbread, nor a thirst for water, but
-lof hearing the words of the LORD:
-J#12;And they shall wander from
-jsea to sea, and from the north
-jeven to the east, they shall run to
-jand fro to seek the word of the
-lLORD, and shall not find _it._
-J#13;In that day shall the fair virgins
-land young men faint for thirst.
-J#14;They that swear by the sin
-jof Samaria, and say, Thy god, O
-jDan, liveth; and, The manner of
-jBeer-sheba liveth; even they shall
-lfall, and never rise up again.
+J#4;¶ Hear this, O ye that swallow up the needy, even to
+lmake the poor of the land to fail,
+J#5;Saying, When will the new moon be gone, that we
+jmay sell corn? and the sabbath, that we may set forth
+jwheat, making the ephah small, and the shekel great,
+land falsifying the balances by deceit?
+J#6;That we may buy the poor for silver, and the needy
+jfor a pair of shoes; _yea,_ and sell the refuse of the wheat?
+J#7;The LORD hath sworn by the excellency of Jacob,
+lSurely I will never forget any of their works.
+L#8;Shall not the land tremble for this, and every
+jone mourn that dwelleth therein? and it shall rise up
+jwholly as a flood; and it shall be cast out and drowned,
+las _by_ the flood of Egypt.
+J#9;And it shall come to pass in that day, saith the Lord
+jGOD, that I will cause the sun to go down at noon, and
+lI will darken the earth in the clear day:
+J#10;And I will turn your feasts into mourning, and
+jall your songs into lamentation; and I will bring up@8–9
+jsackcloth upon all loins, and baldness upon every
+jhead; and I will make it as the mourning of an only _son,_
+land the end thereof as a bitter day.
+J#11;¶ Behold, the days come, saith the Lord GOD, that I
+jwill send a famine in the land, not a famine of bread,
+jnor a thirst for water, but of hearing the words of the
+lLORD:
+J#12;And they shall wander from sea to sea, and from the
+jnorth even to the east, they shall run to and fro to seek
+lthe word of the LORD, and shall not find _it._
+J#13;In that day shall the fair virgins and young men
+lfaint for thirst.
+J#14;They that swear by the sin of Samaria, and say, Thy
+jgod, O Dan, liveth; and, The manner of Beer-sheba
+lliveth; even they shall fall, and never rise up again.
 CCHAPTER 9
-DI j saw the LORD standing upon
-EI jthe altar: and he said, Smite
-jthe lintel of the door, that the
-jposts may shake: and cut them
-jin the head, all of them; and I
-jwill slay the last of them with
-jthe sword: he that fleeth of them
-jshall not flee away, and he that
-jescapeth of them shall not be
-ldelivered.
-J#2;Though they dig into hell,
-jthence shall mine hand take
-jthem; though they climb up to
-jheaven, thence will I bring them
-ldown:
-J#3;And though they hide
-jthemselves in the top of Carmel,
-jI will search and take them out
-jthence; and though they be hid
-jfrom my sight in the bottom of the@9
-jsea, thence will I command the
-lserpent, and he shall bite them:
-J#4;And though they go into
-jcaptivity before their enemies,
-jthence will I command the sword,
-jand it shall slay them: and I will
-jset mine eyes upon them for evil,
+DI j saw the LORD standing upon the altar: and he said,
+EI jSmite the lintel of the door, that the posts may
+jshake: and cut them in the head, all of them; and I will
+jslay the last of them with the sword: he that fleeth of
+jthem shall not flee away, and he that escapeth of them
+lshall not be delivered.
+J#2;Though they dig into hell, thence shall mine hand
+jtake them; though they climb up to heaven, thence
+lwill I bring them down:@9
+J#3;And though they hide themselves in the top of
+jCarmel, I will search and take them out thence; and
+jthough they be hid from my sight in the bottom of the
+jsea, thence will I command the serpent, and he shall
+lbite them:
+L#4;And though they go into captivity before their
+jenemies, thence will I command the sword, and it shall
+jslay them: and I will set mine eyes upon them for evil,
 land not for good.
-J#5;And the Lord GOD of hosts _is_
-jhe that toucheth the land, and
-jit shall melt, and all that dwell
-jtherein shall mourn: and it shall
-jrise up wholly like a flood; and
-jshall be drowned, as _by_ the flood
-lof Egypt.
-J#6;_It is_ he that buildeth his stories
-jin the heaven, and hath founded
-jhis troop in the earth; he that
-jcalleth for the waters of the sea,
-jand poureth them out upon the
-jface of the earth: The LORD _is_ his
-lname.
-J#7;_Are_ ye not as children of the
-jEthiopians unto me, O children of
-jIsrael? saith the LORD. Have not I
-jbrought up Israel out of the land
-jof Egypt? and the Philistines from
-jCaphtor, and the Syrians from
-lKir?
-J#8;Behold, the eyes of the Lord
-jGOD _are_ upon the sinful kingdom,
-jand I will destroy it from off the
-jface of the earth; saving that I will
-jnot utterly destroy the house of
-lJacob, saith the LORD.J#9;For, lo, I will command, and I
-jwill sift the house of Israel among
-jall nations, like as _corn_ is sifted
-jin a sieve, yet shall not the least
-lgrain fall upon the earth.
-J#10;All the sinners of my people
-jshall die by the sword, which say,
-jThe evil shall not overtake nor
-lprevent us.
-J#11;¶ In that day will I raise up the
-jtabernacle of David that is fallen,
-jand close up the breaches thereof;
-jand I will raise up his ruins, and I
-lwill build it as in the days of old:
-J#12;That they may possess the
-jremnant of Edom, and of all the
-jheathen, which are called by my
-jname, saith the LORD that doeth
-lthis.
-J#13;Behold, the days come, saith
-jthe LORD, that the plowman shall
-jovertake the reaper, and the
-jtreader of grapes him that soweth
-jseed; and the mountains shall
-jdrop sweet wine, and all the hills
-lshall melt.
-J#14;And I will bring again the
-jcaptivity of my people of Israel,
-jand they shall build the waste
-jcities, and inhabit _them;_ and they
-jshall plant vineyards, and drink
-jthe wine thereof; they shall also
-jmake gardens, and eat the fruit of
-lthem.
-J#15;And I will plant them upon
-jtheir land, and they shall no more@9
-jbe pulled up out of their land
-jwhich I have given them, saith thelLORD thy God.
+J#5;And the Lord GOD of hosts _is_ he that toucheth the
+jland, and it shall melt, and all that dwell therein shall
+jmourn: and it shall rise up wholly like a flood; and
+lshall be drowned, as _by_ the flood of Egypt.
+J#6;_It is_ he that buildeth his stories in the heaven, and
+jhath founded his troop in the earth; he that calleth for
+jthe waters of the sea, and poureth them out upon the
+lface of the earth: The LORD _is_ his name.
+J#7;_Are_ ye not as children of the Ethiopians unto me, O
+jchildren of Israel? saith the LORD. Have not I brought
+jup Israel out of the land of Egypt? and the Philistines
+lfrom Caphtor, and the Syrians from Kir?
+J#8;Behold, the eyes of the Lord GOD _are_ upon the sinful
+jkingdom, and I will destroy it from off the face of the
+jearth; saving that I will not utterly destroy the house
+lof Jacob, saith the LORD.@9
+J#9;For, lo, I will command, and I will sift the house of
+jIsrael among all nations, like as _corn_ is sifted in a sieve,
+lyet shall not the least grain fall upon the earth.
+J#10;All the sinners of my people shall die by the sword,
+lwhich say, The evil shall not overtake nor prevent us.
+J#11;¶ In that day will I raise up the tabernacle of David
+jthat is fallen, and close up the breaches thereof; and I
+jwill raise up his ruins, and I will build it as in the days
+lof old:
+J#12;That they may possess the remnant of Edom, and of
+jall the heathen, which are called by my name, saith the
+lLORD that doeth this.
+J#13;Behold, the days come, saith the LORD, that the
+jplowman shall overtake the reaper, and the treader of
+jgrapes him that soweth seed; and the mountains shall
+ldrop sweet wine, and all the hills shall melt.
+J#14;And I will bring again the captivity of my people of
+jIsrael, and they shall build the waste cities, and inhabit
+j_them;_ and they shall plant vineyards, and drink the
+jwine thereof; they shall also make gardens, and eat the
+lfruit of them.
+J#15;And I will plant them upon their land, and they
+jshall no more be pulled up out of their land which I
+lhave given them, saith the LORD thy God.

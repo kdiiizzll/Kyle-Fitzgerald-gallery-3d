@@ -8,9 +8,9 @@ import { PAGE, openIndex, fetchPage, drawPage, bookAt, bookOnContents } from './
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (t) => t * t * (3 - 2 * t), PI = Math.PI;
 export const LEAF = { w: 0.158, h: 0.158 * PAGE.h / PAGE.w };
-const W = LEAF.w, H = LEAF.h, THICK = 0.032, BOARD = 0.0036, LAP = 0.0055, NX = 22, NY = 5, REST = 1.35;      // its size on the stand
-export const HELD = 1.6;                         // it grows to this many times its size when a visitor picks it up
-const CLOSED = 'gallery-bible';
+const W = LEAF.w, H = LEAF.h, THICK = 0.032, BOARD = 0.0036, LAP = 0.0055, NX = 22, NY = 5, REST = 1.5;      // its size on the stand
+export const HELD = 1.85;                        // it grows to this many times its size when a visitor picks it up
+const CLOSED = 'gallery-bible-large', BEFORE = 'gallery-bible';      // where the visitor left off, now and in the smaller print there was before
 
 // ---------- The binding ----------
 const canvas = (w, h, f) => paint(w, h, f), plain = (t) => { t.colorSpace = THREE.NoColorSpace; return t; };
@@ -34,7 +34,7 @@ function boardShape(side) { // one cover, hinged at x = 0; side -1 is the front 
 const FINE = /Quest|OculusBrowser/i.test(navigator.userAgent) ? 1.5 : 2;
 function printer(renderer, slots = 8) {
   const press = document.createElement('canvas'), x = press.getContext('2d'); press.width = PAGE.w * FINE; press.height = PAGE.h * FINE; x.fontKerning = 'normal'; if ('textRendering' in x) x.textRendering = 'geometricPrecision';      // one sheet, used for every page
-  const pool = Array.from({ length: slots }, () => { const t = new THREE.CanvasTexture(press); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { t, p: -1, used: 0, ready: false, lit: -1 }; }), wish = []; let busy = false, tick = 0;
+  const pool = Array.from({ length: slots }, () => { const t = new THREE.CanvasTexture(press); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return { t, p: -1, used: 0, ready: false, lit: -1 }; }), wish = []; let busy = false, tick = 0;
   const print = (s, p, lit) => { x.setTransform(FINE, 0, 0, FINE, 0, 0); drawPage(x, p, lit); s.t.needsUpdate = true; renderer.initTexture(s.t); };
   async function draw(s, p, lit) { s.p = p; s.ready = false; s.lit = lit; try { await fetchPage(p); if (s.p !== p) return; print(s, p, lit); s.ready = true; } catch (e) { console.error(e); if (s.p === p) { s.p = -1; s.used = 0; } } }
   const again = () => pool.forEach((s) => { s.p = -1; s.ready = false; s.used = 0; }); renderer.domElement.addEventListener('webglcontextrestored', again);
@@ -120,7 +120,7 @@ export async function makeBible(renderer, changed = () => {}) {
   const ends = Array.from({ length: 49 }, (_, n) => { let x = 0, was = 0; for (let i = 1; i <= NX; i++) { const q = (i / NX) ** 1.5; x += Math.cos(PI * ease(clamp(n / 48 * 1.55 - 0.55 * (1 - q), 0, 1))) * (q - was) * W; was = q; } return x; });      // how far across the leaf's edge is at each point of its turn
   const turnFor = (x) => { let n = 1; while (n < 48 && ends[n] > x) n++; return clamp((n - 1 + (ends[n - 1] - x) / (ends[n - 1] - ends[n] || 1)) / 48, 0, 1); };
   { const fix = (g, flip) => { const u = g.attributes.uv; for (let j = 0; j < NY; j++) for (let i = 0; i <= NX; i++) { const s = (i / NX) ** 1.5; u.setX(j * (NX + 1) + i, flip ? 1 - s : s); } }; leaves.forEach((l) => { fix(l.f.geometry, false); fix(l.k.geometry, true); }); }
-  let blur = null; const filler = () => { if (!blur) { const c = document.createElement('canvas'); c.width = 256; c.height = 364; const x = c.getContext('2d'); x.fillStyle = '#f2ead8'; x.fillRect(0, 0, 256, 364); x.fillStyle = 'rgba(50,38,28,0.55)'; for (let k = 0; k < 2; k++) for (let y = 32; y < 346; y += 8.8) { const end = 104 * (Math.random() < 0.2 ? 0.55 : 1); for (let a = 0; a < end;) { const b = Math.min(end - a, 5 + Math.random() * 15); x.fillRect(18 + k * 113 + a, y, b, 2.6); a += b + 3; } } blur = new THREE.CanvasTexture(c); blur.colorSpace = THREE.SRGBColorSpace; } return blur; };
+  let blur = null; const filler = () => { if (!blur) { const c = document.createElement('canvas'); c.width = 256; c.height = 364; const x = c.getContext('2d'); x.fillStyle = '#f2ead8'; x.fillRect(0, 0, 256, 364); x.fillStyle = 'rgba(50,38,28,0.55)'; for (let y = 34; y < 346; y += 11.75) { const end = 218 * (Math.random() < 0.3 ? 0.55 : 1); for (let a = 0; a < end;) { const b = Math.min(end - a, 5 + Math.random() * 15); x.fillRect(18 + a, y, b, 3.4); a += b + 3; } } blur = new THREE.CanvasTexture(c); blur.colorSpace = THREE.SRGBColorSpace; } return blur; };
 
   // ---------- The stand it rests on ----------
   const stand = new THREE.Group(), hold = makeHold((m) => lit.push(m)); stand.add(hold);
@@ -135,7 +135,8 @@ export async function makeBible(renderer, changed = () => {}) {
 
   // ---------- State ----------
   let at = 1, base = 1, state = 'stand', turns = [], drag = null, time = 0, seen = 1, want = 0, fly = null, glow = -1, warm = 0, held = null, riffle = 0, here = true;
-  try { at = clamp(Math.round(Number(localStorage.getItem(CLOSED))) || 1, 0, last); } catch { /* storage blocked */ } base = at; thickL = THICK * clamp((at + 0.5) / (last + 1), 0.03, 0.97);
+  const since = (s) => { const p = s * 2 + 1, w = info.was, i = w.findLastIndex((q) => q <= p); if (i < 0 || !info.books[i]) return s; const b = info.books[i]; return Math.floor((b.p + Math.min(b.n - 1, Math.floor((p - w[i]) / (w[i + 1] - w[i]) * b.n))) / 2); };      // the same place in the larger print
+  try { const now = localStorage.getItem(CLOSED), old = localStorage.getItem(BEFORE); at = clamp(Math.round(now !== null ? Number(now) : old !== null ? since(Number(old)) : 1) || 1, 0, last); } catch { /* storage blocked */ } base = at; thickL = THICK * clamp((at + 0.5) / (last + 1), 0.03, 0.97);
   const keep = () => { try { localStorage.setItem(CLOSED, at); } catch { /* storage blocked */ } }, leftOf = (s) => s * 2, rightOf = (s) => s * 2 + 1;
   const show = (mesh, p, quick) => { const s = quick && !prints.ready(p) ? null : prints.get(p, p === 2 || p === 3 ? glow : -1), t = s && s.ready ? s.t : filler(); if (mesh.material.map !== t) { const first = !mesh.material.map; mesh.material.map = t; if (first) mesh.material.needsUpdate = true; } };
   const near = () => prints.soon([rightOf(at + 1), leftOf(at + 1), leftOf(at - 1), rightOf(at - 1), rightOf(at + 2), leftOf(at + 2)].filter((p) => p >= 0 && p <= last * 2 + 1));
@@ -162,7 +163,7 @@ export async function makeBible(renderer, changed = () => {}) {
     back(scene) { if (state !== 'held') return; scene.attach(book); state = 'home'; held = null; drag = null; want = 0; fly = { t: 0, p: book.position.clone(), q: book.quaternion.clone(), s: book.scale.x }; keep(); changed(); },
     // Where the book should be, in the space of the visitor's feet; it eases there from the stand, then stays with the hand
     follow(p, q, dt) { if (state !== 'held') return; const size = held === 'screen' ? 1 : HELD; if (fly) { fly.t = Math.min(1, fly.t + dt / 0.7); const k = ease(fly.t); book.position.copy(fly.p).lerp(p, k); book.position.y += Math.sin(k * PI) * 0.08; book.quaternion.copy(fly.q).slerp(q, k); book.scale.setScalar(fly.s + (size - fly.s) * k); if (fly.t === 1) fly = null; } else { const k = 1 - Math.exp(-dt * 22); book.position.lerp(p, k); book.quaternion.slerp(q, k); } },
-    touch: (world) => { const p = local(tmp.copy(world)); return { ...uvOf(p), z: (p.z - THICK / 2) * book.scale.x }; },
+    touch: (world) => { const p = local(tmp.copy(world)); return { ...uvOf(p), z: (p.z - rise(p.x < 0 ? -1 : 1, Math.min(W, Math.abs(p.x)))) * book.scale.x }; },
     // A hand takes hold of a leaf and carries it over; let go past the middle and it falls to the other side
     grab(q) { if (drag || on(q) !== 'page' || Math.abs(q.x) < 0.02) return false; const t = turn(q.side); if (!t) return false; t.held = t.drawn = true; drag = { t, x: q.x, x0: q.x, side: q.side, long: 0 }; return true; },
     move(q) { if (drag) { drag.x = q.x; } },

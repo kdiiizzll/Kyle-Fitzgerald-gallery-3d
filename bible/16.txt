@@ -1,1978 +1,1288 @@
 @1
 CCHAPTER 1
-DT jhe words of Nehemiah the
-ET json of Hachaliah. And it came
-jto pass in the month Chisleu, in
-jthe twentieth year, as I was in
-lShushan the palace,
-J#2;That Hanani, one of my
-jbrethren, came, he and _certain_
-jmen of Judah; and I asked them
-jconcerning the Jews that had
-jescaped, which were left of
-jthe captivity, and concerning
-lJerusalem.
-J#3;And they said unto me, The
-jremnant that are left of the
-jcaptivity there in the province _are_
-jin great affliction and reproach:
-jthe wall of Jerusalem also _is_
-jbroken down, and the gates
-lthereof are burned with fire.
-J#4;¶ And it came to pass, when
-jI heard these words, that I sat
-jdown and wept, and mourned
-j_certain_ days, and fasted, and
-lprayed before the God of heaven,
-J#5;And said, I beseech thee, O
-jLORD God of heaven, the greatjand terrible God, that keepeth
-jcovenant and mercy for them
-jthat love him and observe his
-lcommandments:
-J#6;Let thine ear now be attentive,
-jand thine eyes open, that thou
-jmayest hear the prayer of thy
-jservant, which I pray before thee
-jnow, day and night, for the
-jchildren of Israel thy servants,
-jand confess the sins of the
-jchildren of Israel, which we have
-jsinned against thee: both I and
-lmy father’s house have sinned.
-J#7;We have dealt very corruptly
-jagainst thee, and have not
-jkept the commandments, nor
-jthe statutes, nor the judgments,
-jwhich thou commandedst thy
-lservant Moses.
-J#8;Remember, I beseech thee, the
-jword that thou commandedst
-jthy servant Moses, saying, _If_
-jye transgress, I will scatter you
-labroad among the nations:
-J#9;But _if_ ye turn unto me, and
-jkeep my commandments, and do
-jthem; though there were of you@1–2
-jcast out unto the uttermost part
-jof the heaven, _yet_ will I gather
-jthem from thence, and will bring
-jthem unto the place that I have
-lchosen to set my name there.
-J#10;Now these _are_ thy servants
-jand thy people, whom thou hast
-jredeemed by thy great power, and
-lby thy strong hand.
-J#11;O Lord, I beseech thee, let
-jnow thine ear be attentive to the
-jprayer of thy servant, and to the
-jprayer of thy servants, who desire
-jto fear thy name: and prosper, I
-jpray thee, thy servant this day,
-jand grant him mercy in the sight
-jof this man. For I was the king’s
+DT jhe words of Nehemiah the son of Hachaliah. And
+ET jit came to pass in the month Chisleu, in the
+ltwentieth year, as I was in Shushan the palace,
+J#2;That Hanani, one of my brethren, came, he and
+j_certain_ men of Judah; and I asked them concerning the
+jJews that had escaped, which were left of the captivity,
+land concerning Jerusalem.
+J#3;And they said unto me, The remnant that are left of
+jthe captivity there in the province _are_ in great affliction
+jand reproach: the wall of Jerusalem also _is_ broken
+ldown, and the gates thereof are burned with fire.
+J#4;¶ And it came to pass, when I heard these words,
+jthat I sat down and wept, and mourned _certain_ days,
+land fasted, and prayed before the God of heaven,
+J#5;And said, I beseech thee, O LORD God of heaven,
+jthe great and terrible God, that keepeth covenant
+jand mercy for them that love him and observe his
+lcommandments:@1
+J#6;Let thine ear now be attentive, and thine eyes open,
+jthat thou mayest hear the prayer of thy servant, which
+jI pray before thee now, day and night, for the children
+jof Israel thy servants, and confess the sins of the
+jchildren of Israel, which we have sinned against thee:
+lboth I and my father’s house have sinned.
+J#7;We have dealt very corruptly against thee, and have
+jnot kept the commandments, nor the statutes, nor
+jthe judgments, which thou commandedst thy servant
+lMoses.
+L#8;Remember,
+jI beseech thee, the word that thou commandedst thy
+jservant Moses, saying, _If_ ye transgress, I will scatter
+lyou abroad among the nations:
+L#9;But _if_ ye turn unto me, and keep my
+jcommandments, and do them; though there were of
+jyou cast out unto the uttermost part of the heaven, _yet_
+jwill I gather them from thence, and will bring them
+junto the place that I have chosen to set my name there.
+J#10;Now these _are_ thy servants and thy people, whom
+jthou hast redeemed by thy great power, and by thy
+lstrong hand.
+L#11;O Lord, I beseech thee, let now thine ear
+jbe attentive to the prayer of thy servant, and to the
+jprayer of thy servants, who desire to fear thy name:
+jand prosper, I pray thee, thy servant this day, and grant@1–2
+jhim mercy in the sight of this man. For I was the king’s
 lcupbearer.
 CCHAPTER 2
-DA jnd it came to pass in
-EA jthe month Nisan, in the
-jtwentieth year of Artaxerxes the
-jking, _that_ wine _was_ before him:
-jand I took up the wine, and gave _it_
-junto the king. Now I had not been
-l_beforetime_ sad in his presence.
-J#2;Wherefore the king said unto
-jme, Why _is_ thy countenance sad,
-jseeing thou _art_ not sick? this _is_
-jnothing _else_ but sorrow of heart.
-lThen I was very sore afraid,
-J#3;And said unto the king, Let the
-jking live for ever: why should not
-jmy countenance be sad, when
-jthe city, the place of my fathers’jsepulchres, _lieth_ waste, and the
-jgates thereof are consumed with
-lfire?
-J#4;Then the king said unto me, For
-jwhat dost thou make request? So
-lI prayed to the God of heaven.
-J#5;And I said unto the king, If it
-jplease the king, and if thy servant
-jhave found favour in thy sight,
-jthat thou wouldest send me unto
-jJudah, unto the city of my fathers’
-lsepulchres, that I may build it.
-J#6;And the king said unto me, (the
-jqueen also sitting by him,) For
-jhow long shall thy journey be?
-jand when wilt thou return? So it
-jpleased the king to send me; and I
-lset him a time.
-J#7;Moreover I said unto the king,
-jIf it please the king, let letters be
-jgiven me to the governors beyond
-jthe river, that they may convey
-lme over till I come into Judah;
-J#8;And a letter unto Asaph the
-jkeeper of the king’s forest, that
-jhe may give me timber to make
-jbeams for the gates of the palace
-jwhich _appertained_ to the house,
-jand for the wall of the city, and
-jfor the house that I shall enter
-jinto. And the king granted me,
-jaccording to the good hand of my
-lGod upon me.
-J#9;¶ Then I came to the governors
-jbeyond the river, and gave them
-jthe king’s letters. Now the king@2–3
-jhad sent captains of the army and
-lhorsemen with me.
-J#10;When Sanballat the Horonite,
-jand Tobiah the servant, the
-jAmmonite, heard _of it,_ it grieved
-jthem exceedingly that there was
-jcome a man to seek the welfare of
-lthe children of Israel.
-J#11;So I came to Jerusalem, and
-lwas there three days.
-J#12;¶ And I arose in the night,
-jI and some few men with me;
-jneither told I _any_ man what my
-jGod had put in my heart to do at
-jJerusalem: neither _was there any_
-jbeast with me, save the beast that
-lI rode upon.
-J#13;And I went out by night by
-jthe gate of the valley, even before
-jthe dragon well, and to the
-jdung port, and viewed the walls
-jof Jerusalem, which were broken
-jdown, and the gates thereof were
-lconsumed with fire.
-J#14;Then I went on to the gate of
-jthe fountain, and to the king’s
-jpool: but _there was_ no place for the
-lbeast _that was_ under me to pass.
-J#15;Then went I up in the night by
-jthe brook, and viewed the wall,
-jand turned back, and entered by
-jthe gate of the valley, and _so_
-lreturned.
-J#16;And the rulers knew not
-jwhither I went, or what I did;
-jneither had I as yet told _it_ to thejJews, nor to the priests, nor to the
-jnobles, nor to the rulers, nor to
-lthe rest that did the work.
-J#17;¶ Then said I unto them, Ye see
-jthe distress that we _are_ in, how
-jJerusalem _lieth_ waste, and the
-jgates thereof are burned with fire:
-jcome, and let us build up the wall
-jof Jerusalem, that we be no more
-la reproach.
-J#18;Then I told them of the hand
-jof my God which was good upon
-jme; as also the king’s words that
-jhe had spoken unto me. And they
-jsaid, Let us rise up and build. So
-jthey strengthened their hands for
-l_this_ good _work._
-J#19;But when Sanballat the
-jHoronite, and Tobiah the servant,
-jthe Ammonite, and Geshem the
-jArabian, heard _it,_ they laughed
-jus to scorn, and despised us, and
-jsaid, What _is_ this thing that ye do?
-lwill ye rebel against the king?
-J#20;Then answered I them, and
-jsaid unto them, The God of
-jheaven, he will prosper us;
-jtherefore we his servants will
-jarise and build: but ye have no
-jportion, nor right, nor memorial,
-lin Jerusalem.
+DA jnd it came to pass in the month Nisan, in the
+EA jtwentieth year of Artaxerxes the king, _that_ wine
+j_was_ before him: and I took up the wine, and gave _it_
+junto the king. Now I had not been _beforetime_ sad in his
+lpresence.
+L#2;Wherefore the king said unto me, Why _is_
+jthy countenance sad, seeing thou _art_ not sick? this _is_
+jnothing _else_ but sorrow of heart. Then I was very sore
+lafraid,
+J#3;And said unto the king, Let the king live for ever:
+jwhy should not my countenance be sad, when the city,
+jthe place of my fathers’ sepulchres, _lieth_ waste, and the
+lgates thereof are consumed with fire?
+J#4;Then the king said unto me, For what dost thou
+lmake request? So I prayed to the God of heaven.
+J#5;And I said unto the king, If it please the king, and if
+jthy servant have found favour in thy sight, that thou
+jwouldest send me unto Judah, unto the city of my
+lfathers’ sepulchres, that I may build it.
+J#6;And the king said unto me, (the queen also sitting
+jby him,) For how long shall thy journey be? and when
+jwilt thou return? So it pleased the king to send me; and
+lI set him a time.@2
+J#7;Moreover I said unto the king, If it please the king,
+jlet letters be given me to the governors beyond the
+jriver, that they may convey me over till I come into
+lJudah;
+J#8;And a letter unto Asaph the keeper of the king’s
+jforest, that he may give me timber to make beams for
+jthe gates of the palace which _appertained_ to the house,
+jand for the wall of the city, and for the house that I
+jshall enter into. And the king granted me, according to
+lthe good hand of my God upon me.
+J#9;¶ Then I came to the governors beyond the river,
+jand gave them the king’s letters. Now the king had
+lsent captains of the army and horsemen with me.
+L#10;When Sanballat the Horonite, and Tobiah the
+jservant, the Ammonite, heard _of it,_ it grieved them
+jexceedingly that there was come a man to seek the
+lwelfare of the children of Israel.
+L#11;So I came to Jerusalem, and was there three days.
+J#12;¶ And I arose in the night, I and some few men with
+jme; neither told I _any_ man what my God had put in my
+jheart to do at Jerusalem: neither _was there any_ beast
+lwith me, save the beast that I rode upon.
+J#13;And I went out by night by the gate of the valley,
+jeven before the dragon well, and to the dung port,
+jand viewed the walls of Jerusalem, which were broken
+ldown, and the gates thereof were consumed with fire.@2
+J#14;Then I went on to the gate of the fountain, and to
+jthe king’s pool: but _there was_ no place for the beast _that_
+l_was_ under me to pass.
+J#15;Then went I up in the night by the brook, and
+jviewed the wall, and turned back, and entered by the
+lgate of the valley, and _so_ returned.
+J#16;And the rulers knew not whither I went, or what I
+jdid; neither had I as yet told _it_ to the Jews, nor to the
+jpriests, nor to the nobles, nor to the rulers, nor to the
+lrest that did the work.
+J#17;¶ Then said I unto them, Ye see the distress that we
+j_are_ in, how Jerusalem _lieth_ waste, and the gates thereof
+jare burned with fire: come, and let us build up the wall
+lof Jerusalem, that we be no more a reproach.
+J#18;Then I told them of the hand of my God which
+jwas good upon me; as also the king’s words that he
+jhad spoken unto me. And they said, Let us rise up and
+jbuild. So they strengthened their hands for _this_ good
+l_work._
+J#19;But when Sanballat the Horonite, and Tobiah the
+lservant, the Ammonite, and Geshem the Arabian,
+jheard _it,_ they laughed us to scorn, and despised us, and
+jsaid, What _is_ this thing that ye do? will ye rebel against
+lthe king?
+J#20;Then answered I them, and said unto them, The
+jGod of heaven, he will prosper us; therefore we his@2–3
+jservants will arise and build: but ye have no portion,
+lnor right, nor memorial, in Jerusalem.
 CCHAPTER 3
-DT jhen Eliashib the high priest
-ET jrose up with his brethren
-jthe priests, and they builded the@3
-jsheep gate; they sanctified it, and
-jset up the doors of it; even unto
-jthe tower of Meah they sanctified
-lit, unto the tower of Hananeel.
-J#2;And next unto him builded the
-jmen of Jericho. And next to them
-lbuilded Zaccur the son of Imri.
-J#3;But the fish gate did the sons
-jof Hassenaah build, who _also_ laid
-jthe beams thereof, and set up the
-jdoors thereof, the locks thereof,
-land the bars thereof.
-J#4;And next unto them repaired
-jMeremoth the son of Urijah,
-jthe son of Koz. And next unto
-jthem repaired Meshullam the
-json of Berechiah, the son of
-jMeshezabeel. And next unto them
-lrepaired Zadok the son of Baana.
-J#5;And next unto them the
-jTekoites repaired; but their
-jnobles put not their necks to the
-lwork of their Lord.
-J#6;Moreover the old gate repaired
-jJehoiada the son of Paseah, and
-jMeshullam the son of Besodeiah;
-jthey laid the beams thereof, and
-jset up the doors thereof, and
-jthe locks thereof, and the bars
-lthereof.
-J#7;And next unto them repaired
-jMelatiah the Gibeonite, and
-jJadon the Meronothite, the men
-jof Gibeon, and of Mizpah, unto
-jthe throne of the governor on this
-lside the river.J#8;Next unto him repaired Uzziel
-jthe son of Harhaiah, of the
-jgoldsmiths. Next unto him also
-jrepaired Hananiah the son of
-j_one of_ the apothecaries, and they
-jfortified Jerusalem unto the broad
-lwall.
-J#9;And next unto them repaired
-jRephaiah the son of Hur, the ruler
-lof the half part of Jerusalem.
-J#10;And next unto them repaired
-jJedaiah the son of Harumaph,
-jeven over against his house. And
-jnext unto him repaired Hattush
-lthe son of Hashabniah.
-J#11;Malchijah the son of
-jHarim, and Hashub the son of
-jPahath-moab, repaired the other
-jpiece, and the tower of the
-lfurnaces.
-J#12;And next unto him repaired
-jShallum the son of Halohesh, the
-jruler of the half part of Jerusalem,
-lhe and his daughters.
-J#13;The valley gate repaired
-jHanun, and the inhabitants of
-jZanoah; they built it, and set
-jup the doors thereof, the locks
-jthereof, and the bars thereof, and
-ja thousand cubits on the wall
-lunto the dung gate.
-J#14;But the dung gate repaired
-jMalchiah the son of Rechab, the
-jruler of part of Beth-haccerem;
-jhe build it, and set up the doors
-jthereof, the locks thereof, and the@3
+DT jhen Eliashib the high priest rose up with his
+ET jbrethren the priests, and they builded the sheep
+jgate; they sanctified it, and set up the doors of it; even
+junto the tower of Meah they sanctified it, unto the
+ltower of Hananeel.
+J#2;And next unto him builded the men of Jericho. And
+lnext to them builded Zaccur the son of Imri.
+J#3;But the fish gate did the sons of Hassenaah build,
+jwho _also_ laid the beams thereof, and set up the doors
+lthereof, the locks thereof, and the bars thereof.
+J#4;And next unto them repaired Meremoth the son of
+lUrijah, the son of Koz. And next unto them
+jrepaired Meshullam the son of Berechiah, the son of
+jMeshezabeel. And next unto them repaired Zadok the
+lson of Baana.
+J#5;And next unto them the Tekoites repaired; but their
+lnobles put not their necks to the work of their Lord.
+J#6;Moreover the old gate repaired Jehoiada the son of
+jPaseah, and Meshullam the son of Besodeiah; they laid
+jthe beams thereof, and set up the doors thereof, and
+lthe locks thereof, and the bars thereof.
+L#7;And next unto them repaired Melatiah
+jthe Gibeonite, and Jadon the Meronothite, the men@3
+jof Gibeon, and of Mizpah, unto the throne of the
+lgovernor on this side the river.
+J#8;Next unto him repaired Uzziel the son of Harhaiah,
+lof the goldsmiths. Next unto him also repaired
+jHananiah the son of _one of_ the apothecaries, and they
+lfortified Jerusalem unto the broad wall.
+J#9;And next unto them repaired Rephaiah the son of
+lHur, the ruler of the half part of Jerusalem.
+J#10;And next unto them repaired Jedaiah the son of
+jHarumaph, even over against his house. And next unto
+lhim repaired Hattush the son of Hashabniah.
+J#11;Malchijah the son of Harim, and Hashub the son of
+jPahath-moab, repaired the other piece, and the tower
+lof the furnaces.
+J#12;And next unto him repaired Shallum the son of
+jHalohesh, the ruler of the half part of Jerusalem, he
+land his daughters.
+L#13;The valley gate repaired Hanun, and the
+jinhabitants of Zanoah; they built it, and set up the
+jdoors thereof, the locks thereof, and the bars thereof,
+land a thousand cubits on the wall unto the dung gate.
+J#14;But the dung gate repaired Malchiah the son of
+jRechab, the ruler of part of Beth-haccerem; he build it,
+jand set up the doors thereof, the locks thereof, and the
 lbars thereof.
-J#15;But the gate of the fountain
-jrepaired Shallun the son of
-jCol-hozeh, the ruler of part of
-jMizpah; he built it, and covered
-jit, and set up the doors thereof,
-jthe locks thereof, and the bars
-jthereof, and the wall of the pool
-jof Siloah by the king’s garden, and
-junto the stairs that go down from
-lthe city of David.
-J#16;After him repaired Nehemiah
-jthe son of Azbuk, the ruler of
-jthe half part of Beth-zur, unto _the
-j_place_ over against the sepulchres
-jof David, and to the pool that was
-jmade, and unto the house of the
-lmighty.
-J#17;After him repaired the Levites,
-jRehum the son of Bani. Next unto
-jhim repaired Hashabiah, the ruler
-jof the half part of Keilah, in his
-lpart.
-J#18;After him repaired their
-jbrethren, Bavai the son of
-jHenadad, the ruler of the half part
-lof Keilah.
-J#19;And next to him repaired Ezer
-jthe son of Jeshua, the ruler
-jof Mizpah, another piece over
-jagainst the going up to the
-jarmoury at the turning _of the wall._
-J#20;After him Baruch the son
-jof Zabbai earnestly repaired the
-jother piece, from the turning _of
-j_the wall_ unto the door of the houselof Eliashib the high priest.
-J#21;After him repaired Meremoth
-jthe son of Urijah the son of Koz
-janother piece, from the door of
-jthe house of Eliashib even to the
-lend of the house of Eliashib.
-J#22;And after him repaired the
-lpriests, the men of the plain.
-J#23;After him repaired Benjamin
-jand Hashub over against their
-jhouse. After him repaired Azariah
-jthe son of Maaseiah the son of
-lAnaniah by his house.
-J#24;After him repaired Binnui the
-json of Henadad another piece,
-jfrom the house of Azariah unto
-jthe turning _of the wall,_ even unto
-lthe corner.
-J#25;Palal the son of Uzai, over
-jagainst the turning _of the wall,
-j__ and the tower which lieth out
-jfrom the king’s high house, that
-j_was_ by the court of the prison.
-jAfter him Pedaiah the son of
-lParosh.
-J#26;Moreover the Nethinims
-jdwelt in Ophel, unto _the place_ over
-jagainst the water gate toward the
-least, and the tower that lieth out.
-J#27;After them the Tekoites
-jrepaired another piece, over
-jagainst the great tower that lieth
-lout, even unto the wall of Ophel.
-J#28;From above the horse gate
-jrepaired the priests, every one
-lover against his house.@3–4
-J#29;After them repaired Zadok the
-json of Immer over against his
-jhouse. After him repaired also
-jShemaiah the son of Shechaniah,
-lthe keeper of the east gate.
-J#30;After him repaired Hananiah
-jthe son of Shelemiah, and
-jHanun the sixth son of Zalaph,
-janother piece. After him repaired
-jMeshullam the son of Berechiah
+J#15;But the gate of the fountain repaired Shallun the
+json of Col-hozeh, the ruler of part of Mizpah; he built@3
+jit, and covered it, and set up the doors thereof, the
+jlocks thereof, and the bars thereof, and the wall of the
+jpool of Siloah by the king’s garden, and unto the stairs
+lthat go down from the city of David.
+J#16;After him repaired Nehemiah the son of Azbuk, the
+jruler of the half part of Beth-zur, unto _the place_ over
+jagainst the sepulchres of David, and to the pool that
+lwas made, and unto the house of the mighty.
+J#17;After him repaired the Levites, Rehum the son of
+jBani. Next unto him repaired Hashabiah, the ruler of
+lthe half part of Keilah, in his part.
+J#18;After him repaired their brethren, Bavai the son of
+lHenadad, the ruler of the half part of Keilah.
+J#19;And next to him repaired Ezer the son of Jeshua, the
+jruler of Mizpah, another piece over against the going
+lup to the armoury at the turning _of the wall._
+L#20;After him Baruch the son of Zabbai earnestly
+jrepaired the other piece, from the turning _of the wall_
+lunto the door of the house of Eliashib the high priest.
+J#21;After him repaired Meremoth the son of Urijah the
+json of Koz another piece, from the door of the house of
+lEliashib even to the end of the house of Eliashib.
+J#22;And after him repaired the priests, the men of the
+lplain.
+L#23;After him repaired Benjamin and Hashub over
+jagainst their house. After him repaired Azariah the son
+lof Maaseiah the son of Ananiah by his house.@3
+L#24;After him repaired Binnui the son of Henadad
+janother piece, from the house of Azariah unto the
+lturning _of the wall,_ even unto the corner.
+J#25;Palal the son of Uzai, over against the turning _of the_
+j_wall, _ and the tower which lieth out from the king’s
+jhigh house, that _was_ by the court of the prison. After
+lhim Pedaiah the son of Parosh.
+J#26;Moreover the Nethinims dwelt in Ophel, unto _the_
+j_place_ over against the water gate toward the east, and
+lthe tower that lieth out.
+J#27;After them the Tekoites repaired another piece,
+jover against the great tower that lieth out, even unto
+lthe wall of Ophel.
+J#28;From above the horse gate repaired the priests,
+levery one over against his house.
+J#29;After them repaired Zadok the son of Immer over
+jagainst his house. After him repaired also Shemaiah
+lthe son of Shechaniah, the keeper of the east gate.
+J#30;After him repaired Hananiah the son of Shelemiah,
+jand Hanun the sixth son of Zalaph, another piece.
+jAfter him repaired Meshullam the son of Berechiah
 lover against his chamber.
-J#31;After him repaired Malchiah
-jthe goldsmith’s son unto the
-jplace of the Nethinims, and of the
-jmerchants, over against the gate
-jMiphkad, and to the going up of
-lthe corner.
-J#32;And between the going up of
-jthe corner unto the sheep gate
-jrepaired the goldsmiths and the
-lmerchants.
+J#31;After him repaired Malchiah the goldsmith’s son
+junto the place of the Nethinims, and of the merchants,
+jover against the gate Miphkad, and to the going up of
+lthe corner.@3–4
+J#32;And between the going up of the corner unto the
+jsheep gate repaired the goldsmiths and the merchants.
 CCHAPTER 4
-DB jut it came to pass, that when
-EB jSanballat heard that we
-jbuilded the wall, he was wroth,
-jand took great indignation, and
-lmocked the Jews.
-J#2;And he spake before
-jhis brethren and the army of
-jSamaria, and said, What do these
-jfeeble Jews? will they fortify
-jthemselves? will they sacrifice?
-jwill they make an end in a day?
-jwill they revive the stones out of
-jthe heaps of the rubbish whichlare burned?
-J#3;Now Tobiah the Ammonite _was_
-jby him, and he said, Even that
-jwhich they build, if a fox go up, he
-jshall even break down their stone
-lwall.
-J#4;Hear, O our God; for we are
-jdespised: and turn their reproach
-jupon their own head, and give
-jthem for a prey in the land of
-lcaptivity:
-J#5;And cover not their iniquity,
-jand let not their sin be blotted out
-jfrom before thee: for they have
-jprovoked _thee_ to anger before the
-lbuilders.
-J#6;So built we the wall; and all the
-jwall was joined together unto the
-jhalf thereof: for the people had a
+DB jut it came to pass, that when Sanballat heard that
+EB jwe builded the wall, he was wroth, and took great
+lindignation, and mocked the Jews.
+J#2;And he spake before his brethren and the army of
+jSamaria, and said, What do these feeble Jews? will
+jthey fortify themselves? will they sacrifice? will they
+jmake an end in a day? will they revive the stones out of
+lthe heaps of the rubbish which are burned?
+J#3;Now Tobiah the Ammonite _was_ by him, and he said,
+jEven that which they build, if a fox go up, he shall even
+lbreak down their stone wall.
+J#4;Hear, O our God; for we are despised: and turn their
+jreproach upon their own head, and give them for a
+lprey in the land of captivity:
+J#5;And cover not their iniquity, and let not their sin be
+jblotted out from before thee: for they have provoked
+l_thee_ to anger before the builders.
+J#6;So built we the wall; and all the wall was joined
+jtogether unto the half thereof: for the people had a
 lmind to work.
-J#7;¶ But it came to pass, _that_
-jwhen Sanballat, and Tobiah, and
-jthe Arabians, and the Ammonites,
-jand the Ashdodites, heard that
-jthe walls of Jerusalem were made
-jup, _and_ that the breaches began to
-jbe stopped, then they were very
-lwroth,
-J#8;And conspired all of them
-jtogether to come _and_ to fight
-jagainst Jerusalem, and to hinder
-lit.
-J#9;Nevertheless we made our
-jprayer unto our God, and set
-ja watch against them day and
-lnight, because of them.@4
-J#10;And Judah said, The strength
-jof the bearers of burdens is
-jdecayed, and _there is_ much
-jrubbish; so that we are not able to
-lbuild the wall.
-J#11;And our adversaries said, They
-jshall not know, neither see, till we
-jcome in the midst among them,
-jand slay them, and cause the
-lwork to cease.
-J#12;And it came to pass, that when
-jthe Jews which dwelt by them
-jcame, they said unto us ten times,
-jFrom all places whence ye shall
-jreturn unto us _they will be upon
-l_you._
-J#13;¶ Therefore set I in the lower
-jplaces behind the wall, _and_ on
-jthe higher places, I even set the
-jpeople after their families with
-jtheir swords, their spears, and
+J#7;¶ But it came to pass, _that_ when Sanballat, and
+jTobiah, and the Arabians, and the Ammonites, and
+jthe Ashdodites, heard that the walls of Jerusalem were@4
+jmade up, _and_ that the breaches began to be stopped,
+lthen they were very wroth,
+J#8;And conspired all of them together to come _and_ to
+lfight against Jerusalem, and to hinder it.
+J#9;Nevertheless we made our prayer unto our God, and
+jset a watch against them day and night, because of
+lthem.
+J#10;And Judah said, The strength of the bearers of
+jburdens is decayed, and _there is_ much rubbish; so that
+lwe are not able to build the wall.
+J#11;And our adversaries said, They shall not know,
+jneither see, till we come in the midst among them, and
+lslay them, and cause the work to cease.
+J#12;And it came to pass, that when the Jews which
+jdwelt by them came, they said unto us ten times, From
+jall places whence ye shall return unto us _they will be_
+l_upon you._
+J#13;¶ Therefore set I in the lower places behind the
+jwall, _and_ on the higher places, I even set the people
+jafter their families with their swords, their spears, and
 ltheir bows.
-J#14;And I looked, and rose up,
-jand said unto the nobles, and to
-jthe rulers, and to the rest of the
-jpeople, Be not ye afraid of them:
-jremember the Lord, _which is_ great
-jand terrible, and fight for your
-jbrethren, your sons, and your
-jdaughters, your wives, and your
-lhouses.
-J#15;And it came to pass, when our
-jenemies heard that it was known
-junto us, and God had brought
-jtheir counsel to nought, that we
-jreturned all of us to the wall,levery one unto his work.
-J#16;And it came to pass from that
-jtime forth, _that_ the half of my
-jservants wrought in the work,
-jand the other half of them held
-jboth the spears, the shields, and
-jthe bows, and the habergeons;
-jand the rulers _were_ behind all the
-lhouse of Judah.
-J#17;They which builded on the
-jwall, and they that bare burdens,
-jwith those that laded, _every one_
-jwith one of his hands wrought in
-jthe work, and with the other _hand_
-lheld a weapon.
-J#18;For the builders, every one had
-jhis sword girded by his side, and
-j_so_ builded. And he that sounded
-lthe trumpet _was_ by me.
-J#19;¶ And I said unto the nobles,
-jand to the rulers, and to the rest of
-jthe people, The work _is_ great and
-jlarge, and we are separated upon
-lthe wall, one far from another.
-J#20;In what place _therefore_ ye hear
-jthe sound of the trumpet, resort
-jye thither unto us: our God shall
-lfight for us.
-J#21;So we laboured in the work:
-jand half of them held the spears
-jfrom the rising of the morning till
-lthe stars appeared.
-J#22;Likewise at the same time said
-jI unto the people, Let every one
-jwith his servant lodge within
-jJerusalem, that in the night they@4–5
-jmay be a guard to us, and labour
+J#14;And I looked, and rose up, and said unto the nobles,
+jand to the rulers, and to the rest of the people, Be not
+jye afraid of them: remember the Lord, _which is_ great
+jand terrible, and fight for your brethren, your sons,
+land your daughters, your wives, and your houses.@4
+J#15;And it came to pass, when our enemies heard that
+jit was known unto us, and God had brought their
+jcounsel to nought, that we returned all of us to the
+lwall, every one unto his work.
+J#16;And it came to pass from that time forth, _that_ the
+jhalf of my servants wrought in the work, and the other
+jhalf of them held both the spears, the shields, and the
+jbows, and the habergeons; and the rulers _were_ behind
+lall the house of Judah.
+J#17;They which builded on the wall, and they that bare
+jburdens, with those that laded, _every one_ with one of
+jhis hands wrought in the work, and with the other
+l_hand_ held a weapon.
+J#18;For the builders, every one had his sword girded
+jby his side, and _so_ builded. And he that sounded the
+ltrumpet _was_ by me.
+J#19;¶ And I said unto the nobles, and to the rulers, and
+jto the rest of the people, The work _is_ great and large,
+jand we are separated upon the wall, one far from
+lanother.
+J#20;In what place _therefore_ ye hear the sound of the
+jtrumpet, resort ye thither unto us: our God shall fight
+lfor us.
+J#21;So we laboured in the work: and half of them held
+jthe spears from the rising of the morning till the stars
+lappeared.@4–5
+J#22;Likewise at the same time said I unto the people,
+jLet every one with his servant lodge within Jerusalem,
+jthat in the night they may be a guard to us, and labour
 lon the day.
-J#23;So neither I, nor my brethren,
-jnor my servants, nor the men
-jof the guard which followed me,
-jnone of us put off our clothes,
-j_saving that_ every one put them off
+J#23;So neither I, nor my brethren, nor my servants, nor
+jthe men of the guard which followed me, none of us
+jput off our clothes, _saving that_ every one put them off
 lfor washing.
 CCHAPTER 5
-DA jnd there was a great cry of
-EA jthe people and of their wives
-lagainst their brethren the Jews.
-J#2;For there were that said, We,
-jour sons, and our daughters, _are _
-jmany: therefore we take up corn
-j_for them,_ that we may eat, and live.
-J#3;_Some_ also there were that said,
-jWe have mortgaged our lands,
-jvineyards, and houses, that we
-jmight buy corn, because of the
-ldearth.
-J#4;There were also that said, We
-jhave borrowed money for the
-jking’s tribute, _and that upon_ our
-llands and vineyards.
-J#5;Yet now our flesh _is_ as the flesh
-jof our brethren, our children as
-jtheir children: and, lo, we bring
-jinto bondage our sons and our
-jdaughters to be servants, and
-j_some_ of our daughters are brought
-junto bondage _already:_ neither _is
-j_it_ in our power _to redeem them;_
-jfor other men have our lands and
-lvineyards.J#6;¶ And I was very angry when I
-lheard their cry and these words.
-J#7;Then I consulted with myself,
-jand I rebuked the nobles, and
-jthe rulers, and said unto them,
-jYe exact usury, every one of
-jhis brother. And I set a great
+DA jnd there was a great cry of the people and of their
+EA lwives against their brethren the Jews.
+J#2;For there were that said, We, our sons, and our
+jdaughters, _are _ many: therefore we take up corn _for_
+l_them,_ that we may eat, and live.
+J#3;_Some_ also there were that said, We have mortgaged
+jour lands, vineyards, and houses, that we might buy
+lcorn, because of the dearth.
+J#4;There were also that said, We have borrowed money
+jfor the king’s tribute, _and that upon_ our lands and
+lvineyards.
+J#5;Yet now our flesh _is_ as the flesh of our brethren,
+jour children as their children: and, lo, we bring into
+jbondage our sons and our daughters to be servants,
+jand _some_ of our daughters are brought unto bondage
+j_already:_ neither _is it_ in our power _to redeem them;_ for
+lother men have our lands and vineyards.@5
+J#6;¶ And I was very angry when I heard their cry and
+lthese words.
+J#7;Then I consulted with myself, and I rebuked the
+jnobles, and the rulers, and said unto them, Ye exact
+jusury, every one of his brother. And I set a great
 lassembly against them.
-J#8;And I said unto them, We after
-jour ability have redeemed our
-jbrethren the Jews, which were
-jsold unto the heathen; and will
-jye even sell your brethren? or
-jshall they be sold unto us? Then
-jheld they their peace, and found
-lnothing _to answer._
-J#9;Also I said, It _is_ not good that
-jye do: ought ye not to walk in
-jthe fear of our God because of
-jthe reproach of the heathen our
-lenemies?
-J#10;I likewise, _and_ my brethren,
-jand my servants, might exact of
-jthem money and corn: I pray you,
-llet us leave off this usury.
-J#11;Restore, I pray you, to them,
-jeven this day, their lands, their
-jvineyards, their oliveyards, and
-jtheir houses, also the hundredth
-j_part_ of the money, and of the corn,
-jthe wine, and the oil, that ye exact
-lof them.
-J#12;Then said they, We will restore
-j_them,_ and will require nothing of
-jthem; so will we do as thou sayest.
-jThen I called the priests, and took@5–6
-jan oath of them, that they should
-ldo according to this promise.
-J#13;Also I shook my lap, and said,
-jSo God shake out every man from
-jhis house, and from his labour,
-jthat performeth not this promise,
-jeven thus be he shaken out, and
-jemptied. And all the congregation
-jsaid, Amen, and praised the LORD.
-jAnd the people did according to
+J#8;And I said unto them, We after our ability have
+jredeemed our brethren the Jews, which were sold unto
+jthe heathen; and will ye even sell your brethren? or
+jshall they be sold unto us? Then held they their peace,
+land found nothing _to answer._
+J#9;Also I said, It _is_ not good that ye do: ought ye not to
+jwalk in the fear of our God because of the reproach of
+lthe heathen our enemies?
+L#10;I likewise, _and_ my brethren, and my servants,
+jmight exact of them money and corn: I pray you, let us
+lleave off this usury.
+L#11;Restore, I pray you, to them, even this day,
+jtheir lands, their vineyards, their oliveyards, and their
+jhouses, also the hundredth _part_ of the money, and of
+lthe corn, the wine, and the oil, that ye exact of them.
+J#12;Then said they, We will restore _them,_ and will
+jrequire nothing of them; so will we do as thou sayest.
+jThen I called the priests, and took an oath of them,
+lthat they should do according to this promise.
+J#13;Also I shook my lap, and said, So God shake out
+jevery man from his house, and from his labour, that@5
+jperformeth not this promise, even thus be he shaken
+jout, and emptied. And all the congregation said, Amen,
+jand praised the LORD. And the people did according to
 lthis promise.
-J#14;¶ Moreover from the time that
-jI was appointed to be their
-jgovernor in the land of Judah,
-jfrom the twentieth year even unto
-jthe two and thirtieth year of
-jArtaxerxes the king, _that is,_ twelve
-jyears, I and my brethren have not
-leaten the bread of the governor.
-J#15;But the former governors
-jthat _had been_ before me were
-jchargeable unto the people, and
-jhad taken of them bread and
-jwine, beside forty shekels of
-jsilver; yea, even their servants
-jbare rule over the people: but so
-jdid not I, because of the fear of
-lGod.
-J#16;Yea, also I continued in the
-jwork of this wall, neither bought
-jwe any land: and all my servants
-j_were_ gathered thither unto the
-lwork.
-J#17;Moreover _there were_ at my
-jtable an hundred and fifty of the
-jJews and rulers, beside those thatjcame unto us from among the
-lheathen that _are_ about us.
-J#18;Now _that_ which was prepared
-j_for me_ daily _was _ one ox _and_
-jsix choice sheep; also fowls were
-jprepared for me, and once in ten
-jdays store of all sorts of wine:
-jyet for all this required not I the
-jbread of the governor, because
-jthe bondage was heavy upon this
-lpeople.
-J#19;Think upon me, my God, for
-jgood, _according_ to all that I have
-ldone for this people.
+J#14;¶ Moreover from the time that I was appointed
+jto be their governor in the land of Judah, from the
+jtwentieth year even unto the two and thirtieth year
+jof Artaxerxes the king, _that is,_ twelve years, I and my
+lbrethren have not eaten the bread of the governor.
+J#15;But the former governors that _had been_ before me
+jwere chargeable unto the people, and had taken of
+jthem bread and wine, beside forty shekels of silver;
+jyea, even their servants bare rule over the people: but
+lso did not I, because of the fear of God.
+J#16;Yea, also I continued in the work of this wall,
+jneither bought we any land: and all my servants _were_
+lgathered thither unto the work.
+J#17;Moreover _there were_ at my table an hundred and
+jfifty of the Jews and rulers, beside those that came
+lunto us from among the heathen that _are_ about us.
+J#18;Now _that_ which was prepared _for me_ daily _was _ one
+jox _and_ six choice sheep; also fowls were prepared for
+jme, and once in ten days store of all sorts of wine: yet
+jfor all this required not I the bread of the governor,
+lbecause the bondage was heavy upon this people.
+J#19;Think upon me, my God, for good, _according_ to all
+lthat I have done for this people.@6
 CCHAPTER 6
-DN jow it came to pass, when
-EN jSanballat, and Tobiah, and
-jGeshem the Arabian, and the
-jrest of our enemies, heard that
-jI had builded the wall, and _that_
-jthere was no breach left therein;
-j(though at that time I had not set
-lup the doors upon the gates;)
-J#2;That Sanballat and Geshem
-jsent unto me, saying, Come, let us
-jmeet together in _some one of_ the
-jvillages in the plain of Ono. But
-lthey thought to do me mischief.
-J#3;And I sent messengers unto
-jthem, saying, I _am_ doing a great
-jwork, so that I cannot come
-jdown: why should the work
-jcease, whilst I leave it, and come
-ldown to you?@6
-J#4;Yet they sent unto me four
-jtimes after this sort; and I
-janswered them after the same
-lmanner.
-J#5;Then sent Sanballat his servant
-junto me in like manner the fifth
-jtime with an open letter in his
-lhand;
-J#6;Wherein _was_ written, It is
-jreported among the heathen, and
-jGashmu saith _it, that_ thou and
-jthe Jews think to rebel: for which
-jcause thou buildest the wall,
-jthat thou mayest be their king,
-laccording to these words.
-J#7;And thou hast also appointed
-jprophets to preach of thee at
-jJerusalem, saying, _There is_ a king
-jin Judah: and now shall it be
-jreported to the king according
-jto these words. Come now
-jtherefore, and let us take counsel
+DN jow it came to pass, when Sanballat, and Tobiah,
+EN jand Geshem the Arabian, and the rest of our
+jenemies, heard that I had builded the wall, and _that_
+jthere was no breach left therein; (though at that time I
+lhad not set up the doors upon the gates;)
+J#2;That Sanballat and Geshem sent unto me, saying,
+jCome, let us meet together in _some one of_ the villages in
+lthe plain of Ono. But they thought to do me mischief.
+J#3;And I sent messengers unto them, saying, I _am_
+jdoing a great work, so that I cannot come down: why
+jshould the work cease, whilst I leave it, and come
+ldown to you?
+J#4;Yet they sent unto me four times after this sort; and
+lI answered them after the same manner.
+J#5;Then sent Sanballat his servant unto me in like
+lmanner the fifth time with an open letter in his hand;
+L#6;Wherein _was_ written, It is reported among the
+jheathen, and Gashmu saith _it, that_ thou and the Jews
+jthink to rebel: for which cause thou buildest the wall,
+jthat thou mayest be their king, according to these
+lwords.
+J#7;And thou hast also appointed prophets to preach of
+jthee at Jerusalem, saying, _There is_ a king in Judah: and
+jnow shall it be reported to the king according to these@6
+jwords. Come now therefore, and let us take counsel
 ltogether.
-J#8;Then I sent unto him, saying,
-jThere are no such things done
-jas thou sayest, but thou feignest
-lthem out of thine own heart.
-J#9;For they all made us afraid,
-jsaying, Their hands shall be
-jweakened from the work, that it
-jbe not done. Now therefore, _O
-l_God,_ strengthen my hands.
-J#10;Afterward I came unto the
-jhouse of Shemaiah the son of
-jDelaiah the son of Mehetabeel,
-jwho _was_ shut up; and he said, Letjus meet together in the house of
-jGod, within the temple, and let us
-jshut the doors of the temple: for
-jthey will come to slay thee; yea,
-jin the night will they come to slay
-lthee.
-J#11;And I said, Should such a man
-jas I flee? and who _is there, _ that,
-j_being_ as I _am,_ would go into the
-jtemple to save his life? I will not
-lgo in.
-J#12;And, lo, I perceived that God
-jhad not sent him; but that
-jhe pronounced this prophecy
-jagainst me: for Tobiah and
-lSanballat had hired him.
-J#13;Therefore _was_ he hired, that I
-jshould be afraid, and do so, and
-jsin, and _that_ they might have
-j_matter_ for an evil report, that they
-lmight reproach me.
-J#14;My God, think thou upon
-jTobiah and Sanballat according
-jto these their works, and on the
-jprophetess Noadiah, and the rest
-jof the prophets, that would have
-lput me in fear.
-J#15;¶ So the wall was finished in
-jthe twenty and fifth _day_ of _the
-l_month_ Elul, in fifty and two days.
-J#16;And it came to pass, that when
-jall our enemies heard _thereof, _ and
-jall the heathen that _were_ about us
-jsaw _these things,_ they were much
-jcast down in their own eyes: for
-jthey perceived that this work was@6–7
+J#8;Then I sent unto him, saying, There are no such
+jthings done as thou sayest, but thou feignest them out
+lof thine own heart.
+J#9;For they all made us afraid, saying, Their hands
+jshall be weakened from the work, that it be not done.
+lNow therefore, _O God,_ strengthen my hands.
+J#10;Afterward I came unto the house of Shemaiah the
+json of Delaiah the son of Mehetabeel, who _was_ shut
+jup; and he said, Let us meet together in the house of
+jGod, within the temple, and let us shut the doors of the
+jtemple: for they will come to slay thee; yea, in the night
+lwill they come to slay thee.
+J#11;And I said, Should such a man as I flee? and who _is_
+j_there, _ that, _being_ as I _am,_ would go into the temple to
+lsave his life? I will not go in.
+J#12;And, lo, I perceived that God had not sent him;
+jbut that he pronounced this prophecy against me: for
+lTobiah and Sanballat had hired him.
+J#13;Therefore _was_ he hired, that I should be afraid, and
+jdo so, and sin, and _that_ they might have _matter_ for an
+levil report, that they might reproach me.
+J#14;My God, think thou upon Tobiah and Sanballat
+jaccording to these their works, and on the prophetess
+jNoadiah, and the rest of the prophets, that would have
+lput me in fear.@6–7
+J#15;¶ So the wall was finished in the twenty and fifth
+l_day_ of _the month_ Elul, in fifty and two days.
+J#16;And it came to pass, that when all our enemies
+jheard _thereof, _ and all the heathen that _were_ about
+jus saw _these things,_ they were much cast down in
+jtheir own eyes: for they perceived that this work was
 lwrought of our God.
-J#17;¶ Moreover in those days the
-jnobles of Judah sent many letters
-junto Tobiah, and _the letters_ of
-lTobiah came unto them.
-J#18;For _there were_ many in Judah
-jsworn unto him, because he _was_
-jthe son in law of Shechaniah the
-json of Arah; and his son Johanan
-jhad taken the daughter of
+J#17;¶ Moreover in those days the nobles of Judah sent
+jmany letters unto Tobiah, and _the letters_ of Tobiah
+lcame unto them.
+J#18;For _there were_ many in Judah sworn unto him,
+jbecause he _was_ the son in law of Shechaniah the son of
+jArah; and his son Johanan had taken the daughter of
 lMeshullam the son of Berechiah.
-J#19;Also they reported his good
-jdeeds before me, and uttered my
-jwords to him. _And_ Tobiah sent
-lletters to put me in fear.
+J#19;Also they reported his good deeds before me, and
+juttered my words to him. _And_ Tobiah sent letters to
+lput me in fear.
 CCHAPTER 7
-DN jow it came to pass, when the
-EN jwall was built, and I had set
-jup the doors, and the porters and
-jthe singers and the Levites were
-lappointed,
-J#2;That I gave my brother Hanani,
-jand Hananiah the ruler of the
-jpalace, charge over Jerusalem: for
-jhe _was_ a faithful man, and feared
-lGod above many.
-J#3;And I said unto them, Let not
-jthe gates of Jerusalem be opened
-juntil the sun be hot; and while
-jthey stand by, let them shut the
-jdoors, and bar _them:_ and appoint
-jwatches of the inhabitants of
-jJerusalem, every one in his watch,
-jand every one _to be_ over against
-lhis house.J#4;Now the city _was_ large and
-jgreat: but the people _were _ few
-jtherein, and the houses _were_ not
-lbuilded.
-J#5;¶ And my God put into mine
-jheart to gather together the
-jnobles, and the rulers, and
-jthe people, that they might be
-jreckoned by genealogy. And I
-jfound a register of the genealogy
-jof them which came up at the
-lfirst, and found written therein,
-J#6;These _are_ the children of
-jthe province, that went up out
-jof the captivity, of those that
-jhad been carried away, whom
-jNebuchadnezzar the king of
-jBabylon had carried away, and
-jcame again to Jerusalem and to
+DN jow it came to pass, when the wall was built, and
+EN jI had set up the doors, and the porters and the
+lsingers and the Levites were appointed,
+J#2;That I gave my brother Hanani, and Hananiah the
+jruler of the palace, charge over Jerusalem: for he _was_ a
+lfaithful man, and feared God above many.
+J#3;And I said unto them, Let not the gates of Jerusalem
+jbe opened until the sun be hot; and while they stand@7
+jby, let them shut the doors, and bar _them:_ and appoint
+jwatches of the inhabitants of Jerusalem, every one in
+lhis watch, and every one _to be_ over against his house.
+J#4;Now the city _was_ large and great: but the people
+l_were _ few therein, and the houses _were_ not builded.
+L#5;¶ And my God put into mine heart to gather
+jtogether the nobles, and the rulers, and the people,
+jthat they might be reckoned by genealogy. And I found
+ja register of the genealogy of them which came up at
+lthe first, and found written therein,
+J#6;These _are_ the children of the province, that went
+jup out of the captivity, of those that had been carried
+jaway, whom Nebuchadnezzar the king of Babylon had
+jcarried away, and came again to Jerusalem and to
 lJudah, every one unto his city;
-J#7;Who came with Zerubbabel,
-jJeshua, Nehemiah, Azariah,
-jRaamiah, Nahamani, Mordecai,
-jBilshan, Mispereth, Bigvai,
-jNehum, Baanah. The number, _I
-j_say, _ of the men of the people of
-lIsrael _was this;_
-J#8;The children of Parosh, two
-jthousand an hundred seventy and
-ltwo.
-J#9;The children of Shephatiah,
-lthree hundred seventy and two.
-J#10;The children of Arah, six
-lhundred fifty and two.
-J#11;The children of Pahath-moab,
-jof the children of Jeshua and Joab,@7
-jtwo thousand and eight hundred
-l_and_ eighteen.
-J#12;The children of Elam, a
-jthousand two hundred fifty and
-lfour.
-J#13;The children of Zattu, eight
-lhundred forty and five.
-J#14;The children of Zaccai, seven
-lhundred and threescore.
-J#15;The children of Binnui, six
-lhundred forty and eight.
-J#16;The children of Bebai, six
-lhundred twenty and eight.
-J#17;The children of Azgad, two
-jthousand three hundred twenty
+L#7;Who came with Zerubbabel, Jeshua, Nehemiah,
+lAzariah, Raamiah, Nahamani, Mordecai, Bilshan,
+jMispereth, Bigvai, Nehum, Baanah. The number, _I say, _
+lof the men of the people of Israel _was this;_
+J#8;The children of Parosh, two thousand an hundred
+lseventy and two.
+J#9;The children of Shephatiah, three hundred seventy
 land two.
-J#18;The children of Adonikam, six
-lhundred threescore and seven.
-J#19;The children of Bigvai, two
-lthousand threescore and seven.
-J#20;The children of Adin, six
-lhundred fifty and five.
-J#21;The children of Ater of
-lHezekiah, ninety and eight.
-J#22;The children of Hashum, three
-lhundred twenty and eight.
-J#23;The children of Bezai, three
-lhundred twenty and four.
-J#24;The children of Hariph, an
-lhundred and twelve.
-J#25;The children of Gibeon, ninety
-land five.
-J#26;The men of Bethlehem and
-jNetophah, an hundred fourscore
-land eight.J#27;The men of Anathoth, an
-lhundred twenty and eight.
-J#28;The men of Beth-azmaveth,
-lforty and two.
-J#29;The men of Kirjath-jearim,
-jChephirah, and Beeroth, seven
-lhundred forty and three.
-J#30;The men of Ramah and Gaba,
-lsix hundred twenty and one.
-J#31;The men of Michmas, an
-lhundred and twenty and two.
-J#32;The men of Bethel and Ai, an
-lhundred twenty and three.
-J#33;The men of the other Nebo,
-lfifty and two.
-J#34;The children of the other
-jElam, a thousand two hundred
-lfifty and four.
-J#35;The children of Harim, three
-lhundred and twenty.
-J#36;The children of Jericho, three
-lhundred forty and five.
-J#37;The children of Lod, Hadid,
-jand Ono, seven hundred twenty
-land one.
-J#38;The children of Senaah, three
-jthousand nine hundred and
-lthirty.
-J#39;¶ The priests: the children of
-jJedaiah, of the house of Jeshua,
-lnine hundred seventy and three.
-J#40;The children of Immer, a
-lthousand fifty and two.
-J#41;The children of Pashur, a
-jthousand two hundred forty and
-lseven.@7
-J#42;The children of Harim, a
-lthousand and seventeen.
-J#43;¶ The Levites: the children of
-jJeshua, of Kadmiel, _and_ of the
-jchildren of Hodevah, seventy and
-lfour.
-J#44;¶ The singers: the children of
-jAsaph, an hundred forty and
+L#10;The children of Arah, six hundred fifty and two.
+J#11;The children of Pahath-moab, of the children of
+jJeshua and Joab, two thousand and eight hundred _and_
+leighteen.@7
+J#12;The children of Elam, a thousand two hundred fifty
+land four.
+L#13;The children of Zattu, eight hundred forty and five.
+L#14;The children of Zaccai, seven hundred and
+lthreescore.
+J#15;The children of Binnui, six hundred forty and eight.
+J#16;The children of Bebai, six hundred twenty and
 leight.
-J#45;¶ The porters: the children of
-jShallum, the children of Ater,
-jthe children of Talmon, the
-jchildren of Akkub, the children of
-jHatita, the children of Shobai, an
-lhundred thirty and eight.
-J#46;¶ The Nethinims: the children
-jof Ziha, the children of Hashupha,
-lthe children of Tabbaoth,
-J#47;The children of Keros, the
-jchildren of Sia, the children of
-lPadon,
-J#48;The children of Lebana, the
-jchildren of Hagaba, the children
-lof Shalmai,
-J#49;The children of Hanan, the
-jchildren of Giddel, the children of
-lGahar,
-J#50;The children of Reaiah, the
-jchildren of Rezin, the children of
-lNekoda,
-J#51;The children of Gazzam, the
-jchildren of Uzza, the children of
-lPhaseah,
-J#52;The children of Besai, the
-jchildren of Meunim, the children
-lof Nephishesim,J#53;The children of Bakbuk, the
-jchildren of Hakupha, the children
-lof Harhur,
-J#54;The children of Bazlith, the
-jchildren of Mehida, the children
-lof Harsha,
-J#55;The children of Barkos, the
-jchildren of Sisera, the children of
-lTamah,
-J#56;The children of Neziah, the
-lchildren of Hatipha.
-J#57;¶ The children of Solomon’s
-jservants: the children of Sotai,
-jthe children of Sophereth, the
-lchildren of Perida,
-J#58;The children of Jaala, the
-jchildren of Darkon, the children
-lof Giddel,
-J#59;The children of Shephatiah,
-jthe children of Hattil, the children
-jof Pochereth of Zebaim, the
-lchildren of Amon.
-J#60;All the Nethinims, and the
-jchildren of Solomon’s servants,
-j_were_ three hundred ninety and
+J#17;The children of Azgad, two thousand three hundred
+ltwenty and two.
+J#18;The children of Adonikam, six hundred threescore
+land seven.
+J#19;The children of Bigvai, two thousand threescore
+land seven.
+L#20;The children of Adin, six hundred fifty and five.
+L#21;The children of Ater of Hezekiah, ninety and eight.
+J#22;The children of Hashum, three hundred twenty and
+leight.
+J#23;The children of Bezai, three hundred twenty and
+lfour.
+L#24;The children of Hariph, an hundred and twelve.
+L#25;The children of Gibeon, ninety and five.
+J#26;The men of Bethlehem and Netophah, an hundred
+lfourscore and eight.
+J#27;The men of Anathoth, an hundred twenty and
+leight.
+L#28;The men of Beth-azmaveth, forty and two.@7
+L#29;The men of Kirjath-jearim, Chephirah, and
+lBeeroth, seven hundred forty and three.
+J#30;The men of Ramah and Gaba, six hundred twenty
+land one.
+J#31;The men of Michmas, an hundred and twenty and
 ltwo.
-J#61;And these _were_ they which
-jwent up _also_ from Telmelah,
-jTelharesha, Cherub, Addon, and
-jImmer: but they could not shew
-jtheir father’s house, nor their
+J#32;The men of Bethel and Ai, an hundred twenty and
+lthree.
+L#33;The men of the other Nebo, fifty and two.
+J#34;The children of the other Elam, a thousand two
+lhundred fifty and four.
+L#35;The children of Harim, three hundred and twenty.
+J#36;The children of Jericho, three hundred forty and
+lfive.
+L#37;The children of Lod, Hadid, and Ono, seven
+lhundred twenty and one.
+L#38;The children of Senaah, three thousand nine
+lhundred and thirty.
+J#39;¶ The priests: the children of Jedaiah, of the house
+lof Jeshua, nine hundred seventy and three.
+L#40;The children of Immer, a thousand fifty and two.
+J#41;The children of Pashur, a thousand two hundred
+lforty and seven.
+L#42;The children of Harim, a thousand and seventeen.
+J#43;¶ The Levites: the children of Jeshua, of Kadmiel,
+l_and_ of the children of Hodevah, seventy and four.@7
+J#44;¶ The singers: the children of Asaph, an hundred
+lforty and eight.
+J#45;¶ The porters: the children of Shallum, the children
+jof Ater, the children of Talmon, the children of Akkub,
+lthe children of Hatita, the children of Shobai, an
+lhundred thirty and eight.
+J#46;¶ The Nethinims: the children of Ziha, the children
+lof Hashupha, the children of Tabbaoth,
+L#47;The children of Keros, the children of Sia, the
+lchildren of Padon,
+J#48;The children of Lebana, the children of Hagaba, the
+lchildren of Shalmai,
+J#49;The children of Hanan, the children of Giddel, the
+lchildren of Gahar,
+J#50;The children of Reaiah, the children of Rezin, the
+lchildren of Nekoda,
+J#51;The children of Gazzam, the children of Uzza, the
+lchildren of Phaseah,
+J#52;The children of Besai, the children of Meunim, the
+lchildren of Nephishesim,
+J#53;The children of Bakbuk, the children of Hakupha,
+lthe children of Harhur,
+J#54;The children of Bazlith, the children of Mehida, the
+lchildren of Harsha,
+J#55;The children of Barkos, the children of Sisera, the
+lchildren of Tamah,
+L#56;The children of Neziah, the children of Hatipha.@7
+J#57;¶ The children of Solomon’s servants: the children
+jof Sotai, the children of Sophereth, the children of
+lPerida,
+J#58;The children of Jaala, the children of Darkon, the
+lchildren of Giddel,
+J#59;The children of Shephatiah, the children of Hattil,
+jthe children of Pochereth of Zebaim, the children of
+lAmon.
+J#60;All the Nethinims, and the children of Solomon’s
+lservants, _were_ three hundred ninety and two.
+L#61;And these _were_ they which went up _also_ from
+jTelmelah, Telharesha, Cherub, Addon, and Immer: but
+jthey could not shew their father’s house, nor their
 lseed, whether they _were_ of Israel.
-J#62;The children of Delaiah, the
-jchildren of Tobiah, the children
-jof Nekoda, six hundred forty and
-ltwo.@7–8
-J#63;¶ And of the priests: the
-jchildren of Habaiah, the children
-jof Koz, the children of Barzillai,
-jwhich took _one_ of the daughters
-jof Barzillai the Gileadite to wife,
+J#62;The children of Delaiah, the children of Tobiah, the
+lchildren of Nekoda, six hundred forty and two.
+J#63;¶ And of the priests: the children of Habaiah, the
+jchildren of Koz, the children of Barzillai, which took
+j_one_ of the daughters of Barzillai the Gileadite to wife,
 land was called after their name.
-J#64;These sought their register
-j_among_ those that were
-jreckoned by genealogy, but it
-jwas not found: therefore were
-jthey, as polluted, put from the
-lpriesthood.
-J#65;And the Tirshatha said unto
-jthem, that they should not eat
-jof the most holy things, till there
-jstood _up_ a priest with Urim and
-lThummim.
-J#66;¶ The whole congregation
-jtogether _was_ forty and two
-jthousand three hundred and
-lthreescore,
-J#67;Beside their manservants and
-jtheir maidservants, of whom
-j_there were_ seven thousand three
-jhundred thirty and seven: and
-jthey had two hundred forty and
-jfive singing men and singing
-lwomen.
-J#68;Their horses, seven hundred
-jthirty and six: their mules, two
-lhundred forty and five:
-J#69;_Their_ camels, four hundred
-jthirty and five: six thousand seven
-lhundred and twenty asses.
-J#70;¶ And some of the chief of the
-jfathers gave unto the work. ThejTirshatha gave to the treasure
-ja thousand drams of gold, fifty
-jbasons, five hundred and thirty
+J#64;These sought their register _among_ those that were
+jreckoned by genealogy, but it was not found: therefore
+lwere they, as polluted, put from the priesthood.
+J#65;And the Tirshatha said unto them, that they should
+jnot eat of the most holy things, till there stood _up_ a
+lpriest with Urim and Thummim.@7
+J#66;¶ The whole congregation together _was_ forty and
+ltwo thousand three hundred and threescore,
+J#67;Beside their manservants and their maidservants,
+jof whom _there were_ seven thousand three hundred
+jthirty and seven: and they had two hundred forty and
+lfive singing men and singing women.
+J#68;Their horses, seven hundred thirty and six: their
+lmules, two hundred forty and five:
+L#69;_Their_ camels, four hundred thirty and five: six
+lthousand seven hundred and twenty asses.
+J#70;¶ And some of the chief of the fathers gave unto the
+jwork. The Tirshatha gave to the treasure a thousand
+jdrams of gold, fifty basons, five hundred and thirty
 lpriests’ garments.
-J#71;And _some_ of the chief of the
-jfathers gave to the treasure of the
-jwork twenty thousand drams of
-jgold, and two thousand and two
-lhundred pounds of silver.
-J#72;And _that_ which the rest of the
-jpeople gave _was_ twenty thousand
-jdrams of gold, and two thousand
-jpounds of silver, and threescore
-land seven priests’ garments.
-J#73;So the priests, and the Levites,
-jand the porters, and the singers,
-jand _some_ of the people, and the
-jNethinims, and all Israel, dwelt in
-jtheir cities; and when the seventh
-jmonth came, the children of
-lIsrael _were_ in their cities.
+J#71;And _some_ of the chief of the fathers gave to the
+jtreasure of the work twenty thousand drams of gold,
+land two thousand and two hundred pounds of silver.
+J#72;And _that_ which the rest of the people gave _was_
+jtwenty thousand drams of gold, and two thousand
+jpounds of silver, and threescore and seven priests’
+lgarments.
+J#73;So the priests, and the Levites, and the porters, and
+jthe singers, and _some_ of the people, and the Nethinims,
+jand all Israel, dwelt in their cities; and when the
+jseventh month came, the children of Israel _were_ in
+ltheir cities.@8
 CCHAPTER 8
-DA jnd all the people gathered
-EA jthemselves together as one
-jman into the street that _was_
-jbefore the water gate; and they
-jspake unto Ezra the scribe to
-jbring the book of the law of
-jMoses, which the LORD had
+DA jnd all the people gathered themselves together as
+EA jone man into the street that _was_ before the water
+jgate; and they spake unto Ezra the scribe to bring
+jthe book of the law of Moses, which the LORD had
 lcommanded to Israel.
-J#2;And Ezra the priest brought the
-jlaw before the congregation both
-jof men and women, and all that
-jcould hear with understanding,
-jupon the first day of the seventh@8
-lmonth.
-J#3;And he read therein before the
-jstreet that _was_ before the water
-jgate from the morning until
-jmidday, before the men and the
-jwomen, and those that could
-junderstand; and the ears of all
-jthe people _were attentive_ unto the
-lbook of the law.
-J#4;And Ezra the scribe stood upon
-ja pulpit of wood, which they
-jhad made for the purpose; and
-jbeside him stood Mattithiah, and
-jShema, and Anaiah, and Urijah,
-jand Hilkiah, and Maaseiah, on
-jhis right hand; and on his left
-jhand, Pedaiah, and Mishael, and
-jMalchiah, and Hashum, and
-jHashbadana, Zechariah, _and_
-lMeshullam.
-J#5;And Ezra opened the book in
-jthe sight of all the people; (for
-jhe was above all the people;) and
-jwhen he opened it, all the people
-lstood up:
-J#6;And Ezra blessed the LORD, the
-jgreat God. And all the people
-janswered, Amen, Amen, with
-jlifting up their hands: and
-jthey bowed their heads, and
-jworshipped the LORD with _their_
-lfaces to the ground.
-J#7;Also Jeshua, and Bani, and
-jSherebiah, Jamin, Akkub,
-jShabbethai, Hodijah, Maaseiah,
-jKelita, Azariah, Jozabad, Hanan,jPelaiah, and the Levites, caused
-jthe people to understand the law:
-jand the people _stood_ in their
-lplace.
-J#8;So they read in the book in the
-jlaw of God distinctly, and gave
-jthe sense, and caused _them_ to
-lunderstand the reading.
-J#9;¶ And Nehemiah, which _is_ the
-jTirshatha, and Ezra the priest
-jthe scribe, and the Levites that
-jtaught the people, said unto all
-jthe people, This day _is_ holy unto
-jthe LORD your God; mourn not,
-jnor weep. For all the people wept,
-jwhen they heard the words of the
-llaw.
-J#10;Then he said unto them, Go
-jyour way, eat the fat, and drink
-jthe sweet, and send portions
-junto them for whom nothing is
-jprepared: for _this _ day _is_ holy
-junto our Lord: neither be ye sorry;
-jfor the joy of the LORD is your
-lstrength.
-J#11;So the Levites stilled all the
-jpeople, saying, Hold your peace,
-jfor the day _is_ holy; neither be ye
-lgrieved.
-J#12;And all the people went their
-jway to eat, and to drink, and
-jto send portions, and to make
-jgreat mirth, because they had
-junderstood the words that were
-ldeclared unto them.@8–9
-J#13;¶ And on the second day were
-jgathered together the chief of
-jthe fathers of all the people, the
-jpriests, and the Levites, unto Ezra
-jthe scribe, even to understand the
-lwords of the law.
-J#14;And they found written in
-jthe law which the LORD had
-jcommanded by Moses, that the
-jchildren of Israel should dwell in
-jbooths in the feast of the seventh
+J#2;And Ezra the priest brought the law before the
+jcongregation both of men and women, and all that
+jcould hear with understanding, upon the first day of
+lthe seventh month.
+J#3;And he read therein before the street that _was_ before
+jthe water gate from the morning until midday, before
+lthe men and the women, and those that
+jcould understand; and the ears of all the people _were_
+l_attentive_ unto the book of the law.
+J#4;And Ezra the scribe stood upon a pulpit of wood,
+jwhich they had made for the purpose; and beside him
+jstood Mattithiah, and Shema, and Anaiah, and Urijah,
+jand Hilkiah, and Maaseiah, on his right hand; and on
+jhis left hand, Pedaiah, and Mishael, and Malchiah, and
+jHashum, and Hashbadana, Zechariah, _and_ Meshullam.
+J#5;And Ezra opened the book in the sight of all the
+jpeople; (for he was above all the people;) and when he
+lopened it, all the people stood up:
+J#6;And Ezra blessed the LORD, the great God. And all
+jthe people answered, Amen, Amen, with lifting up@8
+ltheir hands: and they bowed their heads, and
+lworshipped the LORD with _their_ faces to the ground.
+J#7;Also Jeshua, and Bani, and Sherebiah, Jamin, Akkub,
+lShabbethai, Hodijah, Maaseiah, Kelita, Azariah,
+jJozabad, Hanan, Pelaiah, and the Levites, caused the
+jpeople to understand the law: and the people _stood_ in
+ltheir place.
+J#8;So they read in the book in the law of God distinctly,
+jand gave the sense, and caused _them_ to understand the
+lreading.
+J#9;¶ And Nehemiah, which _is_ the Tirshatha, and Ezra
+jthe priest the scribe, and the Levites that taught the
+jpeople, said unto all the people, This day _is_ holy unto
+jthe LORD your God; mourn not, nor weep. For all the
+lpeople wept, when they heard the words of the law.
+J#10;Then he said unto them, Go your way, eat the fat,
+jand drink the sweet, and send portions unto them for
+jwhom nothing is prepared: for _this _ day _is_ holy unto
+jour Lord: neither be ye sorry; for the joy of the LORD is
+lyour strength.
+J#11;So the Levites stilled all the people, saying, Hold
+lyour peace, for the day _is_ holy; neither be ye grieved.
+J#12;And all the people went their way to eat, and to
+jdrink, and to send portions, and to make great mirth,
+jbecause they had understood the words that were
+ldeclared unto them.@8
+J#13;¶ And on the second day were gathered together
+lthe chief of the fathers of all the people, the
+jpriests, and the Levites, unto Ezra the scribe, even to
+lunderstand the words of the law.
+J#14;And they found written in the law which the LORD
+jhad commanded by Moses, that the children of Israel
+jshould dwell in booths in the feast of the seventh
 lmonth:
-J#15;And that they should publish
-jand proclaim in all their cities,
-jand in Jerusalem, saying, Go forth
-junto the mount, and fetch olive
-jbranches, and pine branches,
-jand myrtle branches, and palm
-jbranches, and branches of thick
-jtrees, to make booths, as _it is_
-lwritten.
-J#16;¶ So the people went forth,
-jand brought _them,_ and made
-jthemselves booths, every one
-jupon the roof of his house, and in
-jtheir courts, and in the courts of
-jthe house of God, and in the street
-jof the water gate, and in the street
-lof the gate of Ephraim.
-J#17;And all the congregation of
-jthem that were come again out
-jof the captivity made booths, and
-jsat under the booths: for since the
-jdays of Jeshua the son of Nun unto
-jthat day had not the children of
-jIsrael done so. And there was verylgreat gladness.
-J#18;Also day by day, from the first
-jday unto the last day, he read in
-jthe book of the law of God. And
-jthey kept the feast seven days;
-jand on the eighth day _was_ a
-jsolemn assembly, according unto
-lthe manner.
+J#15;And that they should publish and proclaim in all
+jtheir cities, and in Jerusalem, saying, Go forth unto the
+jmount, and fetch olive branches, and pine branches,
+land myrtle branches, and palm branches, and
+jbranches of thick trees, to make booths, as _it is_ written.
+J#16;¶ So the people went forth, and brought _them,_ and
+jmade themselves booths, every one upon the roof of
+jhis house, and in their courts, and in the courts of the
+jhouse of God, and in the street of the water gate, and
+lin the street of the gate of Ephraim.
+J#17;And all the congregation of them that were come
+jagain out of the captivity made booths, and sat under
+jthe booths: for since the days of Jeshua the son of Nun
+junto that day had not the children of Israel done so.
+lAnd there was very great gladness.
+J#18;Also day by day, from the first day unto the last day,
+jhe read in the book of the law of God. And they kept the
+jfeast seven days; and on the eighth day _was_ a solemn
+lassembly, according unto the manner.@9
 CCHAPTER 9
-DN jow in the twenty and
-EN jfourth day of this month
-jthe children of Israel were
-jassembled with fasting, and
-jwith sackclothes, and earth upon
-lthem.
-J#2;And the seed of Israel separated
-jthemselves from all strangers,
-jand stood and confessed their
-jsins, and the iniquities of their
-lfathers.
-J#3;And they stood up in their
-jplace, and read in the book of
-jthe law of the LORD their God _one_
-jfourth part of the day; and _another_
-jfourth part they confessed, and
+DN jow in the twenty and fourth day of this month
+EN lthe children of Israel were assembled with
+lfasting, and with sackclothes, and earth upon them.
+J#2;And the seed of Israel separated themselves from all
+jstrangers, and stood and confessed their sins, and the
+liniquities of their fathers.
+J#3;And they stood up in their place, and read in the
+jbook of the law of the LORD their God _one_ fourth part
+jof the day; and _another_ fourth part they confessed, and
 lworshipped the LORD their God.
-J#4;¶ Then stood up upon the
-jstairs, of the Levites, Jeshua, and
-jBani, Kadmiel, Shebaniah, Bunni,
-jSherebiah, Bani, _and_ Chenani,
-jand cried with a loud voice unto
-lthe LORD their God.
-J#5;Then the Levites, Jeshua, and
-jKadmiel, Bani, Hashabniah,
-jSherebiah, Hodijah, Shebaniah,@9
-j_and_ Pethahiah, said, Stand up
-j_and_ bless the LORD your God for
-jever and ever: and blessed be thy
-jglorious name, which is exalted
-labove all blessing and praise.
-J#6;Thou, _even_ thou, _art_ LORD
-jalone; thou hast made heaven,
-jthe heaven of heavens, with all
-jtheir host, the earth, and all
-j_things_ that _are_ therein, the seas,
-jand all that _is_ therein, and thou
-jpreservest them all; and the host
-lof heaven worshippeth thee.
-J#7;Thou _art_ the LORD the God,
-jwho didst choose Abram, and
-jbroughtest him forth out of Ur of
-jthe Chaldees, and gavest him the
-lname of Abraham;
-J#8;And foundest his heart
-jfaithful before thee, and madest
-ja covenant with him to give
-jthe land of the Canaanites, the
-jHittites, the Amorites, and the
-jPerizzites, and the Jebusites, and
-jthe Girgashites, to give _it, I say, _ to
-jhis seed, and hast performed thy
+L#4;¶ Then stood up upon the stairs, of the
+jLevites, Jeshua, and Bani, Kadmiel, Shebaniah, Bunni,
+jSherebiah, Bani, _and_ Chenani, and cried with a loud
+lvoice unto the LORD their God.
+L#5;Then the Levites, Jeshua, and Kadmiel,
+jBani, Hashabniah, Sherebiah, Hodijah, Shebaniah, _and_
+jPethahiah, said, Stand up _and_ bless the LORD your God
+jfor ever and ever: and blessed be thy glorious name,
+lwhich is exalted above all blessing and praise.
+J#6;Thou, _even_ thou, _art_ LORD alone; thou hast made
+jheaven, the heaven of heavens, with all their host, the
+jearth, and all _things_ that _are_ therein, the seas, and all
+jthat _is_ therein, and thou preservest them all; and the
+lhost of heaven worshippeth thee.@9
+L#7;Thou _art_ the LORD the God, who didst choose
+jAbram, and broughtest him forth out of Ur of the
+lChaldees, and gavest him the name of Abraham;
+J#8;And foundest his heart faithful before thee, and
+lmadest a covenant with him to give the land
+jof the Canaanites, the Hittites, the Amorites, and the
+jPerizzites, and the Jebusites, and the Girgashites, to
+jgive _it, I say, _ to his seed, and hast performed thy
 lwords; for thou _art_ righteous:
-J#9;And didst see the affliction of
-jour fathers in Egypt, and heardest
-ltheir cry by the Red sea;
-J#10;And shewedst signs and
-jwonders upon Pharaoh, and on
-jall his servants, and on all the
-jpeople of his land: for thou
-jknewest that they dealt proudly
-jagainst them. So didst thou getlthee a name, as _it is_ this day.
-J#11;And thou didst divide the
-jsea before them, so that they
-jwent through the midst of the
-jsea on the dry land; and their
-jpersecutors thou threwest into
-jthe deeps, as a stone into the
-lmighty waters.
-J#12;Moreover thou leddest them in
-jthe day by a cloudy pillar; and in
-jthe night by a pillar of fire, to give
-jthem light in the way wherein
-lthey should go.
-J#13;Thou camest down also upon
-jmount Sinai, and spakest with
-jthem from heaven, and gavest
-jthem right judgments, and
-jtrue laws, good statutes and
-lcommandments:
-J#14;And madest known unto
-jthem thy holy sabbath, and
-jcommandedst them precepts,
-jstatutes, and laws, by the hand of
-lMoses thy servant:
-J#15;And gavest them bread from
-jheaven for their hunger, and
-jbroughtest forth water for them
-jout of the rock for their thirst, and
-jpromisedst them that they should
-jgo in to possess the land which
-lthou hadst sworn to give them.
-J#16;But they and our fathers dealt
-jproudly, and hardened their
-jnecks, and hearkened not to thy
-lcommandments,@9
-J#17;And refused to obey, neither
-jwere mindful of thy wonders
-jthat thou didst among them; but
-jhardened their necks, and in their
-jrebellion appointed a captain to
-jreturn to their bondage: but
-jthou _art_ a God ready to pardon,
-jgracious and merciful, slow to
-janger, and of great kindness, and
-lforsookest them not.
-J#18;Yea, when they had made
-jthem a molten calf, and said, This
-j_is_ thy God that brought thee up
-jout of Egypt, and had wrought
-lgreat provocations;
-J#19;Yet thou in thy manifold
-jmercies forsookest them not in
-jthe wilderness: the pillar of the
-jcloud departed not from them by
-jday, to lead them in the way;
-jneither the pillar of fire by night,
-jto shew them light, and the way
-lwherein they should go.
-J#20;Thou gavest also thy good
-jspirit to instruct them, and
-jwithheldest not thy manna from
-jtheir mouth, and gavest them
-lwater for their thirst.
-J#21;Yea, forty years didst thou
-jsustain them in the wilderness,
-j_so that_ they lacked nothing; their
-jclothes waxed not old, and their
-lfeet swelled not.
-J#22;Moreover thou gavest them
-jkingdoms and nations, and didst
-jdivide them into corners: so theyjpossessed the land of Sihon, and
-jthe land of the king of Heshbon,
-jand the land of Og king of Bashan.
-J#23;Their children also
-jmultipliedst thou as the stars of
-jheaven, and broughtest them into
-jthe land, concerning which thou
-jhadst promised to their fathers,
-jthat they should go in to possess
-l_it._
-J#24;So the children went in
-jand possessed the land, and
-jthou subduedst before them
-jthe inhabitants of the land, the
-jCanaanites, and gavest them into
-jtheir hands, with their kings,
-jand the people of the land, that
-jthey might do with them as they
-lwould.
-J#25;And they took strong cities,
-jand a fat land, and possessed
-jhouses full of all goods, wells
-jdigged, vineyards, and oliveyards,
-jand fruit trees in abundance: so
-jthey did eat, and were filled,
-jand became fat, and delighted
-jthemselves in thy great goodness.
-J#26;Nevertheless they were
-jdisobedient, and rebelled
-jagainst thee, and cast thy law
-jbehind their backs, and slew thy
-jprophets which testified against
-jthem to turn them to thee, and
-lthey wrought great provocations.
-J#27;Therefore thou deliveredst
-jthem into the hand of their@9
-jenemies, who vexed them: and
-jin the time of their trouble,
-jwhen they cried unto thee, thou
-jheardest _them_ from heaven;
-jand according to thy manifold
-jmercies thou gavest them
-jsaviours, who saved them out of
-lthe hand of their enemies.
-J#28;But after they had rest,
-jthey did evil again before thee:
-jtherefore leftest thou them in the
-jhand of their enemies, so that
-jthey had the dominion over them:
-jyet when they returned, and cried
-junto thee, thou heardest _them_
-jfrom heaven; and many times
-jdidst thou deliver them according
-lto thy mercies;
-J#29;And testifiedst against them,
-jthat thou mightest bring them
-jagain unto thy law: yet they dealt
-jproudly, and hearkened not unto
-jthy commandments, but sinned
-jagainst thy judgments, (which if
-ja man do, he shall live in them;)
-jand withdrew the shoulder, and
-jhardened their neck, and would
-lnot hear.
-J#30;Yet many years didst thou
-jforbear them, and testifiedst
-jagainst them by thy spirit in thy
-jprophets: yet would they not give
-jear: therefore gavest thou them
-jinto the hand of the people of the
-llands.J#31;Nevertheless for thy great
-jmercies’ sake thou didst not
-jutterly consume them, nor
-jforsake them; for thou _art_ a
-lgracious and merciful God.
-J#32;Now therefore, our God, the
-jgreat, the mighty, and the terrible
-jGod, who keepest covenant and
-jmercy, let not all the trouble
-jseem little before thee, that hath
-jcome upon us, on our kings, on
-jour princes, and on our priests,
-jand on our prophets, and on our
-jfathers, and on all thy people,
-jsince the time of the kings of
-lAssyria unto this day.
-J#33;Howbeit thou _art_ just in all
-jthat is brought upon us; for thou
-jhast done right, but we have done
-lwickedly:
-J#34;Neither have our kings,
-jour princes, our priests, nor
-jour fathers, kept thy law,
-jnor hearkened unto thy
-jcommandments and thy
-jtestimonies, wherewith thou
+J#9;And didst see the affliction of our fathers in Egypt,
+land heardest their cry by the Red sea;
+J#10;And shewedst signs and wonders upon Pharaoh,
+jand on all his servants, and on all the people of his
+jland: for thou knewest that they dealt proudly against
+lthem. So didst thou get thee a name, as _it is_ this day.
+J#11;And thou didst divide the sea before them, so that
+jthey went through the midst of the sea on the dry land;
+jand their persecutors thou threwest into the deeps, as
+la stone into the mighty waters.
+J#12;Moreover thou leddest them in the day by a cloudy
+jpillar; and in the night by a pillar of fire, to give them
+llight in the way wherein they should go.
+L#13;Thou camest down also upon mount Sinai,
+jand spakest with them from heaven, and gavest them
+jright judgments, and true laws, good statutes and
+lcommandments:@9
+J#14;And madest known unto them thy holy sabbath,
+jand commandedst them precepts, statutes, and laws,
+lby the hand of Moses thy servant:
+L#15;And gavest them bread from heaven for their
+jhunger, and broughtest forth water for them out of the
+jrock for their thirst, and promisedst them that they
+jshould go in to possess the land which thou hadst
+lsworn to give them.
+L#16;But they and our fathers dealt proudly,
+jand hardened their necks, and hearkened not to thy
+lcommandments,
+J#17;And refused to obey, neither were mindful of thy
+jwonders that thou didst among them; but hardened
+jtheir necks, and in their rebellion appointed a captain
+jto return to their bondage: but thou _art_ a God ready
+jto pardon, gracious and merciful, slow to anger, and of
+lgreat kindness, and forsookest them not.
+J#18;Yea, when they had made them a molten calf, and
+jsaid, This _is_ thy God that brought thee up out of Egypt,
+land had wrought great provocations;
+J#19;Yet thou in thy manifold mercies forsookest them
+jnot in the wilderness: the pillar of the cloud departed
+jnot from them by day, to lead them in the way; neither
+jthe pillar of fire by night, to shew them light, and the
+lway wherein they should go.@9
+J#20;Thou gavest also thy good spirit to instruct them,
+jand withheldest not thy manna from their mouth, and
+lgavest them water for their thirst.
+J#21;Yea, forty years didst thou sustain them in the
+jwilderness, _so that_ they lacked nothing; their clothes
+lwaxed not old, and their feet swelled not.
+J#22;Moreover thou gavest them kingdoms and nations,
+jand didst divide them into corners: so they possessed
+jthe land of Sihon, and the land of the king of Heshbon,
+land the land of Og king of Bashan.
+J#23;Their children also multipliedst thou as the stars
+lof heaven, and broughtest them into the
+jland, concerning which thou hadst promised to their
+lfathers, that they should go in to possess _it._
+J#24;So the children went in and possessed the land,
+jand thou subduedst before them the inhabitants of
+jthe land, the Canaanites, and gavest them into their
+jhands, with their kings, and the people of the land,
+lthat they might do with them as they would.
+L#25;And
+jthey took strong cities, and a fat land, and possessed
+jhouses full of all goods, wells digged, vineyards, and
+joliveyards, and fruit trees in abundance: so they did
+jeat, and were filled, and became fat, and delighted
+lthemselves in thy great goodness.
+J#26;Nevertheless they were disobedient, and rebelled
+jagainst thee, and cast thy law behind their backs, and@9
+jslew thy prophets which testified against them to turn
+lthem to thee, and they wrought great provocations.
+J#27;Therefore thou deliveredst them into the hand of
+jtheir enemies, who vexed them: and in the time of
+jtheir trouble, when they cried unto thee, thou heardest
+l_them_ from heaven; and according to thy manifold
+jmercies thou gavest them saviours, who saved them
+lout of the hand of their enemies.
+J#28;But after they had rest, they did evil again before
+jthee: therefore leftest thou them in the hand of their
+jenemies, so that they had the dominion over them:
+jyet when they returned, and cried unto thee, thou
+jheardest _them_ from heaven; and many times didst thou
+ldeliver them according to thy mercies;
+J#29;And testifiedst against them, that thou mightest
+lbring them again unto thy law: yet they dealt
+jproudly, and hearkened not unto thy commandments,
+jbut sinned against thy judgments, (which if a man do,
+jhe shall live in them;) and withdrew the shoulder, and
+lhardened their neck, and would not hear.
+L#30;Yet many years didst thou forbear them, and
+jtestifiedst against them by thy spirit in thy prophets:
+jyet would they not give ear: therefore gavest thou
+lthem into the hand of the people of the lands.
+J#31;Nevertheless for thy great mercies’ sake thou didst
+jnot utterly consume them, nor forsake them; for thou
+l_art_ a gracious and merciful God.@9
+J#32;Now therefore, our God, the great, the mighty, and
+jthe terrible God, who keepest covenant and mercy, let
+jnot all the trouble seem little before thee, that hath
+jcome upon us, on our kings, on our princes, and on our
+jpriests, and on our prophets, and on our fathers, and
+jon all thy people, since the time of the kings of Assyria
+lunto this day.
+J#33;Howbeit thou _art_ just in all that is brought upon us;
+lfor thou hast done right, but we have done wickedly:
+J#34;Neither have our kings, our princes, our priests,
+jnor our fathers, kept thy law, nor hearkened unto thy
+jcommandments and thy testimonies, wherewith thou
 ldidst testify against them.
-J#35;For they have not served thee
-jin their kingdom, and in thy great
-jgoodness that thou gavest them,
-jand in the large and fat land
-jwhich thou gavest before them,
-jneither turned they from their
-lwicked works.
-J#36;Behold, we _are_ servants this
-jday, and _for_ the land that thou@9–10
-jgavest unto our fathers to eat the
-jfruit thereof and the good thereof,
-lbehold, we _are_ servants in it:
-J#37;And it yieldeth much increase
-junto the kings whom thou hast
-jset over us because of our sins:
-jalso they have dominion over our
-jbodies, and over our cattle, at
-jtheir pleasure, and we _are_ in great
-ldistress.
-J#38;And because of all this we
-jmake a sure _covenant,_ and write
-j_it;_ and our princes, Levites, _and_
-lpriests, seal _unto it._
+J#35;For they have not served thee in their kingdom, and
+jin thy great goodness that thou gavest them, and in
+jthe large and fat land which thou gavest before them,
+lneither turned they from their wicked works.
+J#36;Behold, we _are_ servants this day, and _for_ the land
+jthat thou gavest unto our fathers to eat the fruit
+jthereof and the good thereof, behold, we _are_ servants
+lin it:
+J#37;And it yieldeth much increase unto the kings whom
+jthou hast set over us because of our sins: also they have
+jdominion over our bodies, and over our cattle, at their
+lpleasure, and we _are_ in great distress.@9–10
+J#38;And because of all this we make a sure _covenant,_
+jand write _it;_ and our princes, Levites, _and_ priests, seal
+l_unto it._
 CCHAPTER 10
-DN jow those that sealed _were,_
-EN jNehemiah, the Tirshatha,
-jthe son of Hachaliah, and
-lZidkijah,
+DN low those that sealed _were,_ Nehemiah, the
+EN lTirshatha, the son of Hachaliah, and Zidkijah,
 L#2;Seraiah, Azariah, Jeremiah,
 L#3;Pashur, Amariah, Malchijah,
 L#4;Hattush, Shebaniah, Malluch,
 L#5;Harim, Meremoth, Obadiah,
 L#6;Daniel, Ginnethon, Baruch,
 L#7;Meshullam, Abijah, Mijamin,
-J#8;Maaziah, Bilgai, Shemaiah:
-lthese _were_ the priests.
-J#9;And the Levites: both Jeshua
-jthe son of Azaniah, Binnui of the
-lsons of Henadad, Kadmiel;
-J#10;And their brethren,
-jShebaniah, Hodijah, Kelita,
+L#8;Maaziah, Bilgai, Shemaiah: these _were_ the priests.
+J#9;And the Levites: both Jeshua the son of Azaniah,
+lBinnui of the sons of Henadad, Kadmiel;
+L#10;And their brethren, Shebaniah, Hodijah, Kelita,
 lPelaiah, Hanan,
 L#11;Micha, Rehob, Hashabiah,
-L#12;Zaccur, Sherebiah, Shebaniah,L#13;Hodijah, Bani, Beninu.
-J#14;The chief of the people;
-jParosh, Pahath-moab, Elam,
-lZatthu, Bani,
+L#12;Zaccur, Sherebiah, Shebaniah,
+L#13;Hodijah, Bani, Beninu.
+L#14;The chief of the people; Parosh, Pahath-moab,
+lElam, Zatthu, Bani,
 L#15;Bunni, Azgad, Bebai,
 L#16;Adonijah, Bigvai, Adin,
 L#17;Ater, Hizkijah, Azzur,
-L#18;Hodijah, Hashum, Bezai,
+L#18;Hodijah, Hashum, Bezai,@10
 L#19;Hariph, Anathoth, Nebai,
 L#20;Magpiash, Meshullam, Hezir,
 L#21;Meshezabeel, Zadok, Jaddua,
 L#22;Pelatiah, Hanan, Anaiah,
 L#23;Hoshea, Hananiah, Hashub,
 L#24;Hallohesh, Pileha, Shobek,
-J#25;Rehum, Hashabnah,
-lMaaseiah,
+L#25;Rehum, Hashabnah, Maaseiah,
 L#26;And Ahijah, Hanan, Anan,
 L#27;Malluch, Harim, Baanah.
-J#28;¶ And the rest of the people,
-jthe priests, the Levites, the
-jporters, the singers, the
-jNethinims, and all they that had
-jseparated themselves from the
-jpeople of the lands unto the law
-jof God, their wives, their sons,
-jand their daughters, every one
-jhaving knowledge, and having
-lunderstanding;
-J#29;They clave to their brethren,
-jtheir nobles, and entered into a
-jcurse, and into an oath, to walk
-jin God’s law, which was given
-jby Moses the servant of God,
-jand to observe and do all the
-jcommandments of the LORD our
-jLord, and his judgments and his@10
-lstatutes;
-J#30;And that we would not give
-jour daughters unto the people of
-jthe land, nor take their daughters
-lfor our sons:
-J#31;And _if_ the people of the land
-jbring ware or any victuals on the
-jsabbath day to sell, _that_ we would
-jnot buy it of them on the sabbath,
-jor on the holy day: and _that_ we
-jwould leave the seventh year, and
-lthe exaction of every debt.
-J#32;Also we made ordinances for
-jus, to charge ourselves yearly
-jwith the third part of a shekel for
-jthe service of the house of our
-lGod;
-J#33;For the shewbread, and for the
-jcontinual meat offering, and for
-jthe continual burnt offering, of
-jthe sabbaths, of the new moons,
-jfor the set feasts, and for the holy
-j_things,_ and for the sin offerings to
-jmake an atonement for Israel, and
-j_for_ all the work of the house of our
-lGod.
-J#34;And we cast the lots among
-jthe priests, the Levites, and the
-jpeople, for the wood offering, to
-jbring _it_ into the house of our God,
-jafter the houses of our fathers, at
-jtimes appointed year by year, to
-jburn upon the altar of the LORD
-jour God, as _it is_ written in the law:
-J#35;And to bring the firstfruits of
-jour ground, and the firstfruits ofjall fruit of all trees, year by year,
-lunto the house of the LORD:
-J#36;Also the firstborn of our sons,
-jand of our cattle, as _it is_ written in
-jthe law, and the firstlings of our
-jherds and of our flocks, to bring
-jto the house of our God, unto the
-jpriests that minister in the house
-lof our God:
-J#37;And _that_ we should bring the
-jfirstfruits of our dough, and our
-jofferings, and the fruit of all
-jmanner of trees, of wine and
-jof oil, unto the priests, to the
-jchambers of the house of our God;
-jand the tithes of our ground unto
-jthe Levites, that the same Levites
-jmight have the tithes in all the
-lcities of our tillage.
-J#38;And the priest the son of Aaron
-jshall be with the Levites, when
-jthe Levites take tithes: and the
-jLevites shall bring up the tithe of
-jthe tithes unto the house of our
-jGod, to the chambers, into the
-ltreasure house.
-J#39;For the children of Israel and
-jthe children of Levi shall bring
-jthe offering of the corn, of the
-jnew wine, and the oil, unto the
-jchambers, where _are_ the vessels
-jof the sanctuary, and the priests
-jthat minister, and the porters,
-jand the singers: and we will not
-lforsake the house of our God.@11
+J#28;¶ And the rest of the people, the priests, the Levites,
+jthe porters, the singers, the Nethinims, and all they
+jthat had separated themselves from the people of the
+jlands unto the law of God, their wives, their sons,
+jand their daughters, every one having knowledge, and
+lhaving understanding;
+L#29;They clave to their brethren, their nobles, and
+jentered into a curse, and into an oath, to walk in God’s
+jlaw, which was given by Moses the servant of God, and
+jto observe and do all the commandments of the LORD
+lour Lord, and his judgments and his statutes;
+J#30;And that we would not give our daughters unto
+jthe people of the land, nor take their daughters for our
+lsons:
+J#31;And _if_ the people of the land bring ware or any
+jvictuals on the sabbath day to sell, _that_ we would not
+jbuy it of them on the sabbath, or on the holy day: and@10
+j_that_ we would leave the seventh year, and the exaction
+lof every debt.
+L#32;Also we made ordinances for us, to charge
+jourselves yearly with the third part of a shekel for the
+lservice of the house of our God;
+J#33;For the shewbread, and for the continual meat
+joffering, and for the continual burnt offering, of the
+jsabbaths, of the new moons, for the set feasts, and for
+jthe holy _things,_ and for the sin offerings to make an
+jatonement for Israel, and _for_ all the work of the house
+lof our God.
+J#34;And we cast the lots among the priests, the Levites,
+jand the people, for the wood offering, to bring _it_ into
+jthe house of our God, after the houses of our fathers, at
+jtimes appointed year by year, to burn upon the altar of
+lthe LORD our God, as _it is_ written in the law:
+J#35;And to bring the firstfruits of our ground, and the
+jfirstfruits of all fruit of all trees, year by year, unto the
+lhouse of the LORD:
+J#36;Also the firstborn of our sons, and of our cattle, as _it_
+j_is_ written in the law, and the firstlings of our herds and
+jof our flocks, to bring to the house of our God, unto the
+lpriests that minister in the house of our God:
+J#37;And _that_ we should bring the firstfruits of our
+jdough, and our offerings, and the fruit of all manner
+jof trees, of wine and of oil, unto the priests, to the
+jchambers of the house of our God; and the tithes of our@10–11
+jground unto the Levites, that the same Levites might
+lhave the tithes in all the cities of our tillage.
+J#38;And the priest the son of Aaron shall be with the
+jLevites, when the Levites take tithes: and the Levites
+jshall bring up the tithe of the tithes unto the house of
+lour God, to the chambers, into the treasure house.
+J#39;For the children of Israel and the children of Levi
+jshall bring the offering of the corn, of the new wine,
+jand the oil, unto the chambers, where _are_ the vessels
+jof the sanctuary, and the priests that minister, and the
+jporters, and the singers: and we will not forsake the
+lhouse of our God.
 CCHAPTER 11
-DA jnd the rulers of the people
-EA jdwelt at Jerusalem: the rest
-jof the people also cast lots, to
-jbring one of ten to dwell in
-jJerusalem the holy city, and nine
-lparts _to dwell_ in _other_ cities.
-J#2;And the people blessed all
-jthe men, that willingly offered
-lthemselves to dwell at Jerusalem.
-J#3;¶ Now these _are_ the chief of the
-jprovince that dwelt in Jerusalem:
-jbut in the cities of Judah dwelt
-jevery one in his possession in
-jtheir cities, _to wit,_ Israel, the
-jpriests, and the Levites, and the
-jNethinims, and the children of
-lSolomon’s servants.
-J#4;And at Jerusalem dwelt _certain_
-jof the children of Judah, and
-jof the children of Benjamin. Of
-jthe children of Judah; Athaiah
-jthe son of Uzziah, the son of
-jZechariah, the son of Amariah,
-jthe son of Shephatiah, the son
-jof Mahalaleel, of the children of
-lPerez;
-J#5;And Maaseiah the son of
-jBaruch, the son of Col-hozeh, the
-json of Hazaiah, the son of Adaiah,
-jthe son of Joiarib, the son of
-lZechariah, the son of Shiloni.
-J#6;All the sons of Perez that dwelt
-jat Jerusalem _were_ four hundred
-lthreescore and eight valiant men.J#7;And these _are_ the sons of
-jBenjamin; Sallu the son of
-jMeshullam, the son of Joed, the
-json of Pedaiah, the son of Kolaiah,
-jthe son of Maaseiah, the son of
-lIthiel, the son of Jesaiah.
-J#8;And after him Gabbai, Sallai,
-lnine hundred twenty and eight.
-J#9;And Joel the son of Zichri _was_
-jtheir overseer: and Judah the son
-jof Senuah _was_ second over the
-lcity.
-J#10;Of the priests: Jedaiah the son
-lof Joiarib, Jachin.
-J#11;Seraiah the son of Hilkiah, the
-json of Meshullam, the son of
-jZadok, the son of Meraioth, the
-json of Ahitub, _was_ the ruler of the
-lhouse of God.
-J#12;And their brethren that did
-jthe work of the house _were_ eight
-jhundred twenty and two: and
-jAdaiah the son of Jeroham, the
-json of Pelaliah, the son of Amzi,
-jthe son of Zechariah, the son of
-lPashur, the son of Malchiah,
-J#13;And his brethren, chief of the
-jfathers, two hundred forty and
-jtwo: and Amashai the son of
-jAzareel, the son of Ahasai, the
-json of Meshillemoth, the son of
-lImmer,
-J#14;And their brethren, mighty
-jmen of valour, an hundred twenty
-jand eight: and their overseer _was_
-jZabdiel, the son of _one of_ the great@11
-lmen.
-J#15;Also of the Levites: Shemaiah
-jthe son of Hashub, the son of
-jAzrikam, the son of Hashabiah,
-lthe son of Bunni;
-J#16;And Shabbethai and Jozabad,
-jof the chief of the Levites, _had_ the
-joversight of the outward business
-lof the house of God.
-J#17;And Mattaniah the son of
-jMicha, the son of Zabdi, the son
-jof Asaph, _was_ the principal to
-jbegin the thanksgiving in prayer:
-jand Bakbukiah the second among
-jhis brethren, and Abda the son of
-jShammua, the son of Galal, the
-lson of Jeduthun.
-J#18;All the Levites in the holy city
-j_were_ two hundred fourscore and
-lfour.
-J#19;Moreover the porters, Akkub,
-jTalmon, and their brethren that
-jkept the gates, _were_ an hundred
-lseventy and two.
-J#20;¶ And the residue of Israel, of
-jthe priests, _and_ the Levites, _were_
-jin all the cities of Judah, every one
-lin his inheritance.
-J#21;But the Nethinims dwelt in
-jOphel: and Ziha and Gispa _were_
-lover the Nethinims.
-J#22;The overseer also of the
-jLevites at Jerusalem _was_ Uzzi the
-json of Bani, the son of Hashabiah,
-jthe son of Mattaniah, the son of
-jMicha. Of the sons of Asaph, thejsingers _were_ over the business of
+DA jnd the rulers of the people dwelt at Jerusalem: the
+EA jrest of the people also cast lots, to bring one of ten
+jto dwell in Jerusalem the holy city, and nine parts _to_
+l_dwell_ in _other_ cities.
+J#2;And the people blessed all the men, that willingly
+loffered themselves to dwell at Jerusalem.
+J#3;¶ Now these _are_ the chief of the province that dwelt
+jin Jerusalem: but in the cities of Judah dwelt every
+jone in his possession in their cities, _to wit,_ Israel, the
+jpriests, and the Levites, and the Nethinims, and the
+lchildren of Solomon’s servants.
+J#4;And at Jerusalem dwelt _certain_ of the children of
+jJudah, and of the children of Benjamin. Of the children@11
+lof Judah; Athaiah the son of Uzziah, the son of
+jZechariah, the son of Amariah, the son of Shephatiah,
+lthe son of Mahalaleel, of the children of Perez;
+L#5;And Maaseiah the son of Baruch, the son of
+jCol-hozeh, the son of Hazaiah, the son of Adaiah, the
+lson of Joiarib, the son of Zechariah, the son of Shiloni.
+J#6;All the sons of Perez that dwelt at Jerusalem _were_
+lfour hundred threescore and eight valiant men.
+J#7;And these _are_ the sons of Benjamin; Sallu the son of
+jMeshullam, the son of Joed, the son of Pedaiah, the son
+jof Kolaiah, the son of Maaseiah, the son of Ithiel, the
+lson of Jesaiah.
+J#8;And after him Gabbai, Sallai, nine hundred twenty
+land eight.
+J#9;And Joel the son of Zichri _was_ their overseer: and
+lJudah the son of Senuah _was_ second over the city.
+L#10;Of the priests: Jedaiah the son of Joiarib, Jachin.
+J#11;Seraiah the son of Hilkiah, the son of Meshullam,
+jthe son of Zadok, the son of Meraioth, the son of
+lAhitub, _was_ the ruler of the house of God.
+J#12;And their brethren that did the work of the house
+j_were_ eight hundred twenty and two: and Adaiah the
+json of Jeroham, the son of Pelaliah, the son of Amzi,
+jthe son of Zechariah, the son of Pashur, the son of
+lMalchiah,@11
+J#13;And his brethren, chief of the fathers, two hundred
+jforty and two: and Amashai the son of Azareel, the son
+lof Ahasai, the son of Meshillemoth, the son of Immer,
+L#14;And their brethren, mighty men of valour,
+jan hundred twenty and eight: and their overseer _was_
+lZabdiel, the son of _one of_ the great men.
+J#15;Also of the Levites: Shemaiah the son of Hashub,
+jthe son of Azrikam, the son of Hashabiah, the son of
+lBunni;
+J#16;And Shabbethai and Jozabad, of the chief of the
+jLevites, _had_ the oversight of the outward business of
 lthe house of God.
-J#23;For _it was_ the king’s
-jcommandment concerning them,
-jthat a certain portion should be
-lfor the singers, due for every day.
-J#24;And Pethahiah the son of
-jMeshezabeel, of the children of
-jZerah the son of Judah, _was_ at
-jthe king’s hand in all matters
-lconcerning the people.
-J#25;And for the villages, with their
-jfields, _some_ of the children of
-jJudah dwelt at Kirjath-arba, and
-j_in_ the villages thereof, and at
-jDibon, and in the villages thereof,
-jand at Jekabzeel, and _in_ the
+J#17;And Mattaniah the son of Micha, the son of Zabdi,
+lthe son of Asaph, _was_ the principal to begin
+jthe thanksgiving in prayer: and Bakbukiah the second
+jamong his brethren, and Abda the son of Shammua,
+lthe son of Galal, the son of Jeduthun.
+J#18;All the Levites in the holy city _were_ two hundred
+lfourscore and four.
+J#19;Moreover the porters, Akkub, Talmon, and their
+jbrethren that kept the gates, _were_ an hundred seventy
+land two.
+J#20;¶ And the residue of Israel, of the priests, _and_ the
+jLevites, _were_ in all the cities of Judah, every one in his
+linheritance.
+J#21;But the Nethinims dwelt in Ophel: and Ziha and
+lGispa _were_ over the Nethinims.@11
+J#22;The overseer also of the Levites at Jerusalem _was_
+jUzzi the son of Bani, the son of Hashabiah, the son of
+jMattaniah, the son of Micha. Of the sons of Asaph, the
+lsingers _were_ over the business of the house of God.
+J#23;For _it was_ the king’s commandment concerning
+jthem, that a certain portion should be for the singers,
+ldue for every day.
+L#24;And Pethahiah the son of Meshezabeel, of the
+jchildren of Zerah the son of Judah, _was_ at the king’s
+lhand in all matters concerning the people.
+J#25;And for the villages, with their fields, _some_ of the
+jchildren of Judah dwelt at Kirjath-arba, and _in_ the
+jvillages thereof, and at Dibon, and in the villages
+lthereof, and at Jekabzeel, and _in_ the villages thereof,
+J#26;And at Jeshua, and at Moladah, and at Beth-phelet,
+J#27;And at Hazar-shual, and at Beer-sheba, and _in_ the
 lvillages thereof,
-J#26;And at Jeshua, and at
-lMoladah, and at Beth-phelet,
-J#27;And at Hazar-shual, and at
-jBeer-sheba, and _in_ the villages
+J#28;And at Ziklag, and at Mekonah, and in the villages
 lthereof,
-J#28;And at Ziklag, and at
-jMekonah, and in the villages
-lthereof,
-J#29;And at En-rimmon, and at
-lZareah, and at Jarmuth,
-J#30;Zanoah, Adullam, and _in_ their
-jvillages, at Lachish, and the fields
-jthereof, at Azekah, and _in_ the
-jvillages thereof. And they dwelt
-jfrom Beer-sheba unto the valley
-lof Hinnom.
-J#31;The children also of Benjamin
-jfrom Geba _dwelt_ at Michmash,@11–12
-jand Aija, and Bethel, and _in_ their
-lvillages,
-J#32;_And_ at Anathoth, Nob,
-lAnaniah,
+L#29;And at En-rimmon, and at Zareah, and at Jarmuth,
+J#30;Zanoah, Adullam, and _in_ their villages, at Lachish,
+jand the fields thereof, at Azekah, and _in_ the villages
+jthereof. And they dwelt from Beer-sheba unto the
+lvalley of Hinnom.
+J#31;The children also of Benjamin from Geba _dwelt_ at
+lMichmash, and Aija, and Bethel, and _in_ their villages,
+L#32;_And_ at Anathoth, Nob, Ananiah,@11–12
 L#33;Hazor, Ramah, Gittaim,
 L#34;Hadid, Zeboim, Neballat,
-J#35;Lod, and Ono, the valley of
-lcraftsmen.
-J#36;And of the Levites _were_
-jdivisions _in_ Judah, _and_ in
+L#35;Lod, and Ono, the valley of craftsmen.
+J#36;And of the Levites _were_ divisions _in_ Judah, _and_ in
 lBenjamin.
 CCHAPTER 12
-DN jow these _are_ the priests
-EN jand the Levites that went
-jup with Zerubbabel the son of
-jShealtiel, and Jeshua: Seraiah,
-lJeremiah, Ezra,
+DN jow these _are_ the priests and the Levites that went
+EN jup with Zerubbabel the son of Shealtiel, and
+lJeshua: Seraiah, Jeremiah, Ezra,
 L#2;Amariah, Malluch, Hattush,
-J#3;Shechaniah, Rehum,
-lMeremoth,
+L#3;Shechaniah, Rehum, Meremoth,
 L#4;Iddo, Ginnetho, Abijah,
 L#5;Miamin, Maadiah, Bilgah,
-J#6;Shemaiah, and Joiarib, Jedaiah,
-J#7;Sallu, Amok, Hilkiah, Jedaiah.
-jThese _were_ the chief of the priests
-jand of their brethren in the days
-lof Jeshua.
-J#8;Moreover the Levites: Jeshua,
-jBinnui, Kadmiel, Sherebiah,
-jJudah, _and_ Mattaniah, _which was_
-jover the thanksgiving, he and his
-lbrethren.
-J#9;Also Bakbukiah and Unni, their
-jbrethren, _were_ over against them
-lin the watches.J#10;¶ And Jeshua begat Joiakim,
-jJoiakim also begat Eliashib, and
-lEliashib begat Joiada,
-J#11;And Joiada begat Jonathan,
-land Jonathan begat Jaddua.
-J#12;And in the days of Joiakim
-jwere priests, the chief of the
-jfathers: of Seraiah, Meraiah; of
-lJeremiah, Hananiah;
-J#13;Of Ezra, Meshullam; of
-lAmariah, Jehohanan;
-J#14;Of Melicu, Jonathan; of
-lShebaniah, Joseph;
-J#15;Of Harim, Adna; of Meraioth,
-lHelkai;
-J#16;Of Iddo, Zechariah; of
-lGinnethon, Meshullam;
-J#17;Of Abijah, Zichri; of Miniamin,
-lof Moadiah, Piltai;
-J#18;Of Bilgah, Shammua; of
-lShemaiah, Jehonathan;
-J#19;And of Joiarib, Mattenai; of
-lJedaiah, Uzzi;
-J#20;Of Sallai, Kallai; of Amok,
-lEber;
-J#21;Of Hilkiah, Hashabiah; of
-lJedaiah, Nethaneel.
-J#22;¶ The Levites in the days of
-jEliashib, Joiada, and Johanan,
-jand Jaddua, _were_ recorded chief of
-jthe fathers: also the priests, to the
-lreign of Darius the Persian.
-J#23;The sons of Levi, the chief of
-jthe fathers, _were_ written in the
-jbook of the chronicles, even until
-jthe days of Johanan the son of@12
-lEliashib.
-J#24;And the chief of the Levites:
-jHashabiah, Sherebiah, and Jeshua
-jthe son of Kadmiel, with their
-jbrethren over against them,
-jto praise _and_ to give thanks,
-jaccording to the commandment
-jof David the man of God, ward
-lover against ward.
-J#25;Mattaniah, and Bakbukiah,
-jObadiah, Meshullam, Talmon,
-jAkkub, _were_ porters keeping the
-jward at the thresholds of the
-lgates.
-J#26;These _were_ in the days of
-jJoiakim the son of Jeshua, the
-json of Jozadak, and in the days
-jof Nehemiah the governor, and of
-lEzra the priest, the scribe.
-J#27;¶ And at the dedication of the
-jwall of Jerusalem they sought the
-jLevites out of all their places, to
-jbring them to Jerusalem, to keep
-jthe dedication with gladness,
-jboth with thanksgivings, and
-jwith singing, _with_ cymbals,
-lpsalteries, and with harps.
-J#28;And the sons of the singers
-jgathered themselves together,
-jboth out of the plain country
-jround about Jerusalem, and from
-lthe villages of Netophathi;
-J#29;Also from the house of Gilgal,
-jand out of the fields of Geba
-jand Azmaveth: for the singers
-jhad builded them villages roundlabout Jerusalem.
-J#30;And the priests and the Levites
-jpurified themselves, and purified
-jthe people, and the gates, and the
-lwall.
-J#31;Then I brought up the princes
-jof Judah upon the wall, and
-jappointed two great _companies of
-j_them that gave_ thanks, _whereof one_
-jwent on the right hand upon the
-lwall toward the dung gate:
-J#32;And after them went
-jHoshaiah, and half of the princes
-lof Judah,
-J#33;And Azariah, Ezra, and
-lMeshullam,
-J#34;Judah, and Benjamin, and
-lShemaiah, and Jeremiah,
-J#35;And _certain_ of the priests’ sons
-jwith trumpets; _namely,_ Zechariah
-jthe son of Jonathan, the son of
-jShemaiah, the son of Mattaniah,
-jthe son of Michaiah, the son of
-lZaccur, the son of Asaph:
-J#36;And his brethren, Shemaiah,
-jand Azarael, Milalai, Gilalai,
-jMaai, Nethaneel, and Judah,
-jHanani, with the musical
-jinstruments of David the man of
-jGod, and Ezra the scribe before
-lthem.
-J#37;And at the fountain gate,
-jwhich was over against them,
-jthey went up by the stairs of the
-jcity of David, at the going up
-jof the wall, above the house of@12–13
-jDavid, even unto the water gate
-leastward.
-J#38;And the other _company of
-j_them that gave_ thanks went over
-jagainst _them,_ and I after them,
-jand the half of the people upon
-jthe wall, from beyond the tower
-jof the furnaces even unto the
-lbroad wall;
-J#39;And from above the gate of
-jEphraim, and above the old gate,
-jand above the fish gate, and the
-jtower of Hananeel, and the tower
-jof Meah, even unto the sheep
-jgate: and they stood still in the
-lprison gate.
-J#40;So stood the two _companies of
-j_them that gave_ thanks in the house
-jof God, and I, and the half of the
-lrulers with me:
-J#41;And the priests; Eliakim,
-jMaaseiah, Miniamin, Michaiah,
-jElioenai, Zechariah, _and_
-lHananiah, with trumpets;
-J#42;And Maaseiah, and Shemaiah,
-jand Eleazar, and Uzzi, and
-jJehohanan, and Malchijah, and
-jElam, and Ezer. And the singers
-jsang loud, with Jezrahiah _their_
+L#6;Shemaiah, and Joiarib, Jedaiah,
+J#7;Sallu, Amok, Hilkiah, Jedaiah. These _were_ the chief
+jof the priests and of their brethren in the days of
+lJeshua.
+L#8;Moreover the Levites: Jeshua, Binnui, Kadmiel,
+jSherebiah, Judah, _and_ Mattaniah, _which was_ over the
+lthanksgiving, he and his brethren.
+J#9;Also Bakbukiah and Unni, their brethren, _were_ over
+lagainst them in the watches.
+J#10;¶ And Jeshua begat Joiakim, Joiakim also begat
+lEliashib, and Eliashib begat Joiada,
+J#11;And Joiada begat Jonathan, and Jonathan begat
+lJaddua.@12
+L#12;And in the days of Joiakim were priests, the
+jchief of the fathers: of Seraiah, Meraiah; of Jeremiah,
+lHananiah;
+L#13;Of Ezra, Meshullam; of Amariah, Jehohanan;
+L#14;Of Melicu, Jonathan; of Shebaniah, Joseph;
+L#15;Of Harim, Adna; of Meraioth, Helkai;
+L#16;Of Iddo, Zechariah; of Ginnethon, Meshullam;
+L#17;Of Abijah, Zichri; of Miniamin, of Moadiah, Piltai;
+L#18;Of Bilgah, Shammua; of Shemaiah, Jehonathan;
+L#19;And of Joiarib, Mattenai; of Jedaiah, Uzzi;
+L#20;Of Sallai, Kallai; of Amok, Eber;
+L#21;Of Hilkiah, Hashabiah; of Jedaiah, Nethaneel.
+L#22;¶ The Levites in the days of Eliashib, Joiada,
+jand Johanan, and Jaddua, _were_ recorded chief of the
+jfathers: also the priests, to the reign of Darius the
+lPersian.
+J#23;The sons of Levi, the chief of the fathers, _were_
+jwritten in the book of the chronicles, even until the
+ldays of Johanan the son of Eliashib.
+J#24;And the chief of the Levites: Hashabiah, Sherebiah,
+jand Jeshua the son of Kadmiel, with their brethren
+lover against them, to praise _and_ to give thanks,
+jaccording to the commandment of David the man of
+lGod, ward over against ward.
+J#25;Mattaniah, and Bakbukiah, Obadiah, Meshullam,
+jTalmon, Akkub, _were_ porters keeping the ward at the
+lthresholds of the gates.@12
+J#26;These _were_ in the days of Joiakim the son of Jeshua,
+jthe son of Jozadak, and in the days of Nehemiah the
+lgovernor, and of Ezra the priest, the scribe.
+J#27;¶ And at the dedication of the wall of Jerusalem
+jthey sought the Levites out of all their places, to
+jbring them to Jerusalem, to keep the dedication with
+jgladness, both with thanksgivings, and with singing,
+l_with_ cymbals, psalteries, and with harps.
+J#28;And the sons of the singers gathered themselves
+jtogether, both out of the plain country round about
+lJerusalem, and from the villages of Netophathi;
+J#29;Also from the house of Gilgal, and out of the fields
+jof Geba and Azmaveth: for the singers had builded
+lthem villages round about Jerusalem.
+L#30;And the priests and the Levites purified
+jthemselves, and purified the people, and the gates, and
+lthe wall.
+J#31;Then I brought up the princes of Judah upon the
+jwall, and appointed two great _companies of them that_
+j_gave_ thanks, _whereof one_ went on the right hand upon
+lthe wall toward the dung gate:
+J#32;And after them went Hoshaiah, and half of the
+lprinces of Judah,
+L#33;And Azariah, Ezra, and Meshullam,
+J#34;Judah, and Benjamin, and Shemaiah, and Jeremiah,
+J#35;And _certain_ of the priests’ sons with trumpets;
+j_namely,_ Zechariah the son of Jonathan, the son of@12
+jShemaiah, the son of Mattaniah, the son of Michaiah,
+lthe son of Zaccur, the son of Asaph:
+J#36;And his brethren, Shemaiah, and Azarael, Milalai,
+jGilalai, Maai, Nethaneel, and Judah, Hanani, with the
+jmusical instruments of David the man of God, and
+lEzra the scribe before them.
+J#37;And at the fountain gate, which was over against
+jthem, they went up by the stairs of the city of David,
+jat the going up of the wall, above the house of David,
+leven unto the water gate eastward.
+J#38;And the other _company of them that gave_ thanks
+jwent over against _them,_ and I after them, and the half
+jof the people upon the wall, from beyond the tower of
+lthe furnaces even unto the broad wall;
+J#39;And from above the gate of Ephraim, and above
+jthe old gate, and above the fish gate, and the tower of
+jHananeel, and the tower of Meah, even unto the sheep
+lgate: and they stood still in the prison gate.
+J#40;So stood the two _companies of them that gave_ thanks
+jin the house of God, and I, and the half of the rulers
+lwith me:
+L#41;And the priests; Eliakim, Maaseiah, Miniamin,
+jMichaiah, Elioenai, Zechariah, _and_ Hananiah, with
+ltrumpets;
+J#42;And Maaseiah, and Shemaiah, and Eleazar, and
+jUzzi, and Jehohanan, and Malchijah, and Elam, and@12
+jEzer. And the singers sang loud, with Jezrahiah _their_
 loverseer.
-J#43;Also that day they offered
-jgreat sacrifices, and rejoiced: for
-jGod had made them rejoice with
-jgreat joy: the wives also and the
-jchildren rejoiced: so that the joy
-jof Jerusalem was heard even afarloff.
-J#44;¶ And at that time were some
-jappointed over the chambers for
-jthe treasures, for the offerings, for
-jthe firstfruits, and for the tithes,
-jto gather into them out of the
-jfields of the cities the portions of
-jthe law for the priests and Levites:
-jfor Judah rejoiced for the priests
+J#43;Also that day they offered great sacrifices, and
+jrejoiced: for God had made them rejoice with great joy:
+jthe wives also and the children rejoiced: so that the joy
+lof Jerusalem was heard even afar off.
+J#44;¶ And at that time were some appointed over the
+jchambers for the treasures, for the offerings, for the
+jfirstfruits, and for the tithes, to gather into them out
+jof the fields of the cities the portions of the law for the
+jpriests and Levites: for Judah rejoiced for the priests
 land for the Levites that waited.
-J#45;And both the singers and
-jthe porters kept the ward of
-jtheir God, and the ward of
-jthe purification, according to the
-jcommandment of David, _and_ of
+J#45;And both the singers and the porters kept the
+jward of their God, and the ward of the purification,
+laccording to the commandment of David, _and_ of
 lSolomon his son.
-J#46;For in the days of David and
-jAsaph of old _there were_ chief of the
-jsingers, and songs of praise and
+J#46;For in the days of David and Asaph of old _there_
+j_were_ chief of the singers, and songs of praise and
 lthanksgiving unto God.
-J#47;And all Israel in the days
-jof Zerubbabel, and in the days
-jof Nehemiah, gave the portions
-jof the singers and the porters,
-jevery day his portion: and they
-jsanctified _holy things_ unto the
-jLevites; and the Levites sanctified
-l_them_ unto the children of Aaron.
+J#47;And all Israel in the days of Zerubbabel, and in the
+jdays of Nehemiah, gave the portions of the singers and
+jthe porters, every day his portion: and they sanctified
+j_holy things_ unto the Levites; and the Levites sanctified
+l_them_ unto the children of Aaron.@13
 CCHAPTER 13
-DO jn that day they read in
-EO jthe book of Moses in the
-jaudience of the people; and
-jtherein was found written, that
-jthe Ammonite and the Moabite
-jshould not come into the@13
-lcongregation of God for ever;
-J#2;Because they met not the
-jchildren of Israel with bread and
-jwith water, but hired Balaam
-jagainst them, that he should
-jcurse them: howbeit our God
-lturned the curse into a blessing.
-J#3;Now it came to pass, when
-jthey had heard the law, that
-jthey separated from Israel all the
-lmixed multitude.
-J#4;¶ And before this, Eliashib the
-jpriest, having the oversight of the
-jchamber of the house of our God,
-l_was_ allied unto Tobiah:
-J#5;And he had prepared for him
-ja great chamber, where aforetime
-jthey laid the meat offerings, the
-jfrankincense, and the vessels, and
-jthe tithes of the corn, the new
-jwine, and the oil, which was
-jcommanded _to be given_ to the
-jLevites, and the singers, and the
-jporters; and the offerings of the
-lpriests.
-J#6;But in all this _time_ was not I
-jat Jerusalem: for in the two and
-jthirtieth year of Artaxerxes king
-jof Babylon came I unto the king,
-jand after certain days obtained I
-lleave of the king:
-J#7;And I came to Jerusalem,
-jand understood of the evil
-jthat Eliashib did for Tobiah, in
-jpreparing him a chamber in the
-lcourts of the house of God.J#8;And it grieved me sore:
-jtherefore I cast forth all the
-jhousehold stuff of Tobiah out of
-lthe chamber.
-J#9;Then I commanded, and they
-jcleansed the chambers: and
-jthither brought I again the vessels
-jof the house of God, with the meat
-loffering and the frankincense.
-J#10;¶ And I perceived that the
-jportions of the Levites had not
-jbeen given _them:_ for the Levites
-jand the singers, that did the work,
-lwere fled every one to his field.
-J#11;Then contended I with the
-jrulers, and said, Why is the house
-jof God forsaken? And I gathered
-jthem together, and set them in
-ltheir place.
-J#12;Then brought all Judah the
-jtithe of the corn and the new wine
-land the oil unto the treasuries.
-J#13;And I made treasurers over the
-jtreasuries, Shelemiah the priest,
-jand Zadok the scribe, and of
-jthe Levites, Pedaiah: and next to
-jthem _was _ Hanan the son of
-jZaccur, the son of Mattaniah: for
-jthey were counted faithful, and
-jtheir office _was_ to distribute unto
-ltheir brethren.
-J#14;Remember me, O my God,
-jconcerning this, and wipe not out
-jmy good deeds that I have done
-jfor the house of my God, and for
-lthe offices thereof.@13
-J#15;¶ In those days saw I in Judah
-j_some_ treading winepresses on the
-jsabbath, and bringing in sheaves,
-jand lading asses; as also wine,
-jgrapes, and figs, and all _manner of_
-jburdens, which they brought into
-jJerusalem on the sabbath day:
-jand I testified _against them_ in the
+DO jn that day they read in the book of Moses in the
+EO jaudience of the people; and therein was found
+jwritten, that the Ammonite and the Moabite should
+lnot come into the congregation of God for ever;
+J#2;Because they met not the children of Israel with
+jbread and with water, but hired Balaam against them,
+jthat he should curse them: howbeit our God turned
+lthe curse into a blessing.
+J#3;Now it came to pass, when they had heard the
+jlaw, that they separated from Israel all the mixed
+lmultitude.
+J#4;¶ And before this, Eliashib the priest, having the
+joversight of the chamber of the house of our God, _was_
+lallied unto Tobiah:
+L#5;And he had prepared for him a
+jgreat chamber, where aforetime they laid the meat
+jofferings, the frankincense, and the vessels, and the
+jtithes of the corn, the new wine, and the oil, which was
+jcommanded _to be given_ to the Levites, and the singers,
+land the porters; and the offerings of the priests.
+J#6;But in all this _time_ was not I at Jerusalem: for in the
+jtwo and thirtieth year of Artaxerxes king of Babylon
+jcame I unto the king, and after certain days obtained I
+lleave of the king:@13
+J#7;And I came to Jerusalem, and understood of the
+jevil that Eliashib did for Tobiah, in preparing him a
+lchamber in the courts of the house of God.
+J#8;And it grieved me sore: therefore I cast forth all the
+lhousehold stuff of Tobiah out of the chamber.
+L#9;Then I commanded, and they cleansed the
+jchambers: and thither brought I again the vessels of
+jthe house of God, with the meat offering and the
+lfrankincense.
+J#10;¶ And I perceived that the portions of the Levites
+lhad not been given _them:_ for the Levites and the
+jsingers, that did the work, were fled every one to his
+lfield.
+J#11;Then contended I with the rulers, and said, Why
+jis the house of God forsaken? And I gathered them
+ltogether, and set them in their place.
+J#12;Then brought all Judah the tithe of the corn and the
+lnew wine and the oil unto the treasuries.
+L#13;And I made treasurers over the treasuries,
+jShelemiah the priest, and Zadok the scribe, and of the
+jLevites, Pedaiah: and next to them _was _ Hanan the son
+jof Zaccur, the son of Mattaniah: for they were counted
+jfaithful, and their office _was_ to distribute unto their
+lbrethren.
+J#14;Remember me, O my God, concerning this, and
+jwipe not out my good deeds that I have done for the
+lhouse of my God, and for the offices thereof.@13
+L#15;¶ In those days saw I in Judah _some_ treading
+jwinepresses on the sabbath, and bringing in sheaves,
+jand lading asses; as also wine, grapes, and figs, and all
+j_manner of_ burdens, which they brought into Jerusalem
+jon the sabbath day: and I testified _against them_ in the
 lday wherein they sold victuals.
-J#16;There dwelt men of Tyre also
-jtherein, which brought fish, and
-jall manner of ware, and sold on
-jthe sabbath unto the children of
-lJudah, and in Jerusalem.
-J#17;Then I contended with the
-jnobles of Judah, and said unto
-jthem, What evil thing _is_ this that
-jye do, and profane the sabbath
-lday?
-J#18;Did not your fathers thus, and
-jdid not our God bring all this evil
-jupon us, and upon this city? yet ye
-jbring more wrath upon Israel by
-lprofaning the sabbath.
-J#19;And it came to pass, that when
-jthe gates of Jerusalem began to
-jbe dark before the sabbath, I
-jcommanded that the gates should
-jbe shut, and charged that they
-jshould not be opened till after the
-jsabbath: and _some _ of my servants
-jset I at the gates, _that_ there should
-jno burden be brought in on the
+L#16;There dwelt men of Tyre also therein, which
+jbrought fish, and all manner of ware, and sold on the
+lsabbath unto the children of Judah, and in Jerusalem.
+J#17;Then I contended with the nobles of Judah, and
+jsaid unto them, What evil thing _is_ this that ye do, and
+lprofane the sabbath day?
+J#18;Did not your fathers thus, and did not our God
+jbring all this evil upon us, and upon this city? yet
+jye bring more wrath upon Israel by profaning the
+lsabbath.
+L#19;And it came to pass, that when
+jthe gates of Jerusalem began to be dark before the
+jsabbath, I commanded that the gates should be shut,
+jand charged that they should not be opened till after
+jthe sabbath: and _some _ of my servants set I at the
+jgates, _that_ there should no burden be brought in on the
 lsabbath day.
-J#20;So the merchants and sellers
-jof all kind of ware lodged withoutlJerusalem once or twice.
-J#21;Then I testified against them,
-jand said unto them, Why lodge ye
-jabout the wall? if ye do so again,
-jI will lay hands on you. From that
-jtime forth came they no _more_ on
-lthe sabbath.
-J#22;And I commanded
-jthe Levites that they should
-jcleanse themselves, and _that_
-jthey should come _and_ keep the
-jgates, to sanctify the sabbath
-jday. Remember me, O my God,
-j_concerning_ this also, and spare me
-jaccording to the greatness of thy
-lmercy.
-J#23;¶ In those days also saw I Jews
-j_that_ had married wives of Ashdod,
-lof Ammon, _and_ of Moab:
-J#24;And their children spake half
-jin the speech of Ashdod, and
-jcould not speak in the Jews’
-jlanguage, but according to the
-llanguage of each people.
-J#25;And I contended with them,
-jand cursed them, and smote
-jcertain of them, and plucked off
-jtheir hair, and made them swear
-jby God, _saying,_ Ye shall not give
-jyour daughters unto their sons,
-jnor take their daughters unto
-lyour sons, or for yourselves.
-J#26;Did not Solomon king of Israel
-jsin by these things? yet among
-jmany nations was there no king
-jlike him, who was beloved of his@13
-jGod, and God made him king over
-jall Israel: nevertheless even him
-jdid outlandish women cause to
-lsin.
-J#27;Shall we then hearken unto
-jyou to do all this great evil,
-jto transgress against our God in
-lmarrying strange wives?
-J#28;And _one_ of the sons of Joiada,
-jthe son of Eliashib the high priest,
-j_was_ son in law to Sanballat the
-jHoronite: therefore I chased him
-lfrom me.J#29;Remember them, O my God,
-jbecause they have defiled the
-jpriesthood, and the covenant of
-jthe priesthood, and of the Levites.
-J#30;Thus cleansed I them from
-jall strangers, and appointed the
-jwards of the priests and the
-lLevites, every one in his business;
-J#31;And for the wood offering,
-jat times appointed, and for the
-jfirstfruits. Remember me, O my
-lGod, for good.
+J#20;So the merchants and sellers of all kind of ware
+llodged without Jerusalem once or twice.
+J#21;Then I testified against them, and said unto them,
+jWhy lodge ye about the wall? if ye do so again, I will lay@13
+jhands on you. From that time forth came they no _more_
+lon the sabbath.
+J#22;And I commanded the Levites that they should
+jcleanse themselves, and _that_ they should come _and_
+jkeep the gates, to sanctify the sabbath day. Remember
+jme, O my God, _concerning_ this also, and spare me
+laccording to the greatness of thy mercy.
+J#23;¶ In those days also saw I Jews _that_ had married
+lwives of Ashdod, of Ammon, _and_ of Moab:
+J#24;And their children spake half in the speech of
+jAshdod, and could not speak in the Jews’ language, but
+laccording to the language of each people.
+J#25;And I contended with them, and cursed them, and
+jsmote certain of them, and plucked off their hair, and
+jmade them swear by God, _saying,_ Ye shall not give your
+jdaughters unto their sons, nor take their daughters
+lunto your sons, or for yourselves.
+J#26;Did not Solomon king of Israel sin by these things?
+jyet among many nations was there no king like him,
+jwho was beloved of his God, and God made him king
+jover all Israel: nevertheless even him did outlandish
+lwomen cause to sin.
+J#27;Shall we then hearken unto you to do all this great
+jevil, to transgress against our God in marrying strange
+lwives?@13
+J#28;And _one_ of the sons of Joiada, the son of Eliashib
+lthe high priest, _was_ son in law to Sanballat the
+lHoronite: therefore I chased him from me.
+L#29;Remember them, O my God, because they
+jhave defiled the priesthood, and the covenant of the
+lpriesthood, and of the Levites.
+L#30;Thus cleansed I them from all strangers, and
+jappointed the wards of the priests and the Levites,
+levery one in his business;
+J#31;And for the wood offering, at times appointed, and
+lfor the firstfruits. Remember me, O my God, for good.

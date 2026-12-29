@@ -1,57 +1,39 @@
 @1
 CCHAPTER 1
-DT jhe elder unto the
-ET jwellbeloved Gaius, whom I
-llove in the truth.
-J#2;¶ Beloved, I wish above all
-jthings that thou mayest prosper
-jand be in health, even as thy soul
-lprospereth.
-J#3;For I rejoiced greatly, when the
-jbrethren came and testified of the
-jtruth that is in thee, even as thou
+DT jhe elder unto the wellbeloved Gaius, whom I love
+ET lin the truth.
+J#2;¶ Beloved, I wish above all things that thou mayest
+lprosper and be in health, even as thy soul prospereth.
+J#3;For I rejoiced greatly, when the brethren came and
+jtestified of the truth that is in thee, even as thou
 lwalkest in the truth.
-J#4;I have no greater joy than to
-jhear that my children walk in
-ltruth.
-J#5;Beloved, thou doest faithfully
-jwhatsoever thou doest to the
-lbrethren, and to strangers;
-J#6;Which have borne witness of
-jthy charity before the church:
-jwhom if thou bring forward on
-jtheir journey after a godly sort,
-lthou shalt do well:
-J#7;Because that for his name’s
-jsake they went forth, taking
-lnothing of the Gentiles.J#8;We therefore ought to
-jreceive such, that we might be
-lfellowhelpers to the truth.
-J#9;¶ I wrote unto the church: but
-jDiotrephes, who loveth to have
-jthe preeminence among them,
-lreceiveth us not.
-J#10;Wherefore, if I come, I will
-jremember his deeds which he
-jdoeth, prating against us with
-jmalicious words: and not content
-jtherewith, neither doth he
-jhimself receive the brethren, and
-jforbiddeth them that would, and
-lcasteth _them_ out of the church.
-J#11;¶ Beloved, follow not that
-jwhich is evil, but that which is
-jgood. He that doeth good is of
-jGod: but he that doeth evil hath
-lnot seen God.
-J#12;Demetrius hath good report of
-jall _men,_ and of the truth itself: yea,
-jand we _also_ bear record; and ye
-lknow that our record is true.
-J#13;¶ I had many things to write,
-jbut I will not with ink and pen
-lwrite unto thee:@1
-J#14;But I trust I shall shortly see
-jthee, and we shall speak face to
-jface. Peace _be_ to thee. _Our_ friendsjsalute thee. Greet the friends by
-lname.
+J#4;I have no greater joy than to hear that my children
+lwalk in truth.
+L#5;Beloved, thou doest faithfully whatsoever thou
+ldoest to the brethren, and to strangers;
+J#6;Which have borne witness of thy charity before the
+jchurch: whom if thou bring forward on their journey
+lafter a godly sort, thou shalt do well:
+J#7;Because that for his name’s sake they went forth,
+ltaking nothing of the Gentiles.
+J#8;We therefore ought to receive such, that we might
+lbe fellowhelpers to the truth.@1
+J#9;¶ I wrote unto the church: but Diotrephes, who
+jloveth to have the preeminence among them, receiveth
+lus not.
+J#10;Wherefore, if I come, I will remember his deeds
+jwhich he doeth, prating against us with malicious
+jwords: and not content therewith, neither doth he
+jhimself receive the brethren, and forbiddeth them that
+lwould, and casteth _them_ out of the church.
+J#11;¶ Beloved, follow not that which is evil, but that
+jwhich is good. He that doeth good is of God: but he
+lthat doeth evil hath not seen God.
+J#12;Demetrius hath good report of all _men,_ and of the
+jtruth itself: yea, and we _also_ bear record; and ye know
+lthat our record is true.
+J#13;¶ I had many things to write, but I will not with ink
+land pen write unto thee:
+J#14;But I trust I shall shortly see thee, and we shall
+jspeak face to face. Peace _be_ to thee. _Our_ friends salute
+lthee. Greet the friends by name.

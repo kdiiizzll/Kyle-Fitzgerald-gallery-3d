@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Set the Bible</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,700;1,500&display=swap">
+</head>
+<body>
+<p>Breaks the words of the Bible into lines and pages again, for the sizes in js/pages.js. It reads the pages in bible/ and saves them there, so it needs a local server that can save files.</p>
+<button id="go">Set and save the Bible</button> <span id="note"></span>
+<script type="module">
+import { PAGE as P, FRONT, LOOSE, put, space, capWidth } from '../js/pages.js';
+const x = document.createElement('canvas').getContext('2d'); x.fontKerning = 'normal'; if ('textRendering' in x) x.textRendering = 'geometricPrecision';
+
+// ---------- From set lines back to running text ----------
+// A word is a list of [text, italic, red]; marks open and close within a line, so each word carries its own
+function words(s) { let it = false, red = false; return s.split(' ').map((w) => { const out = []; for (const b of w.split(/([_~])/)) if (b === '_') it = !it; else if (b === '~') red = !red; else if (b) out.push([b, it, red]); return out; }); }
+function join(list) { let it = false, red = false, s = ''; const to = (a, b) => { if (it !== a) { s += '_'; it = a; } if (red !== b) { s += '~'; red = b; } }; list.forEach((w, i) => { const next = w[0]; if (i && next && !(it && next[1] && red === next[2]) && (it !== next[1] || red !== next[2])) { if (it && !next[1]) to(false, red); if (red && !next[2]) to(it, false); } if (i) s += ' '; for (const [t, a, b] of w) { to(a, b); s += t; } }); to(false, false); return s; }
+export function read(text) { // the paragraphs of a book
+  const out = []; let last = null;
+  for (const l of text.replace(/\r/g, '').split(/[\f\v\n]/)) {
+    const k = l[0], s = l.slice(1); if (!k || k === '@') continue;
+    if (k === 'C' || k === 'B' || k === '-') { out.push({ k, s }); last = null; }
+    else if (k === 'H') { if (last && last.k === 'H') last.w.push(...words(s)); else out.push(last = { k, w: words(s) }); }
+    else if (k === 'D') out.push(last = { k: 'P', cap: s.slice(0, 2), w: words(s.slice(3)) });
+    else if (k === 'E') { if (s.length > 3) last.w.push(...words(s.slice(3))); }
+    else if (k === 'J' || k === 'L') out.push(last = { k: 'P', w: words(s) });
+    else last.w.push(...words(s));
+  }
+  return out;
+}
+
+// ---------- Lines: of all the ways to break a paragraph, the one with the most even gaps ----------
+const wide = new Map(); function width(w) { const k = JSON.stringify(w); let v = wide.get(k); if (v === undefined) { v = put(x, join([w]), {}, 0, 0, false); wide.set(k, v); } return v; }
+function lines(p) {
+  const s = space(x), n = p.w.length, W = p.w.map(width), sum = [0]; W.forEach((v, i) => { sum[i + 1] = sum[i] + v; });
+  const room = (l) => (p.k === 'H' ? P.col * 0.8 : p.cap ? (l < 2 ? P.col - capWidth(x, p.cap[0]) : P.col) : l ? P.col : P.col - P.indent), T = 0.84, memo = new Map();
+  const best = (i, l) => { // the cheapest way to set the words from i on, starting with line l
+    if (i === n) return { cost: p.cap && l < 2 ? 1e6 : 0, end: null }; const key = i * 3 + Math.min(l, 2); if (memo.has(key)) return memo.get(key); let b = { cost: Infinity };
+    for (let j = i + 1; j <= n; j++) { const w = sum[j] - sum[i], g = j - i - 1; if (j > i + 1 && w + g * s * T > room(l)) break; const gap = g ? (room(l) - w) / g / s : 9, rest = best(j, l + 1), c = rest.cost + (j === n || p.k === 'H' ? (j === n && j - i === 1 && n > 4 ? 0.6 : 0) : gap > LOOSE ? 6 + gap : (gap - 1) ** 2 * (gap < 1 ? 9 : 1)) + 0.02; if (c < b.cost) b = { cost: c, end: j, next: rest }; }
+    memo.set(key, b); return b;
+  };
+  for (let i = 0; i < n; i += 40) best(Math.max(0, n - i - 1), 2);
+  const out = []; let i = 0; for (let l = 0; i < n; l++) { const j = best(i, l).end, w = sum[j] - sum[i], g = j - i - 1, gap = g ? (room(l) - w) / g / s : 9, full = j === n ? gap < 1 : gap <= LOOSE, t = join(p.w.slice(i, j)), k = full ? 'j' : 'l'; out.push(p.k === 'H' ? 'H' + t : p.cap && l < 2 ? 'DE'[l] + p.cap + k + t : (l || p.cap ? k : k.toUpperCase()) + t); i = j; }
+  if (p.cap && out.length === 1) out.push('E' + p.cap + 'l'); return out;
+}
+
+// ---------- Pages ----------
+export function set(text) {
+  const items = read(text).map((p) => (p.w ? { k: p.k, l: lines(p) } : { k: p.k, l: [p.k + p.s] })), pages = [], ch = []; let page = null, left = 0, chapter = 0;
+  const fresh = () => { page = { l: [], a: chapter || 1, b: chapter || 1, any: false }; left = P.rows - (pages.length ? 0 : P.title); pages.push(page); }; fresh();
+  const need = (i) => { let r = 0; for (; i < items.length; i++) { const t = items[i]; r += t.k === 'C' ? 2 : t.k === 'P' ? Math.min(3, t.l.length) : t.l.length; if (t.k === 'P') break; } return r; };      // a heading stays with the first lines after it
+  items.forEach((t, i) => {
+    if (t.k !== 'P') {
+      const last = t.k === 'H' && !(items[i + 1]); if ((i === 0 || items[i - 1].k === 'P' || t.k === 'C') && left < (last ? t.l.length : need(i)) && page.l.length) fresh();
+      if (t.k === '-' && !page.l.length) return; if (t.k === 'C') { chapter++; ch.push(pages.length - 1); page.b = chapter; if (!page.l.length || page.l.every((l) => l[0] === 'B')) page.a = chapter; }
+      page.l.push(...t.l); left -= t.k === 'C' ? 2 : t.l.length; return;
+    }
+    let l = t.l, first = true; while (l.length) { let n = Math.min(left, l.length); if (n < l.length && l.length - n === 1) n--; if (n < l.length && first && n < 2) n = 0; if (n <= 0) { fresh(); if (P.rows > 3) { first = false; continue; } } page.l.push(...l.slice(0, n)); left -= n; l = l.slice(n); first = false; if (l.length) fresh(); }
+  });
+  return { ch, pages: pages.filter((p) => p.l.length).map((p) => '@' + (p.a === p.b ? p.a : p.a + '–' + p.b) + '\n' + p.l.join('\n')) };
+}
+export async function all(from = '../bible/', to = from, note = () => {}) {
+  await Promise.all(['500 40px "Crimson Pro"', 'italic 500 40px "Crimson Pro"', '700 40px "Crimson Pro"'].map((f) => document.fonts.load(f, 'Aa’¶—')));
+  const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' is missing'); return r; }, save = async (u, b) => { const r = await fetch(u, { method: 'PUT', body: b }); if (!r.ok) throw new Error(u + ' was not saved'); };
+  const old = await (await get(from + 'index.json')).json(), name = (i) => String(i + 1).padStart(2, '0') + '.txt', texts = await Promise.all(old.books.map(async (b, i) => (await get(from + name(i))).text())), made = []; let p = FRONT, nt = 0;
+  for (let i = 0; i < texts.length; i++) { const r = set(texts[i]), b = old.books[i]; if (i === 39) nt = p++; made.push({ text: r.pages.join('\f'), book: { name: b.name, title: b.title, p, n: r.pages.length, ch: r.ch } }); p += r.pages.length; note(b.name); await new Promise((ok) => setTimeout(ok)); }
+  const index = { books: made.map((m) => m.book), nt, pages: p + (p % 2 ? 1 : 2), was: [...old.books.map((b) => b.p), old.pages] };      // was: where the books began before, to find a visitor's place again
+  await Promise.all(made.map((m, i) => save(to + name(i), m.text))); await save(to + 'index.json', JSON.stringify(index)); return { index, made, texts };
+}
+Object.assign(window, { read, set, all, join });
+document.getElementById('go').onclick = () => all(undefined, undefined, (n) => { document.getElementById('note').textContent = n; }).then((r) => { document.getElementById('note').textContent = 'Saved ' + r.index.pages + ' pages.'; }, (e) => { document.getElementById('note').textContent = e.message; });
+</script>
+</body>
+</html>

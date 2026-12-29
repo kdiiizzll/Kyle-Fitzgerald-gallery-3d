@@ -1,286 +1,190 @@
 @1
 CCHAPTER 1
-DT jhe word of the LORD which
-ET jcame unto Zephaniah the
-json of Cushi, the son of Gedaliah,
-jthe son of Amariah, the son of
-jHizkiah, in the days of Josiah the
+DT jhe word of the LORD which came unto Zephaniah
+ET jthe son of Cushi, the son of Gedaliah, the son of
+jAmariah, the son of Hizkiah, in the days of Josiah the
 lson of Amon, king of Judah.
-J#2;I will utterly consume all _things_
-lfrom off the land, saith the LORD.
-J#3;I will consume man and beast;
-jI will consume the fowls of the
-jheaven, and the fishes of the sea,
-jand the stumblingblocks with the
-jwicked; and I will cut off man
-lfrom off the land, saith the LORD.
-J#4;I will also stretch out mine
-jhand upon Judah, and upon all
-jthe inhabitants of Jerusalem; and
-jI will cut off the remnant of Baal
-jfrom this place, _and_ the name of
+J#2;I will utterly consume all _things_ from off the land,
+lsaith the LORD.
+J#3;I will consume man and beast; I will consume the
+jfowls of the heaven, and the fishes of the sea, and the
+jstumblingblocks with the wicked; and I will cut off
+lman from off the land, saith the LORD.
+J#4;I will also stretch out mine hand upon Judah, and
+jupon all the inhabitants of Jerusalem; and I will cut off
+jthe remnant of Baal from this place, _and_ the name of
 lthe Chemarims with the priests;
-J#5;And them that worship
-jthe host of heaven upon the
-jhousetops; and them that
-jworship _and_ that swear by
-jthe LORD, and that swear by
-lMalcham;J#6;And them that are turned back
-jfrom the LORD; and _those_ that
-jhave not sought the LORD, nor
-lenquired for him.
-J#7;Hold thy peace at the presence
-jof the Lord GOD: for the day of the
-jLORD _is_ at hand: for the LORD hath
-jprepared a sacrifice, he hath bid
-lhis guests.
-J#8;And it shall come to pass in the
-jday of the LORD’S sacrifice, that I
-jwill punish the princes, and the
-jking’s children, and all such as are
-lclothed with strange apparel.
-J#9;In the same day also will I
-jpunish all those that leap on
-jthe threshold, which fill their
-jmasters’ houses with violence
-land deceit.
-J#10;And it shall come to pass in
-jthat day, saith the LORD, _that there
-j_shall be_ the noise of a cry from the
-jfish gate, and an howling from the
-jsecond, and a great crashing from
-lthe hills.
-J#11;Howl, ye inhabitants of
-jMaktesh, for all the merchant
-jpeople are cut down; all they that@1–2
-lbear silver are cut off.
-J#12;And it shall come to pass
-jat that time, _that_ I will search
-jJerusalem with candles, and
-jpunish the men that are settled
-jon their lees: that say in their
-jheart, The LORD will not do good,
-lneither will he do evil.
-J#13;Therefore their goods shall
-jbecome a booty, and their houses
-ja desolation: they shall also build
-jhouses, but not inhabit _them;_ and
-jthey shall plant vineyards, but not
-ldrink the wine thereof.
-J#14;The great day of the LORD
-j_is_ near, _it is_ near, and hasteth
-jgreatly, _even_ the voice of the day
-jof the LORD: the mighty man shall
-lcry there bitterly.
-J#15;That day _is_ a day of wrath, a
-jday of trouble and distress, a day
-jof wasteness and desolation, a
-jday of darkness and gloominess, a
-lday of clouds and thick darkness,
-J#16;A day of the trumpet and
-jalarm against the fenced cities,
-land against the high towers.
-J#17;And I will bring distress upon
-jmen, that they shall walk like
-jblind men, because they have
-jsinned against the LORD: and their
-jblood shall be poured out as dust,
+J#5;And them that worship the host of heaven upon the
+jhousetops; and them that worship _and_ that swear by
+lthe LORD, and that swear by Malcham;@1
+J#6;And them that are turned back from the LORD; and
+j_those_ that have not sought the LORD, nor enquired for
+lhim.
+J#7;Hold thy peace at the presence of the Lord GOD:
+jfor the day of the LORD _is_ at hand: for the LORD hath
+lprepared a sacrifice, he hath bid his guests.
+J#8;And it shall come to pass in the day of the LORD’S
+jsacrifice, that I will punish the princes, and the king’s
+jchildren, and all such as are clothed with strange
+lapparel.
+J#9;In the same day also will I punish all those that leap
+jon the threshold, which fill their masters’ houses with
+lviolence and deceit.
+J#10;And it shall come to pass in that day, saith the LORD,
+j_that there shall be_ the noise of a cry from the fish gate,
+jand an howling from the second, and a great crashing
+lfrom the hills.
+L#11;Howl, ye inhabitants of Maktesh, for all the
+jmerchant people are cut down; all they that bear silver
+lare cut off.
+J#12;And it shall come to pass at that time, _that_ I will
+jsearch Jerusalem with candles, and punish the men
+jthat are settled on their lees: that say in their heart,
+lThe LORD will not do good, neither will he do evil.
+J#13;Therefore their goods shall become a booty, and
+jtheir houses a desolation: they shall also build houses,@1–2
+jbut not inhabit _them;_ and they shall plant vineyards,
+lbut not drink the wine thereof.
+J#14;The great day of the LORD _is_ near, _it is_ near, and
+jhasteth greatly, _even_ the voice of the day of the LORD:
+lthe mighty man shall cry there bitterly.
+J#15;That day _is_ a day of wrath, a day of trouble and
+jdistress, a day of wasteness and desolation, a day of
+jdarkness and gloominess, a day of clouds and thick
+ldarkness,
+J#16;A day of the trumpet and alarm against the fenced
+lcities, and against the high towers.
+J#17;And I will bring distress upon men, that they shall
+jwalk like blind men, because they have sinned against
+jthe LORD: and their blood shall be poured out as dust,
 land their flesh as the dung.
-J#18;Neither their silver nor their
-jgold shall be able to deliver them
-jin the day of the LORD’S wrath; butjthe whole land shall be devoured
-jby the fire of his jealousy: for
-jhe shall make even a speedy
-jriddance of all them that dwell in
-lthe land.
+J#18;Neither their silver nor their gold shall be able to
+jdeliver them in the day of the LORD’S wrath; but the
+jwhole land shall be devoured by the fire of his jealousy:
+jfor he shall make even a speedy riddance of all them
+lthat dwell in the land.
 CCHAPTER 2
-DG jather yourselves together,
-EG jyea, gather together, O
-lnation not desired;
-J#2;Before the decree bring forth,
-j_before_ the day pass as the chaff,
-jbefore the fierce anger of the LORD
-jcome upon you, before the day of
-lthe LORD’S anger come upon you.
-J#3;Seek ye the LORD, all ye meek
-jof the earth, which have wrought
-jhis judgment; seek righteousness,
-jseek meekness: it may be ye shall
-jbe hid in the day of the LORD’S
-langer.
-J#4;¶ For Gaza shall be forsaken,
-jand Ashkelon a desolation: they
-jshall drive out Ashdod at the
-jnoonday, and Ekron shall be
-lrooted up.
-J#5;Woe unto the inhabitants of
-jthe sea coast, the nation of the
-jCherethites! the word of the LORD
-j_is_ against you; O Canaan, the
-jland of the Philistines, I will even
-jdestroy thee, that there shall be
-lno inhabitant.
-J#6;And the sea coast shall be
-jdwellings _and_ cottages for
-lshepherds, and folds for flocks.@2–3
-J#7;And the coast shall be for the
-jremnant of the house of Judah;
-jthey shall feed thereupon: in the
-jhouses of Ashkelon shall they lie
-jdown in the evening: for the LORD
-jtheir God shall visit them, and
-lturn away their captivity.
-J#8;¶ I have heard the reproach of
-jMoab, and the revilings of the
-jchildren of Ammon, whereby they
-jhave reproached my people, and
-jmagnified _themselves_ against their
-lborder.
-J#9;Therefore _as_ I live, saith the
-jLORD of hosts, the God of Israel,
-jSurely Moab shall be as Sodom,
-jand the children of Ammon as
-jGomorrah, _even_ the breeding
-jof nettles, and saltpits, and a
-jperpetual desolation: the residue
-jof my people shall spoil them, and
-jthe remnant of my people shall
-lpossess them.
-J#10;This shall they have for
-jtheir pride, because they have
-jreproached and magnified
-j_themselves_ against the people of
-lthe LORD of hosts.
-J#11;The LORD _will be_ terrible unto
-jthem: for he will famish all the
-jgods of the earth; and _men_ shall
-jworship him, every one from his
-jplace, _even_ all the isles of the
+DG jather yourselves together, yea, gather together, O
+EG lnation not desired;
+J#2;Before the decree bring forth, _before_ the day pass
+jas the chaff, before the fierce anger of the LORD come@2
+jupon you, before the day of the LORD’S anger come
+lupon you.
+J#3;Seek ye the LORD, all ye meek of the earth, which
+jhave wrought his judgment; seek righteousness, seek
+jmeekness: it may be ye shall be hid in the day of the
+lLORD’S anger.
+L#4;¶ For Gaza shall be forsaken, and
+jAshkelon a desolation: they shall drive out Ashdod at
+lthe noonday, and Ekron shall be rooted up.
+L#5;Woe
+junto the inhabitants of the sea coast, the nation of the
+jCherethites! the word of the LORD _is_ against you; O
+jCanaan, the land of the Philistines, I will even destroy
+lthee, that there shall be no inhabitant.
+J#6;And the sea coast shall be dwellings _and_ cottages for
+lshepherds, and folds for flocks.
+J#7;And the coast shall be for the remnant of the house
+jof Judah; they shall feed thereupon: in the houses of
+jAshkelon shall they lie down in the evening: for the
+jLORD their God shall visit them, and turn away their
+lcaptivity.
+L#8;¶ I have heard the reproach of Moab, and
+jthe revilings of the children of Ammon, whereby they
+jhave reproached my people, and magnified _themselves_
+lagainst their border.
+J#9;Therefore _as_ I live, saith the LORD of hosts, the God
+jof Israel, Surely Moab shall be as Sodom, and the@2
+jchildren of Ammon as Gomorrah, _even_ the breeding of
+jnettles, and saltpits, and a perpetual desolation: the
+jresidue of my people shall spoil them, and the remnant
+lof my people shall possess them.
+J#10;This shall they have for their pride, because they
+jhave reproached and magnified _themselves_ against the
+lpeople of the LORD of hosts.
+J#11;The LORD _will be_ terrible unto them: for he will
+jfamish all the gods of the earth; and _men_ shall worship
+jhim, every one from his place, _even_ all the isles of the
 lheathen.
-J#12;¶ Ye Ethiopians also, ye _shall be_
-lslain by my sword.J#13;And he will stretch out his
-jhand against the north, and
-jdestroy Assyria; and will make
-jNineveh a desolation, _and_ dry like
-la wilderness.
-J#14;And flocks shall lie down in
-jthe midst of her, all the beasts of
-jthe nations: both the cormorant
-jand the bittern shall lodge in the
-jupper lintels of it; _their_ voice shall
-jsing in the windows; desolation
-j_shall be_ in the thresholds: for he
-lshall uncover the cedar work.
-J#15;This _is_ the rejoicing city that
-jdwelt carelessly, that said in her
-jheart, I _am,_ and _there is_ none
-jbeside me: how is she become a
-jdesolation, a place for beasts to lie
-jdown in! every one that passeth
-jby her shall hiss, _and_ wag his
-lhand.
+L#12;¶ Ye Ethiopians also, ye _shall be_ slain by my sword.
+L#13;And he will stretch out his hand against the
+jnorth, and destroy Assyria; and will make Nineveh a
+ldesolation, _and_ dry like a wilderness.
+J#14;And flocks shall lie down in the midst of her, all
+jthe beasts of the nations: both the cormorant and the
+jbittern shall lodge in the upper lintels of it; _their_ voice
+jshall sing in the windows; desolation _shall be_ in the
+lthresholds: for he shall uncover the cedar work.
+J#15;This _is_ the rejoicing city that dwelt carelessly, that
+jsaid in her heart, I _am,_ and _there is_ none beside me:
+jhow is she become a desolation, a place for beasts to lie
+jdown in! every one that passeth by her shall hiss, _and_
+lwag his hand.@3
 CCHAPTER 3
-DW joe to her that is filthy and
-EW jpolluted, to the oppressing
-lcity!
-J#2;She obeyed not the voice;
-jshe received not correction; she
-jtrusted not in the LORD; she drew
-lnot near to her God.
-J#3;Her princes within her _are_
-jroaring lions; her judges _are_
-jevening wolves; they gnaw not
-lthe bones till the morrow.
-J#4;Her prophets _are_ light _and_
-jtreacherous persons: her priests@3
-jhave polluted the sanctuary, they
-lhave done violence to the law.
-J#5;The just LORD _is_ in the midst
-jthereof; he will not do iniquity:
-jevery morning doth he bring
-jhis judgment to light, he faileth
-jnot; but the unjust knoweth no
-lshame.
-J#6;I have cut off the nations: their
-jtowers are desolate; I made their
-jstreets waste, that none passeth
-jby: their cities are destroyed, so
-jthat there is no man, that there is
-lnone inhabitant.
-J#7;I said, Surely thou wilt fear me,
-jthou wilt receive instruction; so
-jtheir dwelling should not be cut
-joff, howsoever I punished them:
-jbut they rose early, _and_ corrupted
-lall their doings.
-J#8;¶ Therefore wait ye upon me,
-jsaith the LORD, until the day that
-jI rise up to the prey: for my
-jdetermination _is_ to gather the
-jnations, that I may assemble the
-jkingdoms, to pour upon them
-jmine indignation, _even_ all my
-jfierce anger: for all the earth shall
-jbe devoured with the fire of my
-ljealousy.
-J#9;For then will I turn to the
-jpeople a pure language, that they
-jmay all call upon the name of
-jthe LORD, to serve him with one
-lconsent.J#10;From beyond the rivers of
-jEthiopia my suppliants, _even_ the
-jdaughter of my dispersed, shall
-lbring mine offering.
-J#11;In that day shalt thou not
-jbe ashamed for all thy doings,
-jwherein thou hast transgressed
-jagainst me: for then I will take
-jaway out of the midst of thee
-jthem that rejoice in thy pride, and
-jthou shalt no more be haughty
+DW joe to her that is filthy and polluted, to the
+EW loppressing city!
+L#2;She obeyed not the voice; she received not
+jcorrection; she trusted not in the LORD; she drew not
+lnear to her God.
+J#3;Her princes within her _are_ roaring lions; her judges
+j_are_ evening wolves; they gnaw not the bones till the
+lmorrow.
+J#4;Her prophets _are_ light _and_ treacherous persons: her
+jpriests have polluted the sanctuary, they have done
+lviolence to the law.
+J#5;The just LORD _is_ in the midst thereof; he will not do
+jiniquity: every morning doth he bring his judgment to
+jlight, he faileth not; but the unjust knoweth no shame.
+J#6;I have cut off the nations: their towers are desolate;
+jI made their streets waste, that none passeth by: their
+jcities are destroyed, so that there is no man, that there
+lis none inhabitant.
+J#7;I said, Surely thou wilt fear me, thou wilt receive
+jinstruction; so their dwelling should not be cut off,
+jhowsoever I punished them: but they rose early, _and_
+lcorrupted all their doings.
+J#8;¶ Therefore wait ye upon me, saith the LORD, until
+jthe day that I rise up to the prey: for my determination
+j_is_ to gather the nations, that I may assemble the@3
+jkingdoms, to pour upon them mine indignation, _even_
+jall my fierce anger: for all the earth shall be devoured
+lwith the fire of my jealousy.
+J#9;For then will I turn to the people a pure language,
+jthat they may all call upon the name of the LORD, to
+lserve him with one consent.
+J#10;From beyond the rivers of Ethiopia my suppliants,
+j_even_ the daughter of my dispersed, shall bring mine
+loffering.
+J#11;In that day shalt thou not be ashamed for all thy
+jdoings, wherein thou hast transgressed against me: for
+jthen I will take away out of the midst of thee them that
+jrejoice in thy pride, and thou shalt no more be haughty
 lbecause of my holy mountain.
-J#12;I will also leave in the midst of
-jthee an afflicted and poor people,
-jand they shall trust in the name of
-lthe LORD.
-J#13;The remnant of Israel shall not
-jdo iniquity, nor speak lies; neither
-jshall a deceitful tongue be found
-jin their mouth: for they shall
-jfeed and lie down, and none shall
-lmake _them_ afraid.
-J#14;¶ Sing, O daughter of Zion;
-jshout, O Israel; be glad and rejoice
-jwith all the heart, O daughter of
-lJerusalem.
-J#15;The LORD hath taken away thy
-jjudgments, he hath cast out thine
-jenemy: the king of Israel, _even_ the
-jLORD, _is_ in the midst of thee: thou
-lshalt not see evil any more.
-J#16;In that day it shall be said to
-jJerusalem, Fear thou not: _and to_
-jZion, Let not thine hands be slack.
-J#17;The LORD thy God in the midst
-jof thee _is_ mighty; he will save, he@3
-jwill rejoice over thee with joy; he
-jwill rest in his love, he will joy
-lover thee with singing.
-J#18;I will gather _them that are_
-jsorrowful for the solemn
-jassembly, _who_ are of thee, _to
-j_whom_ the reproach of it _was_ a
-lburden.
-J#19;Behold, at that time I will undo
-jall that afflict thee: and I will save
-jher that halteth, and gather herjthat was driven out; and I will
-jget them praise and fame in every
-jland where they have been put to
-lshame.
-J#20;At that time will I bring you
-j_again,_ even in the time that I
-jgather you: for I will make you
-ja name and a praise among all
-jpeople of the earth, when I turn
-jback your captivity before your
-leyes, saith the LORD.
+J#12;I will also leave in the midst of thee an afflicted and
+jpoor people, and they shall trust in the name of the
+lLORD.
+J#13;The remnant of Israel shall not do iniquity, nor
+jspeak lies; neither shall a deceitful tongue be found in
+jtheir mouth: for they shall feed and lie down, and none
+lshall make _them_ afraid.
+J#14;¶ Sing, O daughter of Zion; shout, O Israel; be glad
+jand rejoice with all the heart, O daughter of Jerusalem.
+J#15;The LORD hath taken away thy judgments, he hath
+jcast out thine enemy: the king of Israel, _even_ the LORD,
+j_is_ in the midst of thee: thou shalt not see evil any more.@3
+J#16;In that day it shall be said to Jerusalem, Fear thou
+lnot: _and to_ Zion, Let not thine hands be slack.
+J#17;The LORD thy God in the midst of thee _is_ mighty; he
+jwill save, he will rejoice over thee with joy; he will rest
+lin his love, he will joy over thee with singing.
+J#18;I will gather _them that are_ sorrowful for the solemn
+jassembly, _who_ are of thee, _to whom_ the reproach of it
+l_was_ a burden.
+J#19;Behold, at that time I will undo all that afflict thee:
+jand I will save her that halteth, and gather her that
+jwas driven out; and I will get them praise and fame in
+levery land where they have been put to shame.
+J#20;At that time will I bring you _again,_ even in the time
+jthat I gather you: for I will make you a name and a
+jpraise among all people of the earth, when I turn back
+lyour captivity before your eyes, saith the LORD.
