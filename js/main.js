@@ -48,11 +48,14 @@ function turnBy(a) {
 const RIM = 2.55; let around = 0;
 function roundPool(x, z, dx, dz) {
   if (!fountain || !fountain.here) return false; const X = x - POOL.x, Z = z - POOL.z, far = Math.hypot(X, Z), len = Math.hypot(dx, dz); if (far > RIM + 0.5) around = 0;
-  if (len < 1e-6 || far < 1.8 || dx * X + dz * Z >= 0 || Math.hypot(X + dx, Z + dz) >= RIM) return false;
+  if (len < 1e-6 || dx * X + dz * Z >= 0 || Math.hypot(X + dx, Z + dz) >= RIM) return false;
   const along = (X * dz - Z * dx) / far; if (!around || Math.abs(along) > len * 0.25) around = along < 0 ? -1 : 1;
   const a = Math.atan2(Z, X) + around * Math.max(Math.abs(along), len * 0.65) / RIM, r = far < RIM ? Math.min(RIM, far + len) : Math.max(RIM, far - len), nx = POOL.x + Math.cos(a) * r, nz = POOL.z + Math.sin(a) * r;
-  if (!walkable(nx, nz)) return false; placeHead(nx, nz); return true;
+  if (r < RIM || walkable(nx, nz)) placeHead(nx, nz); return true;      // whatever happens, never through it
 }
+// One may lean over the edge to look into the water; whoever really steps further is held there, and the hall moves along with them
+const LEAN = 2.15;
+function keepOut() { if (!fountain || !fountain.here) return; readHead(); const X = head.x - POOL.x, Z = head.z - POOL.z, far = Math.hypot(X, Z); if (far >= LEAN) return; const k = far > 0.01 ? LEAN / far : 0; placeHead(POOL.x + X * k, POOL.z + (k ? Z * k : LEAN)); }
 function step(dx, dz) {
   // Walk, sliding along walls and easels instead of stopping dead.
   readHead(); const x = head.x, z = head.z;
@@ -124,11 +127,21 @@ function clearPath(x0, z0, x1, z1) {
   for (let i = 1; i < n; i++) if (!inside(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n)) return false;
   return true;
 }
+// How far along a look or a beam the fountain is: its pool, its bowl and the figure, each as wide and as high as here
+function toPool(o, d) {
+  let best = Infinity; if (!fountain || !fountain.here) return best; const X = o.x - POOL.x, Z = o.z - POOL.z, a = d.x * d.x + d.z * d.z, b = X * d.x + Z * d.z;
+  for (const [r, h] of [[2.2, 0.53], [1.03, 1.53], [0.42, 3.6]]) {
+    const q = b * b - a * (X * X + Z * Z - r * r), t = q > 0 && a > 1e-9 ? (-b - Math.sqrt(q)) / a : -1, y = o.y + d.y * t; if (t > 0 && y > 0 && y < h) best = Math.min(best, t);
+    const s = d.y < 0 ? (h - o.y) / d.y : -1; if (s > 0 && Math.hypot(X + d.x * s, Z + d.z * s) < r) best = Math.min(best, s);
+  }
+  return best;
+}
 function aim(o, d) {
   ray.set(o, d); ray.far = 45;
   if (bible.state === 'held') { const p = ray.intersectObject(bible.pageHit, false)[0]; if (p && bible.open > 0.9) { const q = bible.uvOf(bible.book.worldToLocal(p.point.clone())); if (bible.on(q)) return { kind: 'page', point: p.point, q }; } }
   const all = ray.intersectObjects([...world.arts, ...world.doors, ...world.seats, ...labels.hits, ...gram.hits, ...(cat && cat.here ? [cat.hit] : []), ...(bible.state === 'stand' ? bible.hits : [])], false); let hit = all[0]; if (hit && hit.object.userData.console) hit = all.find((h) => h.object.userData.record) || hit;
   const t = d.y < -0.02 ? -o.y / d.y : Infinity;
+  const pool = toPool(o, d); if (pool < t && (!hit || pool < hit.distance)) return { kind: 'blocked', solid: true, point: V(o.x + d.x * pool, o.y + d.y * pool, o.z + d.z * pool) };
   if (hit && hit.object.userData.seat) return { kind: 'seat', point: hit.point, bench: hit.object.userData.seat };
   if (hit && hit.object.userData.cat) return { kind: 'cat', point: hit.point };
   if (hit && hit.object.userData.label) return { kind: 'label', point: hit.point, label: hit.object.userData.label };
@@ -160,7 +173,7 @@ function choose(h, glide) {
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.26, 40), new THREE.MeshBasicMaterial({ color: 0xf0cf86, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthTest: false }));
 marker.renderOrder = 5; marker.visible = false; scene.add(marker);
 function showMarker(h) {
-  marker.visible = !!h && h.kind !== 'record' && h.kind !== 'page' && h.kind !== 'palm';
+  marker.visible = !!h && h.kind !== 'record' && h.kind !== 'page' && h.kind !== 'palm' && !h.solid;
   if (!marker.visible) return;
   marker.position.copy(h.point); marker.material.color.set(h.kind === 'blocked' ? 0xa3382a : 0xf0cf86);
   if (h.kind === 'floor' || h.kind === 'blocked') { marker.rotation.set(-Math.PI / 2, 0, 0); marker.scale.setScalar(1); }
@@ -362,6 +375,7 @@ function headsetFrame(dt) {
   const moving = mx || mz;
   if (moving && seat) { if (!blink) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), p = world.nearest(seat.x + (mx * c + mz * s) * 0.9, seat.z + (mz * c - mx * s) * 0.9); jump(p.x, p.z); } }
   else if (moving) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), k = WALK * dt; step((mx * c + mz * s) * k, (mz * c - mx * s) * k); }
+  keepOut();
   if (moving) { walked += dt; throughDoor(); }
   const edge = veil.material.uniforms.uEdge; edge.value += ((moving ? 0.8 : 0) - edge.value) * Math.min(1, dt * 7);
   const live = wands.filter((w) => w.src);
@@ -386,7 +400,15 @@ addEventListener('keydown', (e) => { if (!isOpen() || e.ctrlKey || e.metaKey) re
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 const aimScreen = (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); return aim(ray.ray.origin.clone(), ray.ray.direction.clone()); };
-function glide(x, z, face, look = 0, bench) { readHead(); standUp(); marker.visible = false; const turn = face === undefined ? 0 : Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)); glideTo = { bench, x0: head.x, z0: head.z, x, z, y0: yaw, turn, p0: pitch, p1: face === undefined ? pitch : look, t: 0, len: Math.max(0.7, Math.hypot(x - head.x, z - head.z) / 5) }; }
+// The way from one place to another: straight, or round the fountain when that stands between. Gives its length, and the place reached after a share of it.
+function wayTo(x0, z0, x1, z1) {
+  const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), straight = { long: L, at: (s) => [x0 + dx * s, z0 + dz * s] }; if (!fountain || !fountain.here || L < 0.01) return straight;
+  const X0 = x0 - POOL.x, Z0 = z0 - POOL.z, X1 = x1 - POOL.x, Z1 = z1 - POOL.z, k = clamp(-(X0 * dx + Z0 * dz) / (L * L), 0, 1), d0 = Math.hypot(X0, Z0), d1 = Math.hypot(X1, Z1), r = Math.min(RIM, d0 - 0.001, d1 - 0.001); if (r < 1 || Math.hypot(X0 + dx * k, Z0 + dz * k) >= r) return straight;
+  const a0 = Math.atan2(Z0, X0), a1 = Math.atan2(Z1, X1), b0 = Math.acos(r / d0), b1 = Math.acos(r / d1), full = Math.PI * 2, turn = (g) => (((g * (a1 - a0) - b0 - b1) % full) + full) % full, g = turn(1) <= turn(-1) ? 1 : -1, arc = turn(g), l0 = Math.sqrt(d0 * d0 - r * r), l1 = Math.sqrt(d1 * d1 - r * r), long = l0 + arc * r + l1;
+  const on = (a) => [POOL.x + Math.cos(a) * r, POOL.z + Math.sin(a) * r], from = a0 + g * b0, A = on(from), B = on(from + g * arc);
+  return { long, at(s) { const w = s * long; if (w < l0) return [x0 + (A[0] - x0) * w / l0, z0 + (A[1] - z0) * w / l0]; if (w < l0 + arc * r) return on(from + g * (w - l0) / r); const q = Math.min(1, (w - l0 - arc * r) / Math.max(l1, 1e-6)); return [B[0] + (x1 - B[0]) * q, B[1] + (z1 - B[1]) * q]; } };
+}
+function glide(x, z, face, look = 0, bench) { readHead(); standUp(); marker.visible = false; const turn = face === undefined ? 0 : Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)); const way = wayTo(head.x, head.z, x, z); glideTo = { bench, way, x, z, y0: yaw, turn, p0: pitch, p1: face === undefined ? pitch : look, t: 0, len: Math.max(0.7, way.long / 5) }; }
 view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, far: 0 }; if (world && isOpen() && bible.holder === 'screen' && sheet.up) { const h = aimScreen(e); if (h && h.kind === 'page') { drag.q = h.q; if (bible.on(h.q) === 'page') { reading.by = 'screen'; reading.how = 'hold'; reading.dir = h.q.side; reading.long = 0; } } } try { view.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ } });
 view.addEventListener('pointermove', (e) => {
   if (!world || !isOpen()) return;
@@ -409,7 +431,7 @@ function screenFrame(dt) {
   let mx = 0, mz = 0; for (const k of keys) if (KEYS[k]) { mx += KEYS[k][0]; mz += KEYS[k][1]; }
   if (glideTo) {
     const g = glideTo; g.t = Math.min(1, g.t + dt / g.len); const s = g.t * g.t * (3 - 2 * g.t);
-    yaw = g.y0 + g.turn * s; pitch = g.p0 + (g.p1 - g.p0) * s; rig.rotation.y = yaw; placeHead(g.x0 + (g.x - g.x0) * s, g.z0 + (g.z - g.z0) * s);
+    yaw = g.y0 + g.turn * s; pitch = g.p0 + (g.p1 - g.p0) * s; rig.rotation.y = yaw; placeHead(...g.way.at(s));
     if (g.bench && !seat && g.t > 0.6) sitDown(g.x, g.z); if (g.t >= 1) glideTo = null;
   }
   rig.rotation.y = yaw; camera.rotation.x = pitch; if ((mx || mz) && seat) standUp(); camera.position.y += ((seat ? SIT : EYE) - camera.position.y) * Math.min(1, dt * 5);
