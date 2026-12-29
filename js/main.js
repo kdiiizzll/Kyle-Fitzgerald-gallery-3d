@@ -545,6 +545,7 @@ function frame() {
   const house = shared.uHouse;
   if (world && house.value !== want) { house.value += (want - house.value) * Math.min(1, dt * 4); if (Math.abs(house.value - want) < 0.01) { house.value = want; redraw(); } world.glows.forEach((g) => { g.material.opacity = g.userData.a * (0.25 + 0.75 * house.value); }); }
   soft.intensity = 1 * (0.2 + 0.8 * house.value); if (gram) { hands.lit(world.room, 0.25 + 0.75 * house.value); gram.update(dt, house.value, hot, readHead()); bible.update(dt, house.value); labels.light(house.value); }
+  if (world && world.watch) world.watch(camera);
   if (fountain) fountain.update(dt, house.value, readHead(), renderer.xr.isPresenting ? headYaw() : yaw);
   if (cat && cat.update(dt, house.value, readHead(), renderer.xr.isPresenting ? headYaw() : yaw, seat, strokers(), renderer.xr.isPresenting)) strokers.felt();
   veil.visible = fade.value > 0.001 || veil.material.uniforms.uEdge.value > 0.01;

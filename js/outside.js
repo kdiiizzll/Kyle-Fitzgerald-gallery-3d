@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { BARS, BAR, holes } from './sky.js';
 
 const D = Math.PI / 180, f = (v) => v.toFixed(4);
-export const LAND = { w: 3328, h: 2048, wide: 75 * D, low: -28 * D, high: 16 * D, max: 1.6 }, SIDE = { w: 3072, h: 1536, top: 48 * D };
+export const LAND = { w: 3328, h: 2048, wide: 75 * D, low: -28 * D, high: 20 * D, max: 1.6 }, SIDE = { w: 3072, h: 1536, top: 48 * D };
 // The bare sky in one direction, before any cloud
 export const AIR = `
 vec3 heaven(vec3 d, vec3 sun, vec3 zenith, vec3 horizon, vec3 glow) { float up = max(d.y, 0.0), to = max(dot(d, sun), 0.0), t2 = to * to, t8 = t2 * t2 * t2 * t2, t32 = t8 * t8 * t8 * t8; vec3 c = mix(horizon, zenith, sqrt(smoothstep(-0.03, 0.85, up))); return c + glow * (0.035 * t2 + 0.15 * t8 * (1.0 - 0.5 * up) + 0.35 * t32); }
@@ -39,7 +39,8 @@ void main() {
     float solid = clamp(el < -0.02 ? land.a * 4.0 : land.a, 0.0, 1.0); c = mix(c, k, solid); clear *= (1.0 - solid) * smoothstep(0.0, 0.12, el);
   } else {
 ` : '  {') + `
-    p += w; p += 0.009 * sin(p.yx * vec2(11.0, 9.0) + uTime * vec2(0.031, -0.024)) + 0.003 * sin(p.yx * vec2(31.0, 37.0) - uTime * vec2(0.05, 0.043)); vec4 t = texture2D(tHigh, p); float puff = texture2D(tHigh, p * 2.3 + w * 0.8, 3.5).z * 0.6 + texture2D(tHigh, p.yx * 4.1 - w, 2.5).z * 0.4; t.xy *= mix(1.0, 0.86 + 0.3 * puff, smoothstep(0.5, 1.0, t.z)); c = cloud(c, t, 0.75 * (1.0 - smoothstep(0.08, 0.5, up))); clear = 1.0 - t.z; c += GLOW * t.z * (1.0 - t.z) * 1.0 * to * to * to * to;      // overhead: billows that slowly change shape as they drift
+    p += w; p += 0.009 * sin(p.yx * vec2(11.0, 9.0) + uTime * vec2(0.031, -0.024)) + 0.003 * sin(p.yx * vec2(31.0, 37.0) - uTime * vec2(0.05, 0.043)); vec4 t = texture2D(tHigh, p); float puff = texture2D(tHigh, p * 2.3 + w * 0.8, 3.5).z * 0.6 + texture2D(tHigh, p.yx * 4.1 - w, 2.5).z * 0.4; t.xy *= mix(1.0, 0.8 + 0.44 * puff, smoothstep(0.4, 1.0, t.z)); float wisp = texture2D(tHigh, p * 5.3 - w * 1.7, 0.5).z * 0.5 + texture2D(tHigh, p.yx * 9.7 + w * 2.3, 0.5).z * 0.5, thin = clamp(t.z - (1.0 - t.z) * wisp * 1.1, 0.0, 1.0); t.xy *= thin / max(t.z, 0.02); t.z = thin;      // edges fray and dissolve
+     c = cloud(c, t, 0.75 * (1.0 - smoothstep(0.08, 0.5, up))); clear = 1.0 - t.z; c += GLOW * t.z * (1.0 - t.z) * 1.0 * to * to * to * to;      // overhead: billows that slowly change shape as they drift
   }
   c = mix(c * vec3(0.02, 0.03, 0.065), c, noon) + night * clear * clear * 0.14;
 ` + S.holes.filter((h) => h.nx).map((h) => `  if (vP.z > ${f(h.a)} && vP.z < ${f(h.b)}) c = mix(c, vec3(0.05, 0.036, 0.02) * (0.15 + noon), lines(vP.xz, vec2(${f(-h.w)}, ${f(h.a)}), vec2(${f(h.w)}, ${f(h.b)}), vec2(${f(h.nx)}, ${f(h.nz)})));`).join('\n') + `
@@ -100,13 +101,12 @@ export function birds(S, id, info, shared) {
   const g = bird(), n = way.length / 4; g.instanceCount = n; for (const [k, v] of Object.entries({ aAt: at, aOval: oval, aOff: off, aWay: way })) g.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(v), 4));
   const panes = S.holes.filter((h) => h.x !== undefined), roofs = S.holes.filter((h) => h.x === undefined);
   const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uTime: shared.uTime, uHouse: shared.uHouse, uSunDir: { value: S.dir }, uDay: { value: new THREE.Vector3(...S.sun) }, uAir: { value: new THREE.Vector3(...S.horizon) }, uBlue: { value: new THREE.Vector3(...S.day) } }, vertexShader: FLY, fragmentShader: `varying vec3 vP, vMid; varying vec2 vF; varying float vWing; uniform vec3 uSunDir, uDay, uAir, uBlue; uniform float uHouse;
-uniform mat4 projectionMatrix;
 ` + BARS + holes(id) + `
 void main() {
-  // a bird shows only where the line to it passes through open glass, and is then as near as that glass: whatever stands in front hides it
+  // a bird shows only where the line to it passes through open glass
   vec3 o = cameraPosition, r = vP - o, q = vec3(0.0, -9.0, 0.0); bool seen = false;
 ${panes.length ? `  if (abs(vP.x) > ${f(Math.abs(panes[0].x))}) { q = o + r * ((${f(Math.abs(panes[0].x))} * sign(vP.x) - o.x) / r.x); seen = isOpen(q); }\n` : ''}  if (!seen && vP.y > ${f(roofs[0].y)}) { q = o + r * ((${f(roofs[0].y)} - o.y) / r.y); seen = isOpen(q); }
-  if (!seen) discard; vec4 at = projectionMatrix * viewMatrix * vec4(q + normalize(r) * (dot(vP - vMid, normalize(r)) * 0.05 - 0.14), 1.0); gl_FragDepth = clamp(0.5 + 0.5 * at.z / at.w, 0.0, 1.0);
+  if (!seen) discard;
   vec3 n = normalize(cross(dFdx(vP), dFdy(vP))), e = normalize(cameraPosition - vP); if (dot(n, e) < 0.0) n = -n;
   vec3 c = vF.y < 0.5 ? mix(vec3(0.86, 0.85, 0.83), vec3(0.55, 0.55, 0.58), min(vF.x, 1.0) * 0.5) : vF.y < 1.5 ? mix(vec3(0.8, 0.8, 0.8), vec3(0.07, 0.07, 0.08), smoothstep(0.35, 0.9, vF.x)) : vF.y < 2.5 ? vec3(0.05, 0.045, 0.05) : mix(vec3(0.34, 0.29, 0.24), vec3(0.09, 0.08, 0.075), min(vF.x + vWing * 0.5, 1.0)); if (vF.x > 1.5) c = vec3(0.6, 0.3, 0.08);
   float s = dot(n, uSunDir), through = max(-s, 0.0) * smoothstep(0.02, 0.1, vWing) * 0.55;       // sunlight glows through the feathers
