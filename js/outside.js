@@ -90,6 +90,8 @@ void main() {
   float cb = cos(bank), sb = sin(bank); v.xy = mat2(cb, sb, -sb, cb) * v.xy; vec3 top = normalize(cross(go, side)); 
   vMid = p + side * off.x + vec3(0.0, off.y, 0.0); vP = vMid + (side * v.x + top * v.y + go * v.z) * aOff.w; vF = vec2(aPart.z, aWay.x); vWing = aPart.x * l; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0);
 }`;
+// Where a flock is at a moment (its middle), for whoever is watching the birds: the same path as in FLY
+export const flights = FLOCKS.entrance.map((F) => { const w = F.speed / Math.sqrt((F.oval[0] ** 2 + F.oval[2] ** 2) / 2); return (t, out) => { const a = (t - F.spread[2] / 2 / Math.abs(F.speed)) * w + (F.start || 0); return out.set(F.at[0] + F.oval[0] * Math.sin(a), F.at[1] + F.oval[1] * Math.sin(a * 2 + 0.35), F.at[2] + F.oval[2] * Math.cos(a)); }; });
 export function birds(S, id, info, shared) {
   const list = id === 'entrance' ? FLOCKS.entrance : FLOCKS.roof((info.zF - info.L) / 2), at = [], oval = [], off = [], way = []; let r = 7 + S.seed * 100 | 0; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
   for (const F of list) { const round = Math.PI * 2 * Math.sqrt((F.oval[0] ** 2 + F.oval[2] ** 2) / 2), w = Math.PI * 2 * F.speed / round; for (let i = 0; i < F.n; i++) {

@@ -8,6 +8,7 @@ import { makeBible, wakeSound, LEAF, HELD } from './bible.js';
 import { makeLabels, READ } from './labels.js';
 import { hands, makeHand, gripWrist, graspBook, POSES, DISC } from './hands.js';
 import { makePalm } from './palm.js';
+import { makeCat } from './cat.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -25,7 +26,7 @@ const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 90);
 const rig = new THREE.Group();                   // the visitor: feet on the floor, camera inside
 rig.add(camera); scene.add(rig);
 const soft = new THREE.HemisphereLight(0xfff0d8, 0x4a3520, 1); scene.add(soft);      // only for the hands, the controllers and the record player: the halls carry their own light
-let yaw = 0, pitch = 0, world = null, gram = null, bible = null, labels = null, over = null;      // gram: the record player; over: the record under the mouse
+let yaw = 0, pitch = 0, world = null, gram = null, bible = null, labels = null, cat = null, over = null;      // gram: the record player; over: the record under the mouse
 const HOME = { x: 0, z: 3.3 }, walkable = (x, z) => !!world && world.walkable(x, z), inside = (x, z) => !world || world.inside(x, z);
 rig.position.set(HOME.x, 0, HOME.z);
 camera.position.y = EYE;
@@ -115,9 +116,10 @@ function clearPath(x0, z0, x1, z1) {
 function aim(o, d) {
   ray.set(o, d); ray.far = 45;
   if (bible.state === 'held') { const p = ray.intersectObject(bible.pageHit, false)[0]; if (p && bible.open > 0.9) { const q = bible.uvOf(bible.book.worldToLocal(p.point.clone())); if (bible.on(q)) return { kind: 'page', point: p.point, q }; } }
-  const all = ray.intersectObjects([...world.arts, ...world.doors, ...world.seats, ...labels.hits, ...gram.hits, ...(bible.state === 'stand' ? bible.hits : [])], false); let hit = all[0]; if (hit && hit.object.userData.console) hit = all.find((h) => h.object.userData.record) || hit;
+  const all = ray.intersectObjects([...world.arts, ...world.doors, ...world.seats, ...labels.hits, ...gram.hits, ...(cat && cat.here ? [cat.hit] : []), ...(bible.state === 'stand' ? bible.hits : [])], false); let hit = all[0]; if (hit && hit.object.userData.console) hit = all.find((h) => h.object.userData.record) || hit;
   const t = d.y < -0.02 ? -o.y / d.y : Infinity;
   if (hit && hit.object.userData.seat) return { kind: 'seat', point: hit.point, bench: hit.object.userData.seat };
+  if (hit && hit.object.userData.cat) return { kind: 'cat', point: hit.point };
   if (hit && hit.object.userData.label) return { kind: 'label', point: hit.point, label: hit.object.userData.label };
   if (hit && hit.object.userData.bible) return { kind: 'bible', point: hit.point };
   if (hit && hit.object.userData.record) return { kind: 'record', point: hit.point, record: hit.object.userData.record };
@@ -136,6 +138,7 @@ function choose(h, glide) {
   else if (h.kind === 'bible') { if (glide) takeOnScreen(); else { const s = bible.spot, p = world.nearest(s.x, s.z); jump(p.x, p.z, s.yaw, -0.4); } }
   else if (h.kind === 'console') { const s = gram.spot, p = world.nearest(glide ? s.back + Math.max(0, 1.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect) - 1.5) : s.x, s.z);      // further back on a narrow screen, to see all of it
     (glide || jump)(p.x, p.z, s.yaw, -0.24); }
+  else if (h.kind === 'cat') cat.call(cat.near());
   else if (h.kind === 'seat') sitAt(h, glide || jump);
   else if (h.kind === 'label') { const l = h.label, d = camera.aspect < 0.95 && glide ? READ + 0.1 : READ, p = world.nearest(l.x + l.dx * d, l.z + l.dz * d); (glide || jump)(p.x, p.z, l.yaw, -0.8); }
   else if (h.kind === 'art') {
@@ -405,13 +408,13 @@ function screenFrame(dt) {
 // ---------- Going from hall to hall ----------
 const curtain = { now: 1, to: 1, time: 0.35 }; let busy = false, walked = 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const props = () => (gram ? [gram.group, bible.stand, bible.book, labels.group].filter((o) => o.visible && o.parent === scene) : []);
+const props = () => (gram ? [gram.group, bible.stand, bible.book, labels.group, cat && cat.group].filter((o) => o).filter((o) => o.visible && o.parent === scene) : []);
 function redraw() { const v = veil.visible, m = marker.visible, c = cards.visible; veil.visible = marker.visible = cards.visible = false; wands.forEach((w) => { w.line.visible = false; }); rig.visible = false; const away = props(); for (const o of away) o.visible = false; world.reflect(scene); for (const o of away) o.visible = true; rig.visible = true; veil.visible = v; marker.visible = m; cards.visible = c; }
 async function load(id, onProgress) {
-  const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel)]), old = world;
+  const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel), cat || makeCat(shared).then((c) => { cat = c; scene.add(c.group); }).catch((e) => console.error('cat', e))]), old = world;
   const tags = await makeLabels(next, renderer); if (old) { scene.remove(old.scene); old.close(); }
   if (labels) { scene.remove(labels.group); labels.close(); }
-  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); rig.visible = false; world.shade(scene); rig.visible = true;
+  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); if (cat) cat.place(world, shared.uHouse.value); rig.visible = false; world.shade(scene); rig.visible = true;
   world.info.doors.forEach((d) => { if (d.to !== id) fetchHall(d.to).catch(() => {}); });      // have the next halls ready
 }
 async function enter(id, from) {
@@ -483,6 +486,10 @@ $('lights').addEventListener('click', () => { toggleLights(); $('lights').blur()
 $('music').addEventListener('click', () => { toggleMusic(); $('music').blur(); });
 music.onChange(musicLabel);
 
+// Hands that may stroke the cat
+function strokers() { if (!renderer.xr.isPresenting) return []; return strokers.at = wands.filter((w) => w.src && bible.holder !== w && !gram.holding(w) && (w.joints || w.grip.visible)).map((w) => { const p = V(0, 0, 0); if (w.joints) w.joints['middle-finger-phalanx-proximal'].getWorldPosition(p); else w.grip.getWorldPosition(p); p.w_ = w; return p; }); }
+strokers.t = 0; strokers.felt = () => { if (performance.now() - strokers.t < 95) return; strokers.t = performance.now(); for (const p of strokers.at) if (p.on) buzz(p.w_, 0.12, 40); };      // its purr, felt in the controller
+
 const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), fade = veil.material.uniforms.uFade;
@@ -497,6 +504,7 @@ function frame() {
   const house = shared.uHouse;
   if (world && house.value !== want) { house.value += (want - house.value) * Math.min(1, dt * 4); if (Math.abs(house.value - want) < 0.01) { house.value = want; redraw(); } world.glows.forEach((g) => { g.material.opacity = g.userData.a * (0.25 + 0.75 * house.value); }); }
   soft.intensity = 1 * (0.2 + 0.8 * house.value); if (gram) { hands.lit(world.room, 0.25 + 0.75 * house.value); gram.update(dt, house.value, hot, readHead()); bible.update(dt, house.value); labels.light(house.value); }
+  if (cat && cat.update(dt, house.value, readHead(), renderer.xr.isPresenting ? headYaw() : yaw, seat, strokers(), renderer.xr.isPresenting)) strokers.felt();
   veil.visible = fade.value > 0.001 || veil.material.uniforms.uEdge.value > 0.01;
   placeCards(dt);
   renderer.render(scene, camera);
@@ -506,4 +514,4 @@ load(new URLSearchParams(location.search).get('hall') || 'entrance', (f) => { $(
   $('loading').hidden = true; $('ready').hidden = false; checkVR(); renderer.setAnimationLoop(frame);
 }).catch((e) => { console.error(e); $('loading').textContent = 'The gallery could not load. Check your connection and refresh the page.'; });
 export { renderer, scene, camera, rig, checkVR, enter, load, veil, curtain, shared };
-export const hall = () => world, player = () => gram, holyBible = () => bible, handModels = models, onSheet = sheet, touchPoint = fingertip, handSets = wands, palmMenu = palm, bareCurl = curl, seated = () => seat, tags = () => labels;
+export const hall = () => world, player = () => gram, holyBible = () => bible, pet = () => cat, handModels = models, onSheet = sheet, touchPoint = fingertip, handSets = wands, palmMenu = palm, bareCurl = curl, seated = () => seat, tags = () => labels;

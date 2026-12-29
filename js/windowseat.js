@@ -1,0 +1,25 @@
+// A window seat for the Entrance Hall: turned walnut legs, a gilded rail and a deep crimson velvet cushion with gold piping. The cat likes it.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { walnut, shade } from './gramophone.js';
+
+export const SEAT = { w: 0.4, l: 1.06, h: 0.5 };      // out from the wall, along it, and up to the top of the cushion
+export function makeWindowSeats(places) {
+  const parts = { wood: [], gold: [], velvet: [] }, group = new THREE.Group(), lit = [], { w, l, h } = SEAT;
+  const add = (k, g, x = 0, y = 0, z = 0) => { g = g.index ? g.toNonIndexed() : g; for (const q of Object.keys(g.attributes)) if (!/^(position|normal|uv)$/.test(q)) g.deleteAttribute(q); parts[k].push(g.translate(x, y, z)); };
+  const leg = [[0.0, 0], [0.012, 0], [0.016, 0.006], [0.017, 0.02], [0.012, 0.032], [0.011, 0.04], [0.0165, 0.12], [0.021, 0.2], [0.0225, 0.235], [0.015, 0.252], [0.014, 0.258], [0.023, 0.268], [0.023, 0.278], [0.016, 0.288], [0.016, 0.3], [0, 0.3]].map(([a, b]) => new THREE.Vector2(a, b));
+  for (const x of [-1, 1]) for (const z of [-1, 1]) { add('wood', new THREE.LatheGeometry(leg, 28), x * (w / 2 - 0.034), 0, z * (l / 2 - 0.034)); add('wood', new RoundedBoxGeometry(0.05, 0.075, 0.05, 3, 0.004), x * (w / 2 - 0.034), 0.335, z * (l / 2 - 0.034)); add('gold', new THREE.TorusGeometry(0.0175, 0.003, 8, 32).rotateX(Math.PI / 2), x * (w / 2 - 0.034), 0.246, z * (l / 2 - 0.034)); }
+  for (const x of [-1, 1]) add('wood', new RoundedBoxGeometry(0.022, 0.062, l - 0.1, 3, 0.004), x * (w / 2 - 0.028), 0.341, 0); for (const z of [-1, 1]) add('wood', new RoundedBoxGeometry(w - 0.1, 0.062, 0.022, 3, 0.004), 0, 0.341, z * (l / 2 - 0.028));
+  add('gold', new RoundedBoxGeometry(w - 0.012, 0.009, l - 0.012, 3, 0.0044), 0, 0.377, 0); add('wood', new RoundedBoxGeometry(w - 0.02, 0.016, l - 0.02, 3, 0.004), 0, 0.387, 0);
+  // The cushion: soft and full, sinking a little at its buttons
+  const c = new RoundedBoxGeometry(w - 0.006, h - 0.392, l - 0.006, 14, 0.042).toNonIndexed(), p = c.attributes.position, half = (h - 0.392) / 2, buttons = [-0.36, -0.12, 0.12, 0.36]; { const g = new THREE.PlaneGeometry(1, 1, 30, 78).rotateX(-Math.PI / 2), q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setXYZ(i, q.getX(i) * (w - 0.088), half, q.getZ(i) * (l - 0.088)); c.userData.top = g; }
+  const puff = (x, z) => { const ex = Math.min(1, (w / 2 - Math.abs(x)) / 0.12), ez = Math.min(1, (l / 2 - Math.abs(z)) / 0.12); let y = -0.007 * (1 - Math.min(ex, 1) * Math.min(ez, 1)); for (const b of buttons) y -= 0.012 * Math.exp(-(x * x + (z - b) ** 2) / 0.0009); return y; };
+  for (const g of [c, c.userData.top]) { const a = g.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > half - 0.004) a.setY(i, a.getY(i) + puff(a.getX(i), a.getZ(i)) + (g === c ? -0.0015 : 0)); g.computeVertexNormals(); } add('velvet', c, 0, 0.392 + half, 0); add('velvet', c.userData.top, 0, 0.392 + half, 0);
+  for (const b of buttons) add('gold', new THREE.SphereGeometry(0.0085, 16, 10).scale(1, 0.5, 1), 0, h - 0.0105, b);
+  for (const y of [0.4, h - 0.022]) { const r = 0.036, x = w / 2 - 0.004, z = l / 2 - 0.004, path = new THREE.CurvePath(), v = (a, b) => new THREE.Vector3(a, y, b), line = (a, b) => path.add(new THREE.LineCurve3(a, b)), bend = (a, m, b) => path.add(new THREE.QuadraticBezierCurve3(a, m, b)); line(v(x, -z + r), v(x, z - r)); bend(v(x, z - r), v(x, z), v(x - r, z)); line(v(x - r, z), v(-x + r, z)); bend(v(-x + r, z), v(-x, z), v(-x, z - r)); line(v(-x, z - r), v(-x, -z + r)); bend(v(-x, -z + r), v(-x, -z), v(-x + r, -z)); line(v(-x + r, -z), v(x - r, -z)); bend(v(x - r, -z), v(x, -z), v(x, -z + r)); add('gold', new THREE.TubeGeometry(path, 160, 0.0034, 8, true)); }
+  const mats = { wood: new THREE.MeshStandardMaterial({ map: walnut(), color: 0xa88c7c, roughness: 0.34 }), gold: new THREE.MeshStandardMaterial({ color: 0xe0ad4c, metalness: 1, roughness: 0.3 }), velvet: new THREE.MeshPhysicalMaterial({ color: 0x3e0710, roughness: 0.95, sheen: 1, sheenRoughness: 0.4, sheenColor: 0x6a141e }) }, whole = Object.keys(parts).map((k) => [mergeGeometries(parts[k]), mats[k]]); lit.push(...Object.values(mats));
+  const dark = new THREE.MeshBasicMaterial({ map: shade(w + 0.24, l + 0.24, 0.13), color: 0, transparent: true, opacity: 0.62, depthWrite: false });
+  for (const [x, z] of places) { const s = new THREE.Group(); for (const [g, m] of whole) s.add(new THREE.Mesh(g, m)); const d = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.24, l + 0.24), dark); d.rotation.x = -Math.PI / 2; d.position.y = 0.006; d.renderOrder = 3; s.add(d); s.position.set(x, 0, z); group.add(s); }
+  let seen = 1; return { group, place(hall, house) { seen = 0.2 + 0.8 * house; lit.forEach((m) => { m.envMap = hall.room; m.needsUpdate = true; }); for (const [x, z] of places) hall.block((a, b) => Math.abs(a - x) < w / 2 + 0.2 && Math.abs(b - z) < l / 2 + 0.2); }, light(house) { lit.forEach((m) => { m.envMapIntensity = (0.2 + 0.8 * house) / seen; }); } };
+}
