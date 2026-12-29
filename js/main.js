@@ -6,7 +6,7 @@ import { music } from './music.js';
 import { makeGramophone } from './gramophone.js';
 import { makeBible, wakeSound, LEAF, HELD } from './bible.js';
 import { makeLabels, READ } from './labels.js';
-import { hands, makeHand, gripWrist, POSES } from './hands.js';
+import { hands, makeHand, gripWrist, graspBook, POSES, DISC } from './hands.js';
 import { makePalm } from './palm.js';
 
 const $ = (id) => document.getElementById(id);
@@ -249,8 +249,8 @@ function bibleLabel() { $('book').hidden = !bible || bible.state !== 'held' || r
 const { clamp } = THREE.MathUtils;
 
 // ---------- Hands ----------
-const spot = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }, pose = { f: [0, 0, 0, 0], thumb: [0, 0, 0], open: 0 }, mix = (a, b, k) => a + (b - a) * k, models = {}, cradle = { f: POSES.cradle.f, thumb: [...POSES.cradle.thumb], open: POSES.cradle.open }, tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.077, 0, 0)), held = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }, goal = V(0, 0, 0);
-Promise.all(['left', 'right'].map((s) => makeHand(s).then((h) => { models[s] = h; rig.add(h.root); }))).catch((e) => console.error('hands', e));
+const spot = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }, pose = { f: [0, 0, 0, 0], thumb: [0, 0, 0], open: 0 }, mix = (a, b, k) => a + (b - a) * k, models = {}, cradle = { f: [...POSES.cradle.f], thumb: [...POSES.cradle.thumb], open: POSES.cradle.open }, tilt = new THREE.Quaternion(), held = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }, lie = new THREE.Matrix4(), back = new THREE.Matrix4(), wristAt = new THREE.Matrix4(), goal = V(0, 0, 0);
+Promise.all(['left', 'right'].map((s) => makeHand(s, renderer).then((h) => { models[s] = h; rig.add(h.root); }))).catch((e) => console.error('hands', e));
 const face = { now: 0, first: true }; // which way the body faces: it follows the head, but not every glance
 function moveHands(dt) {
   camera.getWorldDirection(bx); const look = Math.atan2(-bx.x, -bx.z) - yaw, off = Math.atan2(Math.sin(look - face.now), Math.cos(look - face.now)); if (face.first) { face.now = look; face.first = false; } else face.now += (Math.abs(off) > 0.5 ? off - Math.sign(off) * 0.5 : 0) * Math.min(1, dt * 8) + off * Math.min(1, dt * 0.8);
@@ -261,15 +261,18 @@ function moveHands(dt) {
     const g = w.src.gamepad || { buttons: [], axes: [] }, val = (i) => (g.buttons[i] ? g.buttons[i].value : 0), touched = (i) => !!(g.buttons[i] && g.buttons[i].touched), down = (i) => !!(g.buttons[i] && g.buttons[i].pressed);
     w.grip.updateMatrix(); gripWrist(w.side, spot); spot.position.applyMatrix4(w.grip.matrix); spot.quaternion.premultiply(w.grip.quaternion);
     if (holding && bible.state === 'held') { // behind the book, with the thumb hooked over the edge of the pages, however thick they are
-      const k = w.side === 'left' ? -1 : 1, z = clamp((bible.height(k) * HELD - 0.001) / 0.04, 0, 1); cradle.thumb[0] = -0.312 + 0.485 * z; cradle.thumb[1] = 0.199 + 0.34 * z; cradle.thumb[2] = 0.134 + 0.065 * z;
-      held.position.set(k * 0.045, -LEAF.h * HELD / 2 - 0.103, -0.013).applyQuaternion(bible.book.quaternion).add(bible.book.position); held.quaternion.setFromRotationMatrix(basis.makeBasis(bx.set(-1, 0, 0), by.set(0, 0, -1), bz.set(0, -1, 0))).multiply(tilt).premultiply(bible.book.quaternion);
+      const k = w.side === 'left' ? -1 : 1; graspBook(w.side, bible.height(k) * HELD, dt, cradle); tilt.setFromAxisAngle(bx.set(1, 0, 0), cradle.tilt);
+      held.position.set(k * 0.045, -(LEAF.h / 2 + 0.0055) * HELD - cradle.below, cradle.behind).applyQuaternion(bible.book.quaternion).add(bible.book.position); held.quaternion.setFromRotationMatrix(basis.makeBasis(bx.set(-1, 0, 0), by.set(0, 0, -1), bz.set(0, -1, 0))).multiply(tilt).premultiply(bible.book.quaternion);
       const near = clamp((0.34 - held.position.distanceTo(spot.position)) / 0.2, 0, 1); w.reach = held.position.distanceTo(spot.position); spot.position.lerp(held.position, near); spot.quaternion.slerp(held.quaternion, near); m.pose(near > 0.3 ? cradle : POSES.rest, spot, dt);
+    } else if (gram.holding(w)) { // a record lies on the fingers with the thumb on top, clear of its label
+      const d = DISC[w.side]; gram.lying(lie).premultiply(back.copy(rig.matrixWorld).invert()); wristAt.makeBasis(bx.set(-1, 0, 0), by.set(0, -1, 0), bz.set(0, 0, 1)).multiply(back.makeRotationX(d.tilt)).setPosition(0, d.behind, 0.135 + d.below).premultiply(lie).decompose(held.position, held.quaternion, bx);
+      const near = clamp((0.4 - held.position.distanceTo(spot.position)) / 0.2, 0, 1); spot.position.lerp(held.position, near); spot.quaternion.slerp(held.quaternion, near); w.pull.set(0, 0, 0); m.pose(near > 0.3 ? d : POSES.pinch, spot, dt);
     } else {
-      // Holding a leaf or a record, the hand is drawn the last little way so that finger and thumb really close on it
-      const carrying = reading.by === w && reading.how === 'carry' && bible.dragging, playing = gram.holding(w); goal.set(0, 0, 0);
-      if (carrying || playing) { if (carrying) bible.edge(bible.touch(fingertip(w)).y, goal); else gram.rim(goal); rig.worldToLocal(goal); pinchPoint(w, bp).applyMatrix4(w.grip.matrix); goal.sub(bp).clampLength(0, 0.14); }
+      // Holding a leaf, the hand is drawn the last little way so that finger and thumb really close on it
+      const carrying = reading.by === w && reading.how === 'carry' && bible.dragging; goal.set(0, 0, 0);
+      if (carrying) { bible.edge(bible.touch(fingertip(w)).y, goal); rig.worldToLocal(goal); pinchPoint(w, bp).applyMatrix4(w.grip.matrix); goal.sub(bp).clampLength(0, 0.14); }
       w.pull.lerp(goal, 1 - Math.exp(-dt * 16)); spot.position.add(w.pull);
-      if (carrying || playing) m.pose(POSES.pinch, spot, dt);
+      if (carrying) m.pose(POSES.pinch, spot, dt);
       else { // round the controller: each finger does what the real one does, as far as the buttons can tell
         const index = val(0) > 0.02 ? val(0) : touched(0) ? 0.1 : -0.15, grip = 0.22 + 0.78 * val(1), thumb = [3, 4, 5].some(down) ? 1 : [2, 3, 4, 5, 6].some(touched) ? 0.65 : grip > 0.6 ? -0.2 : 0; held.position.copy(w.grip.position).add(w.pull); held.quaternion.copy(w.grip.quaternion); m.hold(held, [thumb, index, grip, grip, grip], dt);
       }
@@ -277,6 +280,13 @@ function moveHands(dt) {
     m.arm(camera.position, face.now, dt);
   }
 }
+
+// The soft shadow of thumb and fingers on the open page
+const REST = [['thumb-phalanx-proximal', 'thumb-phalanx-distal', 0.0105], ['thumb-phalanx-distal', 'thumb-tip', 0.0095]], ABOVE = [['thumb-phalanx-distal', 'thumb-tip', 0.0095], ['index-finger-phalanx-intermediate', 'index-finger-phalanx-distal', 0.0085], ['index-finger-phalanx-distal', 'index-finger-tip', 0.0075], ['middle-finger-phalanx-distal', 'middle-finger-tip', 0.0078], ['ring-finger-phalanx-distal', 'ring-finger-tip', 0.0075]];
+function shadeBook() {
+  let i = 0; if (bible.state === 'held' && bible.holder !== 'screen') { bible.book.updateMatrix(); for (const w of wands) { const m = models[w.side]; if (!m || m.alpha < 0.5) continue; for (const [a, b, r] of bible.holder === w ? REST : ABOVE) bible.under(i++, m.bones[a].position, m.bones[b].position, r); } } bible.under(i);
+}
+
 
 // ---------- Bare hands ----------
 // Pinch: choose what the hand points at. Pinch and pull: the left hand walks, the right hand turns. Grab: records and the Bible. A finger swipes the pages.
@@ -346,7 +356,7 @@ function headsetFrame(dt) {
   const near = bible.state === 'held'; if (near !== fine) { fine = near; renderer.xr.setFoveation(near ? 0 : 0.4); }      // while reading, the whole view is drawn sharply, not only its middle
   movePalm(dt); if (shown && shown.kind === 'palm') palm.aimed(shown);
   let row = -1; if (bible.state === 'held') { if (shown && shown.kind === 'page') row = bible.on(shown.q); for (const w of wands) if (w.src && bible.holder !== w) { const q = pageAt(w); if (Math.abs(q.z) < 0.1) { const b = bible.on(q); if (typeof b === 'number') row = b; w.line.visible = false; } if (reading.by === w && reading.how === 'carry') bible.move(q); } } bible.glow(typeof row === 'number' ? row : -1);
-  showMarker(shown); holdBible(dt); moveHands(dt);
+  showMarker(shown); holdBible(dt); moveHands(dt); shadeBook();
 }
 
 // ---------- Mouse, touch and keyboard ----------

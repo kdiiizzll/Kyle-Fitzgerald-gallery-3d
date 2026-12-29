@@ -69,10 +69,15 @@ export async function makeBible(renderer, changed = () => {}) {
   // Page blocks: a paper surface, and three gilded edges
   const gilt = std({ map: canvas(64, 256, (x, w, h) => { x.fillStyle = '#d9a94f'; x.fillRect(0, 0, w, h); for (let i = 0; i < h; i++) { x.fillStyle = i % 2 ? 'rgba(120,76,20,' + (0.15 + Math.random() * 0.4) + ')' : 'rgba(255,232,170,' + Math.random() * 0.35 + ')'; x.fillRect(0, i, w, 1); } }), metalness: 0.75, roughness: 0.36, side: THREE.DoubleSide });
   // Small print seen from arm's length shimmers or turns pale: look at four places inside every dot of the view, in a sharper copy of the page, and press the ink a little harder
-  const inked = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
+  // Fingers over the page: each a rod with a thickness, casting a shadow that is dark where it touches and fades as it lifts
+  const over = { uFrom: { value: Array.from({ length: 7 }, () => new THREE.Vector4(0, 0, 9, 0)) }, uTo: { value: Array.from({ length: 7 }, () => V(0, 0, 9)) }, uOver: { value: 0 } }, toBook = new THREE.Matrix4();
+  const inked = (s) => { Object.assign(s.uniforms, over); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBook;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBook = position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBook; uniform vec4 uFrom[7]; uniform vec3 uTo[7]; uniform int uOver;').replace('#include <map_fragment>', `#ifdef USE_MAP
       vec2 ax = dFdx(vMapUv), ay = dFdy(vMapUv); vec3 ink = (texture2D(map, vMapUv + ax * 0.125 + ay * 0.375, -1.0).rgb + texture2D(map, vMapUv - ax * 0.125 - ay * 0.375, -1.0).rgb + texture2D(map, vMapUv + ax * 0.375 - ay * 0.125, -1.0).rgb + texture2D(map, vMapUv - ax * 0.375 + ay * 0.125, -1.0).rgb) * 0.25;
       diffuseColor.rgb *= ink * pow(clamp(ink / vec3(0.905, 0.838, 0.7), 0.0, 1.0), vec3(0.6));
-    #endif`); };
+    #endif
+      float shade = 0.0; for (int i = 0; i < 7; i++) { if (i >= uOver) break; vec3 a = uFrom[i].xyz, b = uTo[i]; float r = uFrom[i].w; vec2 l = b.xy - a.xy; vec3 c = mix(a, b, clamp(dot(vBook.xy - a.xy, l) / max(dot(l, l), 1e-7), 0.0, 1.0)); float gap = max(0.0, c.z - vBook.z - r); if (c.z < vBook.z - 0.004) continue; float d = length(vBook.xy - c.xy - vec2(-0.22, -0.3) * gap); shade = max(shade, (1.0 - smoothstep(r * 0.55, r * 1.55 + 0.002 + gap * 0.9, d)) * 0.62 / (1.0 + gap * 42.0)); }
+      diffuseColor.rgb *= 1.0 - shade * vec3(0.92, 1.0, 1.06);`); };
   const sheet = (o) => { const m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, ...o }); dimmed.push(m); m.onBeforeCompile = inked; m.customProgramCacheKey = () => 'inked'; return m; };
   function grid(ny, flip) { const g = new THREE.BufferGeometry(), n = (NX + 1) * ny, uv = new Float32Array(n * 2), ix = []; for (let j = 0; j < ny; j++) for (let i = 0; i <= NX; i++) { const k = j * (NX + 1) + i; uv[k * 2] = flip ? 1 - i / NX : i / NX; uv[k * 2 + 1] = j / (ny - 1); if (j < ny - 1 && i < NX) { const a = k, b = k + 1, c = k + NX + 1, d = c + 1; if (flip) ix.push(a, c, b, b, c, d); else ix.push(a, b, c, b, d, c); } } g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(ix); return g; }
   function block(side) {
@@ -166,6 +171,7 @@ export async function makeBible(renderer, changed = () => {}) {
     // The edge of the leaf being carried, level with the hand
     edge(y, out) { const p = drag.t.leaf.geo.attributes.position, r = clamp((y / H + 0.5) * (NY - 1), 0.1, NY - 1.1), j = Math.floor(r), a = j * (NX + 1) + NX, b = a + NX + 1; return book.localToWorld(out.fromBufferAttribute(p, a).lerp(tmp.fromBufferAttribute(p, b), r - j)); },
     glow(b) { glow = b; },
+    under(i, a, b, r) { if (!a) { over.uOver.value = i; return; } if (!i) toBook.copy(book.matrix).invert(); const f = over.uFrom.value[i]; tmp.copy(a).applyMatrix4(toBook); f.set(tmp.x, tmp.y, tmp.z, r / book.scale.x); over.uTo.value[i].copy(b).applyMatrix4(toBook); },
     update(dt, house) {
       time += dt; const level = (0.2 + 0.8 * house) / seen, page = 0.36 + 0.6 * house; lit.forEach((m) => { m.envMapIntensity = level; }); lamp.intensity = 2.2 * (0.12 + 0.88 * house); dimmed.forEach((m) => m.color.setScalar(page));
       open += clamp(want - open, -dt / 0.75, dt / 0.75); const soft = ease(clamp(open, 0, 1));

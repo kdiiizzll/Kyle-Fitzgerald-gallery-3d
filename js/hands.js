@@ -2,10 +2,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HOLD } from './holdposes.js';
+import { shapeHand, paintSkin, skin, BENT } from './skin.js';
+import { makeWatch } from './watch.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const TONE = '#c8936c';      // a middle skin tone
-const shared = { uSkin: { value: new THREE.Color(TONE) } }, lit = [];
+const lit = [];
 export const hands = {
   lit(map, level) { lit.forEach((m) => { if (m.envMap !== map) { m.envMap = map; m.needsUpdate = true; } m.envMapIntensity = level; }); }
 };
@@ -20,74 +21,64 @@ export const POSES = {
   pinch: { f: [0.76, 0.76, 0.6, 0.7], thumb: [0.12, 0.31, 0.7], open: 0.02 },
   cradle: { f: [0.03, 0.03, 0.04, 0.06], thumb: [-0.09, 0.36, 0.2], open: 0.1 }
 };
+// Holding the open Bible: how far the wrist is below its edge and behind its cover, its tilt, the four fingers and the thumb, for a thicker and thicker pile of pages.
+// Worked out so that the fingers touch the cover and the thumb the page. Past 3 cm no thumb reaches over: it rests against the edges of the pages. The two hands are not quite alike, so each has its own.
+const GRASP = { left: [[0.004, 0.0939, -0.0189, 0.1526, 0.1618, 0.1791, 0.122, 0.041, -0.0863, 0.9761, 0.3172], [0.01, 0.1039, -0.0115, 0.2038, 0.172, 0.191, 0.1298, 0.0258, -0.076, 0.4895, 0.3238], [0.016, 0.0979, -0.0112, 0.2042, 0.1702, 0.1894, 0.128, 0.0188, 0.044, 0.6025, 0.0799], [0.022, 0.1052, -0.0058, 0.2539, 0.1942, 0.2136, 0.149, 0.0263, 0.0597, 0.6568, 0.2899], [0.028, 0.0992, -0.0058, 0.2547, 0.1955, 0.2147, 0.15, 0.023, 0.1797, 0.632, 0.2169]],
+  right: [[0.004, 0.1039, -0.0186, 0.1511, 0.153, 0.1753, 0.1181, 0.0358, -0.089, 0.6729, 0.391], [0.01, 0.0983, -0.0186, 0.151, 0.1525, 0.1749, 0.1179, 0.0354, 0.0196, 0.5716, 0.2605], [0.016, 0.0979, -0.0112, 0.2077, 0.1699, 0.1939, 0.1326, 0.0287, 0.0501, 0.1724, 0.39], [0.022, 0.0919, -0.0109, 0.2077, 0.1677, 0.1919, 0.1304, 0.0206, 0.1701, 0.2919, 0.5183], [0.028, 0.1019, -0.011, 0.208, 0.1688, 0.1929, 0.1315, 0.0254, 0.1705, 0.3219, 0.3043]] };
+const LEAN = { left: [0, 0.115, -0.0241, 0.0908, 0.1191, 0.1372, 0.0843, 0.0078, -0.11, 0.41, 0.297], right: [0, 0.1148, -0.0239, 0.0914, 0.115, 0.1368, 0.084, 0.0071, -0.1455, 0.2781, 0.2971] };
+const now = [...LEAN.left]; let leaning = false;
+export function graspBook(side, pages, dt, out) { // eases from one hold to the next as the pages go over
+  leaning = pages > (leaning ? 0.027 : 0.03); const grasp = GRASP[side]; let to = LEAN[side]; if (!leaning) { let i = 0; while (i < grasp.length - 2 && pages > grasp[i + 1][0]) i++; const a = grasp[i], b = grasp[i + 1], k = THREE.MathUtils.clamp((pages - a[0]) / (b[0] - a[0]), 0, 1); to = a.map((v, j) => v + (b[j] - v) * k); }
+  const k = 1 - Math.exp(-dt * 9); now.forEach((v, i) => { now[i] = v + (to[i] - v) * k; }); out.below = now[1]; out.behind = now[2]; out.tilt = now[3]; for (let i = 0; i < 4; i++) out.f[i] = now[4 + i]; for (let i = 0; i < 3; i++) out.thumb[i] = now[8 + i]; return out;
+}
+// A record, held by its edge like a plate
+export const DISC = { left: { f: [0.152, 0.171, 0.112, 0.019], thumb: [-0.193, 0.506, 0.083], open: 0.1, below: 0.097, behind: -0.013, tilt: 0.163 }, right: { f: [0.145, 0.169, 0.11, 0.016], thumb: [-0.196, 0.486, 0.017], open: 0.1, below: 0.107, behind: -0.0127, tilt: 0.1625 } };
 const loader = new GLTFLoader(), E = new THREE.Euler();
 
-function skin(nails) { // skin with knuckle creases, soft veins and real fingernails, all worked out on the hand at rest
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.52, specularIntensity: 0.6, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0xff9a78, transparent: true });
-  m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, shared, { uNail: { value: nails } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest, vRestN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position; vRestN = normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vRest, vRestN; uniform vec3 uSkin; uniform mat4 uNail[5]; float nailK = 0.0;
-      float h31(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-      float ns(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-      vec3 sk = uSkin; float blot = ns(vRest * 90.0) * 0.6 + ns(vRest * 260.0) * 0.4; sk *= 0.93 + 0.14 * blot; float tipK = 0.0, crease = 0.0, rim = 0.0, moon = 0.0, edge = 0.0;
-      for (int i = 0; i < 5; i++) { vec3 q = (uNail[i] * vec4(vRest, 1.0)).xyz; float w = i == 0 ? 0.0068 : (i == 4 ? 0.0044 : 0.0053), l = i == 0 ? 0.0078 : (i == 4 ? 0.0054 : 0.0064); if (abs(q.x) < 0.02 && abs(q.y) < 0.02 && q.z > -0.02 && q.z < 0.06) {
-          tipK = max(tipK, 1.0 - smoothstep(-0.011, 0.012, q.z)); vec2 e = vec2(q.x / w, (q.z + (i == 0 ? 0.0004 : 0.0026)) / l); float d = pow(pow(abs(e.x), 3.2) + pow(abs(e.y), 3.2), 1.0 / 3.2), up = smoothstep(0.0008, 0.0026, q.y);
-          float k = (1.0 - smoothstep(0.9, 1.0, d)) * up; nailK = max(nailK, k); rim = max(rim, (smoothstep(0.86, 1.0, d) - smoothstep(1.0, 1.2, d)) * up); moon = max(moon, k * (1.0 - smoothstep(0.24, 0.34, length(vec2(e.x * 0.8, e.y - 0.92))))); edge = max(edge, k * smoothstep(0.7, 0.8, -e.y));
-          float c1 = abs(q.z - (i == 0 ? 0.0155 : 0.0125)); crease = max(crease, (1.0 - smoothstep(0.0, 0.004, c1)) * (0.4 + 0.6 * sin(q.z * 5200.0) * sin(q.z * 5200.0))); } }
-      sk = mix(sk, sk * vec3(1.06, 0.83, 0.78), tipK * 0.45); sk = mix(sk, sk * vec3(0.84, 0.7, 0.66), crease * 0.4); vec3 nl = mix(uSkin, vec3(0.93, 0.7, 0.64), 0.42); nl = mix(nl, vec3(0.95, 0.86, 0.8), moon * 0.6 + edge * 0.75); sk = mix(sk, nl, nailK); sk *= 1.0 - rim * 0.32;
-      diffuseColor.rgb = sk;`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor * (0.92 + 0.16 * blot), 0.24, nailK);')
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      { float hh = (ns(vRest * 620.0) * 0.5 + ns(vRest * 1500.0) * 0.3 + crease * -0.6) * 0.00016 * (1.0 - nailK) - rim * 0.0004; vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition), r1 = cross(py, normal), r2 = cross(normal, px); float dt = dot(px, r1); vec3 gr = sign(dt) * (dFdx(hh) * r1 + dFdy(hh) * r2); normal = normalize(abs(dt) * normal - gr); }`);
-  };
-  lit.push(m); return m;
-}
-
 // A shirt cuff and a dark sleeve. At the wrist it turns with the hand; further back it bends towards the elbow, and fades out before it gets there.
-function cuff(side) {
-  const bend = { value: V(0, 0, 0) }, mats = [], cloth = (o, fades) => { const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, transparent: true, forceSinglePass: true, ...o }); mats.push(m); lit.push(m); m.customProgramCacheKey = () => 'sleeve' + !!fades;
+function cuff(side, bend, back) { // back: how far up the arm it has slipped
+  const mats = [], cloth = (o, fades) => { const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, transparent: true, forceSinglePass: true, ...o }); mats.push(m); lit.push(m); m.customProgramCacheKey = () => 'sleeve' + !!fades;
     m.onBeforeCompile = (s) => { s.uniforms.uBend = bend; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      uniform vec3 uBend; varying float vBack;
-      vec3 bent(vec3 p, float z) { float a = length(uBend); if (a < 0.0005) return p; vec3 k = uBend / a; a *= smoothstep(0.004, 0.085, z); return p * cos(a) + cross(k, p) * sin(a) + k * dot(k, p) * (1.0 - cos(a)); }`)
+      varying float vBack; ${BENT}`)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = bent(objectNormal, position.z);').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = bent(transformed, position.z); vBack = position.z;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBack;'); if (fades) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1.0 - smoothstep(0.17, 0.245, vBack);'); };
     return m; };
   const shirt = cloth({ color: 0xf1ece2, roughness: 0.85 }), coat = cloth({ color: 0x17151a, roughness: 0.92 }, true), gold = cloth({ color: 0xd9a748, metalness: 1, roughness: 0.3 });
-  const g = new THREE.Group(), tube = (pts, m, folds) => { const geo = new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), 40).rotateX(Math.PI / 2).scale(1.16, 0.84, 1);
+  const g = new THREE.Group(), tube = (pts, m, folds) => { const geo = new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), 40).rotateX(Math.PI / 2).scale(1.16, 0.9, 1);
     if (folds) { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), a = Math.atan2(p.getY(i), p.getX(i)), k = 1 + 0.028 * THREE.MathUtils.smoothstep(z, 0.05, 0.12) * Math.sin(z * 150 + 1.6 * Math.sin(a) + 0.9 * Math.sin(2 * a + 1)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, z); } geo.computeVertexNormals(); }
-    const o = new THREE.Mesh(geo, m); o.frustumCulled = false; g.add(o); };
+    geo.translate(0, 0, back); const o = new THREE.Mesh(geo, m); o.frustumCulled = false; g.add(o); };
   const long = []; for (let z = 0.05; z <= 0.2501; z += 0.0065) long.push([0.041 + (z - 0.05) * 0.062, z]);
   tube([[0.0285, 0.05], [0.0305, 0.012], [0.0312, 0.008], [0.0325, 0.0085], [0.0335, 0.014], [0.035, 0.05]], shirt); tube([[0.034, 0.05], [0.036, 0.03], [0.0375, 0.026], [0.0395, 0.028], ...long], coat, true);
-  for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 14, 10).scale(1, 0.5, 1).translate(side * 0.03, -0.0235, 0.046 + i * 0.013), gold); b.frustumCulled = false; g.add(b); }
-  g.userData = { bend, mats }; return g;
+  for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 14, 10).scale(1, 0.5, 1).translate(side * 0.03, -0.0252, back + 0.046 + i * 0.013), gold); b.frustumCulled = false; g.add(b); }
+  g.userData = { mats }; return g;
 }
 
-async function build(side) {
+const pair = {};
+async function build(side, renderer) {
   const g = await loader.loadAsync('hands/' + side + '.glb'), root = g.scene; let mesh; root.traverse((o) => { if (o.isSkinnedMesh) mesh = o; }); mesh.frustumCulled = false; root.updateMatrixWorld(true);
   const bones = {}, bind = {}; for (const b of mesh.skeleton.bones) { bones[b.name] = b; bind[b.name] = b.matrix.clone(); }
   // Each joint as seen from the one before it
   const local = {}, wristInv = bind.wrist.clone().invert(); for (const c of CHAINS) c.forEach((n, i) => { local[n] = (i ? bind[c[i - 1]].clone().invert() : wristInv.clone()).multiply(bind[n]); });
-  const inMesh = mesh.matrixWorld.clone().invert(), nails = CHAINS.map((c) => { const t = c[c.length - 1]; return inMesh.clone().multiply(bones[t].matrixWorld).invert(); }); mesh.material.dispose(); mesh.material = skin(nails);
-  mesh.material.customProgramCacheKey = () => 'skin'; const sleeve = cuff(side === 'left' ? 1 : -1); root.add(sleeve); return { root, mesh, bones, local, sleeve, side };
+  // The skin is measured from the wrist, made rounder, and carried on up the arm
+  const s = side === 'left' ? 1 : -1, bend = { value: V(0, 0, 0) }, home = mesh.matrixWorld.clone().invert().multiply(bones.wrist.matrixWorld), old = mesh.geometry; mesh.geometry = shapeHand(old, home.clone().invert(), mesh.skeleton.bones.indexOf(bones.wrist), s); old.dispose(); mesh.material.dispose(); mesh.material = skin(bend); lit.push(mesh.material); mesh.bindMatrix.copy(home);
+  pair[side] = mesh.geometry; if (s > 0) { const at = bones.wrist.matrixWorld.clone(); pair.joints = CHAINS.flat().map((n) => at.clone().invert().multiply(bones[n].matrixWorld).invert()); } if (pair.left && pair.right) paintSkin(renderer, pair.left, pair.right, pair.joints);
+  const sleeve = cuff(s, bend, s > 0 ? 0.05 : 0.012); root.add(sleeve); return { root, mesh, bones, local, sleeve, side, bend };
 }
 
 const W = new THREE.Matrix4(), M = new THREE.Matrix4(), one = V(1, 1, 1), ts = V(0, 0, 0), p1 = V(0, 0, 0), p2 = V(0, 0, 0), p3 = V(0, 0, 0), q1 = new THREE.Quaternion(), UP = V(0, 1, 0), BACK = V(0, 0, 1);
 const FORE = 0.255, UPPER = 0.29;                 // from wrist to elbow, and from elbow to shoulder
 const held = {}; for (const side of ['left', 'right']) { const s = side === 'left' ? -1 : 1; held[side] = {}; for (const n in HOLD) held[side][n] = HOLD[n].map(([x, y, z, a, b, c, d]) => ({ p: V(x * s, y, z), q: new THREE.Quaternion(a, b * s, c * s, d) })); }
-export async function makeHand(side) {
-  const h = await build(side), s = side === 'left' ? 1 : -1, now = { f: [...POSES.rest.f], thumb: [...POSES.rest.thumb], open: 0.05 }, press = [0, 0, 0, 0, 0]; h.root.visible = false; h.sleeve.matrixAutoUpdate = false;
+export async function makeHand(side, renderer) {
+  const h = await build(side, renderer), s = side === 'left' ? 1 : -1, now = { f: [...POSES.rest.f], thumb: [...POSES.rest.thumb], open: 0.05 }, press = [0, 0, 0, 0, 0]; h.root.visible = false; h.sleeve.matrixAutoUpdate = false;
   // Every way of moving the hand sets goals; what is shown glides from one way to the next, so changing from controller to bare hand never jumps.
   const goal = {}, was = {}; for (const n in h.bones) { goal[n] = { p: V(0, 0, 0), q: new THREE.Quaternion() }; was[n] = { p: V(0, 0, 0), q: new THREE.Quaternion() }; }
-  let how = '', t = 1; const set = (n, m) => m.decompose(goal[n].p, goal[n].q, ts), wrist = h.bones.wrist, { bend, mats } = h.sleeve.userData; mats.push(h.mesh.material); h.alpha = 0;
+  let how = '', t = 1; const set = (n, m) => m.decompose(goal[n].p, goal[n].q, ts), wrist = h.bones.wrist, { mats } = h.sleeve.userData, bend = h.bend; mats.push(h.mesh.material); h.alpha = 0; if (side === 'left') { h.watch = makeWatch((m) => lit.push(m), mats); h.root.add(h.watch.group); }
   function show(kind, dt) {
     if (kind !== how) { if (how && h.alpha > 0.05 && dt !== undefined) { for (const n in goal) { was[n].p.copy(h.bones[n].position); was[n].q.copy(h.bones[n].quaternion); } t = 0; } else t = 1; how = kind; }
     t = dt === undefined ? 1 : Math.min(1, t + dt / 0.24); const k = t * t * (3 - 2 * t); for (const n in goal) { const b = h.bones[n], g = goal[n]; if (k === 1) { b.position.copy(g.p); b.quaternion.copy(g.q); } else { b.position.copy(was[n].p).lerp(g.p, k); b.quaternion.copy(was[n].q).slerp(g.q, k); } b.scale.set(1, 1, 1); }
     h.sleeve.matrix.compose(wrist.position, wrist.quaternion, one); h.sleeve.matrixWorldNeedsUpdate = true;
   }
-  h.fade = (on, dt) => { h.alpha = THREE.MathUtils.clamp(h.alpha + (on ? dt : -dt) / 0.2, 0, 1); for (const m of mats) m.opacity = h.alpha; h.root.visible = h.alpha > 0.01; };
+  h.fade = (on, dt) => { h.alpha = THREE.MathUtils.clamp(h.alpha + (on ? dt : -dt) / 0.2, 0, 1); for (const m of mats) m.opacity = h.alpha * (m.userData.most || 1); h.root.visible = h.alpha > 0.01; };
   h.pose = (want, at, dt) => { // bend towards a pose, with the wrist at a place
     const k = dt === undefined ? 1 : 1 - Math.exp(-dt * 16); want.f.forEach((v, i) => { now.f[i] += (v - now.f[i]) * k; }); want.thumb.forEach((v, i) => { now.thumb[i] += (v - now.thumb[i]) * k; }); now.open += (want.open - now.open) * k;
     W.compose(at.position, at.quaternion, one); set('wrist', W);
@@ -109,7 +100,7 @@ export async function makeHand(side) {
   const now3 = V(0, 0, 0); h.arm = (eye, facing, dt) => {
     q1.setFromAxisAngle(UP, facing); const shoulder = p1.set(-s * 0.17, -0.21, 0.05).applyQuaternion(q1).add(eye), to = shoulder.sub(wrist.position), far = Math.max(0.08, to.length()), dir = to.normalize(), L = Math.min(far, FORE + UPPER - 0.004), x = (FORE * FORE + L * L - UPPER * UPPER) / (2 * L), out = Math.sqrt(Math.max(0, FORE * FORE - x * x));
     const pole = p2.set(-s * 0.55, -1, 0.3).applyQuaternion(q1); pole.addScaledVector(dir, -pole.dot(dir)).normalize(); const elbow = p3.copy(dir).multiplyScalar(x).addScaledVector(pole, out).normalize().applyQuaternion(q1.copy(wrist.quaternion).invert());
-    const a = Math.min(1.05, BACK.angleTo(elbow) * 0.85); pole.crossVectors(BACK, elbow); if (pole.lengthSq() > 1e-8) pole.normalize().multiplyScalar(a); now3.lerp(pole, dt === undefined ? 1 : 1 - Math.exp(-dt * 14)); bend.value.copy(now3); h.bend = now3.length();
+    const a = Math.min(1.05, BACK.angleTo(elbow) * 0.85); pole.crossVectors(BACK, elbow); if (pole.lengthSq() > 1e-8) pole.normalize().multiplyScalar(a); now3.lerp(pole, dt === undefined ? 1 : 1 - Math.exp(-dt * 14)); bend.value.copy(now3); h.bend = now3.length(); if (h.watch) h.watch.update(wrist, now3);
   };
   // Where finger and thumb meet when they close, seen from the controller
   { gripWrist(side, h.root.userData.w = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }); h.pose(POSES.pinch, h.root.userData.w); h.pinchAt = goal['index-finger-tip'].p.clone().lerp(goal['thumb-tip'].p, 0.5); h.pose(POSES.rest, h.root.userData.w); how = ''; }

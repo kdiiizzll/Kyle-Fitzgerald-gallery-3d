@@ -98,7 +98,7 @@ export async function makeGramophone(changed = () => {}) {
   const cabinet = new THREE.Mesh(new THREE.BoxGeometry(LONG, 1.65, DEEP), hidden); cabinet.position.y = 0.825; cabinet.userData.console = true; group.add(cabinet); hits.push(cabinet);
 
   // ---------- State ----------
-  let on = null, needle = 0, speed = 0, spin = 0, held = null, last = 'bach', time = 0, spot = null, seen = 1, warm = 0, here = true; const p = V(0, 0, 0), q = new THREE.Quaternion(), flat = new THREE.Quaternion(), Y = V(0, 1, 0), up = V(0, 1, 0), ghost = V(0, 0, 0);
+  const ONE = V(1, 1, 1); let on = null, needle = 0, speed = 0, spin = 0, held = null, last = 'bach', time = 0, spot = null, seen = 1, warm = 0, here = true; const p = V(0, 0, 0), q = new THREE.Quaternion(), flat = new THREE.Quaternion(), Y = V(0, 1, 0), up = V(0, 1, 0), ghost = V(0, 0, 0);
   try { const s = localStorage.getItem('gallery-record'); if (RECORDS.some((r) => r.id === s)) last = s; } catch { /* storage blocked */ }
   const find = (id) => records.find((r) => r.id === id), buzz = (w, a, ms) => { try { const g = w && w.src && w.src.gamepad, h = g && (g.hapticActuators || [])[0]; if (h) h.pulse(a, ms); } catch { /* no rumble */ } };
   function send(rec, to) { rec.state = 'fly'; rec.to = to; rec.t = 0; rec.p0 = rec.mesh.position.clone(); rec.q0 = rec.mesh.quaternion.clone(); rec.inSleeve = rec.p0.distanceTo(rec.homeAt(0)) < 0.08; }
@@ -116,7 +116,8 @@ export async function makeGramophone(changed = () => {}) {
   return {
     group, wake, get hits() { return here ? hits : []; }, get here() { return here; }, records, get on() { return on && on.id; }, get held() { return held && held.rec.id; }, get needle() { return needle; }, get spot() { return spot; }, get busy() { return !!on || !!held || records.some((r) => r.state === 'fly' && r.to === 'plate'); }, tap, plate: PLATE,
     again() { if (!on) lay(find(last)); },
-    holding: (w) => !!held && held.w === w, rim: (out) => { const m = held.rec.mesh; return group.localToWorld(out.set(0, 0, 0.143).applyQuaternion(m.quaternion).add(m.position)); },      // where the hand takes hold of the record
+    holding: (w) => !!held && held.w === w,
+    lying: (out) => { const m = held.rec.mesh; group.updateWorldMatrix(true, false); return out.compose(m.position, m.quaternion, ONE).premultiply(group.matrixWorld); },      // how the record in the hand lies
     place(hall, house) { // against an empty bay on the left of the Entrance Hall, in view from the doors; its music follows you through the other halls
       seen = 0.2 + 0.8 * house; here = group.visible = hall.id === 'entrance';
       if (held) { send(held.rec, 'home'); held = null; } if (!here) return;
