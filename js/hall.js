@@ -98,9 +98,10 @@ export function fetchHall(id) {                       // also used to fetch the 
 }
 const haloMap = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,205,120,0.9)'); r.addColorStop(0.18, 'rgba(255,170,80,0.34)'); r.addColorStop(1, 'rgba(255,140,50,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 
+const BENCHES = { gospel: [[-1.5, -11], [1.5, -11]], judgement: [[0, -7], [0, -15]], salon: [[0, -7], [0, -15]] };
 export async function openHall(id, renderer, onProgress) {
   const step = (f) => onProgress && onProgress(f); step(0.02);
-  const [info, bin] = await fetchHall(id); step(0.25);
+  const [info, bin] = await fetchHall(id); step(0.25); info.mats = info.mats.filter((m) => !(m.map && Math.abs(m.sz[1] - 0.17) < 0.002));      // the first, flat nameplates: labels.js makes better ones
   const urls = new Set(), wait = []; let got = 0; const tick = (p) => p.then((v) => { got++; step(0.25 + 0.7 * got / wait.length); return v; });
   info.mats.forEach((m) => { if (m.kind === 'art') urls.add('art/' + m.work + '.jpg'); if (m.map) urls.add('halls/' + m.map); }); const tex = {}, rel = {};
   urls.forEach((u) => wait.push(tick(picture(u, u.startsWith('art/'))).then((t) => { tex[u] = t; }))); new Set(info.mats.map((m) => m.relief).filter(Boolean)).forEach((u) => wait.push(tick(relief(renderer, 'halls/' + u)).then((t) => { rel[u] = t.texture; })));
@@ -125,6 +126,8 @@ export async function openHall(id, renderer, onProgress) {
   const hit = new THREE.MeshBasicMaterial({ visible: false }), pane = (w, h, x, y, z, nx, nz) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), hit); o.position.set(x + nx * 0.06, y, z + nz * 0.06); o.rotation.y = Math.atan2(nx, nz); scene.add(o); geos.push(o.geometry); return o; };
   for (const a of info.arts) { const o = pane(a.w, a.h, ...a.p, a.n[0], a.n[2]), d = Math.max(2.4, a.h * 1.15, a.w * 0.95); o.userData = { title: a.title, view: { x: a.p[0] + a.n[0] * d, z: a.p[2] + a.n[2] * d, yaw: Math.atan2(a.n[0], a.n[2]) } }; arts.push(o); }
   for (const d of info.doors) { const o = pane(d.w, d.h, d.x, d.h / 2, d.z, 0, 1); o.userData = { door: d }; doors.push(o); }
+  // Benches to sit on: each runs from front to back, 64 cm wide
+  const seats = (BENCHES[id] || []).map(([x, z]) => { const o = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.62, 2.28), hit); o.position.set(x, 0.31, z); o.userData.seat = { x, z }; scene.add(o); geos.push(o.geometry); return o; });
   const glows = info.halos.map(([x, y, z, k, a]) => { const m = new THREE.SpriteMaterial({ map: haloMap, blending: THREE.AdditiveBlending, depthWrite: false, opacity: a * 0.8, toneMapped: false }), o = new THREE.Sprite(m); o.position.set(x, y, z); o.scale.setScalar(k); o.renderOrder = 6; o.userData.a = a * 0.8; mats.push(m); scene.add(o); return o; });
 
   // ---------- The hall seen in its own polish ----------
@@ -144,5 +147,5 @@ export async function openHall(id, renderer, onProgress) {
   function nearest(x, z) { if (walkable(x, z)) return { x, z }; let best = null, bd = 1e9; for (let c = 0; c < ok.length; c++) if (ok[c]) { const X = P.x0 + (c % P.w + 0.5) * P.S, Z = P.z0 + (Math.floor(c / P.w) + 0.5) * P.S, d = (X - x) ** 2 + (Z - z) ** 2; if (d < bd) { bd = d; best = { x: X, z: Z }; } } return best; }
   const block = (f) => { for (let c = 0; c < ok.length; c++) if (ok[c] && f(P.x0 + (c % P.w + 0.5) * P.S, P.z0 + (Math.floor(c / P.w) + 0.5) * P.S)) ok[c] = 0; };      // something has been stood here
   step(1);
-  return { id, info, scene, arts, doors, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, use, close() { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
+  return { id, info, scene, arts, doors, seats, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, use, close() { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
 }

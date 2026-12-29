@@ -5,6 +5,7 @@ import { board, sign } from './cards.js';
 import { music } from './music.js';
 import { makeGramophone } from './gramophone.js';
 import { makeBible, wakeSound, LEAF } from './bible.js';
+import { makeLabels, READ } from './labels.js';
 import { hands, makeHand, gripWrist, POSES } from './hands.js';
 
 const $ = (id) => document.getElementById(id);
@@ -23,7 +24,7 @@ const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 90);
 const rig = new THREE.Group();                   // the visitor: feet on the floor, camera inside
 rig.add(camera); scene.add(rig);
 const soft = new THREE.HemisphereLight(0xfff0d8, 0x4a3520, 1); scene.add(soft);      // only for the hands, the controllers and the record player: the halls carry their own light
-let yaw = 0, pitch = 0, world = null, gram = null, bible = null, over = null;      // gram: the record player; over: the record under the mouse
+let yaw = 0, pitch = 0, world = null, gram = null, bible = null, labels = null, over = null;      // gram: the record player; over: the record under the mouse
 const HOME = { x: 0, z: 3.3 }, walkable = (x, z) => !!world && world.walkable(x, z), inside = (x, z) => !world || world.inside(x, z);
 rig.position.set(HOME.x, 0, HOME.z);
 camera.position.y = EYE;
@@ -66,9 +67,9 @@ const veil = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
 }));
 veil.frustumCulled = false; veil.renderOrder = 999; veil.visible = false; scene.add(veil);
 let blink = null;                                // { t, act } : close, act, open
-function jump(x, z, face) {
+function jump(x, z, face, look, bench) {
   if (blink) return;
-  const act = () => { if (face !== undefined) turnBy(renderer.xr.isPresenting ? face - headYaw() : face - yaw); if (!renderer.xr.isPresenting && face !== undefined) pitch = 0; placeHead(x, z); };
+  const act = () => { standUp(); if (face !== undefined) turnBy(renderer.xr.isPresenting ? face - headYaw() : face - yaw); if (!renderer.xr.isPresenting && face !== undefined) pitch = 0; placeHead(x, z); if (bench) sitDown(x, z); };
   blink = { t: 0, act };
 }
 
@@ -76,11 +77,24 @@ function jump(x, z, face) {
 // Sitting down, or a headset whose floor is set wrong, would leave the visitor's eyes near the ground: lift them to standing height.
 const STAND = 1.7; let measured = 0, lift = 0, away = 0, taller = 0;
 try { taller = Math.max(-0.6, Math.min(0.6, Number(localStorage.getItem('gallery-taller')) || 0)); } catch { /* storage blocked */ }
-function setHeight() { measured = camera.position.y; lift = measured < STAND || measured > 2.15 ? STAND - measured : 0; away = 0; rig.position.y = lift + taller; }
-function changeHeight(d) { taller = Math.round(Math.max(-0.6, Math.min(0.6, taller + d)) * 10) / 10; rig.position.y = lift + taller; try { localStorage.setItem('gallery-taller', taller); } catch { /* storage blocked */ } }
+function setHeight() { measured = camera.position.y; away = 0; if (seat) { rig.position.y = SIT + taller - measured; return; } lift = measured < STAND || measured > 2.15 ? STAND - measured : 0; rig.position.y = lift + taller; }
+function changeHeight(d) { taller = Math.round(Math.max(-0.6, Math.min(0.6, taller + d)) * 10) / 10; rig.position.y = seat ? SIT + taller - measured : lift + taller; try { localStorage.setItem('gallery-taller', taller); } catch { /* storage blocked */ } }
 function watchHeight(dt) { // stood up or sat down since: measure again, behind a blink. A quick crouch is left alone.
+  if (seat) { // sitting down for real as well changes nothing; getting up, or stepping away, stands you up here too
+    const d = camera.position.y - measured; readHead(); const left = Math.hypot(head.x - seat.x, head.z - seat.z) > 0.75; away = left || Math.abs(d) > 0.28 ? away + dt : 0;
+    if (away > 0.8 && !blink) blink = { t: 0, act: () => { if (left || d > 0) standUp(); setHeight(); } }; return;
+  }
   const d = camera.position.y - measured, rose = d > 0.12 && lift > 0.05, sank = d < -0.3;
   away = rose || sank ? away + dt : 0; if (away > (rose ? 1.2 : 3) && !blink) blink = { t: 0, act: setHeight };
+}
+
+// ---------- Sitting on a bench ----------
+let seat = null; const SIT = 1.3;                 // where one sits, and how high one's eyes are then
+function sitDown(x, z) { seat = { x, z }; if (renderer.xr.isPresenting) setHeight(); }
+function standUp() { if (!seat) return; seat = null; if (renderer.xr.isPresenting) setHeight(); }
+function sitAt(h, go) { // facing the nearest painting that lies most in the direction one is already looking
+  const b = h.bench, x = b.x, z = b.z + Math.max(-0.75, Math.min(0.75, h.point.z - b.z)), a = renderer.xr.isPresenting ? headYaw() : yaw; let list = world.info.arts.map((q) => ({ far: Math.hypot(q.p[0] - x, q.p[2] - z), yaw: Math.atan2(x - q.p[0], z - q.p[2]), up: q.p[1] - SIT })); const least = Math.min(...list.map((q) => q.far)); list = list.filter((q) => q.far < least * 1.35).sort((p, q) => Math.cos(q.yaw - a) - Math.cos(p.yaw - a));
+  go(x, z, list[0].yaw, Math.atan2(list[0].up, list[0].far) * 0.75, true);
 }
 
 let lightsOn = true;
@@ -100,8 +114,10 @@ function clearPath(x0, z0, x1, z1) {
 function aim(o, d) {
   ray.set(o, d); ray.far = 45;
   if (bible.state === 'held') { const p = ray.intersectObject(bible.pageHit, false)[0]; if (p && bible.open > 0.9) { const q = bible.uvOf(bible.book.worldToLocal(p.point.clone())); if (bible.on(q)) return { kind: 'page', point: p.point, q }; } }
-  const all = ray.intersectObjects([...world.arts, ...world.doors, ...gram.hits, ...(bible.state === 'stand' ? bible.hits : [])], false); let hit = all[0]; if (hit && hit.object.userData.console) hit = all.find((h) => h.object.userData.record) || hit;
+  const all = ray.intersectObjects([...world.arts, ...world.doors, ...world.seats, ...labels.hits, ...gram.hits, ...(bible.state === 'stand' ? bible.hits : [])], false); let hit = all[0]; if (hit && hit.object.userData.console) hit = all.find((h) => h.object.userData.record) || hit;
   const t = d.y < -0.02 ? -o.y / d.y : Infinity;
+  if (hit && hit.object.userData.seat) return { kind: 'seat', point: hit.point, bench: hit.object.userData.seat };
+  if (hit && hit.object.userData.label) return { kind: 'label', point: hit.point, label: hit.object.userData.label };
   if (hit && hit.object.userData.bible) return { kind: 'bible', point: hit.point };
   if (hit && hit.object.userData.record) return { kind: 'record', point: hit.point, record: hit.object.userData.record };
   if (hit && hit.object.userData.console) return { kind: 'console', point: hit.point };
@@ -119,6 +135,8 @@ function choose(h, glide) {
   else if (h.kind === 'bible') { if (glide) takeOnScreen(); }
   else if (h.kind === 'console') { const s = gram.spot, p = world.nearest(glide ? s.back + Math.max(0, 1.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect) - 1.5) : s.x, s.z);      // further back on a narrow screen, to see all of it
     (glide || jump)(p.x, p.z, s.yaw, -0.24); }
+  else if (h.kind === 'seat') sitAt(h, glide || jump);
+  else if (h.kind === 'label') { const l = h.label, d = camera.aspect < 0.95 && glide ? READ + 0.1 : READ, p = world.nearest(l.x + l.dx * d, l.z + l.dz * d); (glide || jump)(p.x, p.z, l.yaw, -0.8); }
   else if (h.kind === 'art') {
     // Stand back at the painting's best distance, or as near to it as there is floor.
     const v = h.art.view, p = world.nearest(v.x, v.z); if (p) (glide || jump)(p.x, p.z, v.yaw);
@@ -259,7 +277,8 @@ function headsetFrame(dt) {
   }
   watchHeight(dt);
   const moving = mx || mz;
-  if (moving) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), k = WALK * dt; step((mx * c + mz * s) * k, (mz * c - mx * s) * k); }
+  if (moving && seat) { if (!blink) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), p = world.nearest(seat.x + (mx * c + mz * s) * 0.9, seat.z + (mz * c - mx * s) * 0.9); jump(p.x, p.z); } }
+  else if (moving) { const a = headYaw(), c = Math.cos(a), s = Math.sin(a), k = WALK * dt; step((mx * c + mz * s) * k, (mz * c - mx * s) * k); }
   if (moving) { walked += dt; throughDoor(); }
   const edge = veil.material.uniforms.uEdge; edge.value += ((moving ? 0.8 : 0) - edge.value) * Math.min(1, dt * 7);
   const live = wands.filter((w) => w.src);
@@ -282,7 +301,7 @@ addEventListener('keydown', (e) => { if (!isOpen() || e.ctrlKey || e.metaKey) re
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 const aimScreen = (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); return aim(ray.ray.origin.clone(), ray.ray.direction.clone()); };
-function glide(x, z, face, look = 0) { readHead(); const turn = face === undefined ? 0 : Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)); glideTo = { x0: head.x, z0: head.z, x, z, y0: yaw, turn, p0: pitch, p1: face === undefined ? pitch : look, t: 0, len: Math.max(0.7, Math.hypot(x - head.x, z - head.z) / 5) }; }
+function glide(x, z, face, look = 0, bench) { readHead(); standUp(); marker.visible = false; const turn = face === undefined ? 0 : Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)); glideTo = { bench, x0: head.x, z0: head.z, x, z, y0: yaw, turn, p0: pitch, p1: face === undefined ? pitch : look, t: 0, len: Math.max(0.7, Math.hypot(x - head.x, z - head.z) / 5) }; }
 view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, far: 0 }; if (world && isOpen() && bible.holder === 'screen' && sheet.up) { const h = aimScreen(e); if (h && h.kind === 'page') { drag.q = h.q; if (bible.on(h.q) === 'page') { reading.by = 'screen'; reading.how = 'hold'; reading.dir = h.q.side; reading.long = 0; } } } try { view.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ } });
 view.addEventListener('pointermove', (e) => {
   if (!world || !isOpen()) return;
@@ -306,9 +325,9 @@ function screenFrame(dt) {
   if (glideTo) {
     const g = glideTo; g.t = Math.min(1, g.t + dt / g.len); const s = g.t * g.t * (3 - 2 * g.t);
     yaw = g.y0 + g.turn * s; pitch = g.p0 + (g.p1 - g.p0) * s; rig.rotation.y = yaw; placeHead(g.x0 + (g.x - g.x0) * s, g.z0 + (g.z - g.z0) * s);
-    if (g.t >= 1) glideTo = null;
+    if (g.bench && !seat && g.t > 0.6) sitDown(g.x, g.z); if (g.t >= 1) glideTo = null;
   }
-  rig.rotation.y = yaw; camera.rotation.x = pitch;
+  rig.rotation.y = yaw; camera.rotation.x = pitch; if ((mx || mz) && seat) standUp(); camera.position.y += ((seat ? SIT : EYE) - camera.position.y) * Math.min(1, dt * 5);
   if (mx || mz) { const l = Math.hypot(mx, mz), k = 2.6 * dt / l, c = Math.cos(yaw), s = Math.sin(yaw); step((mx * c + mz * s) * k, (mz * c - mx * s) * k); }
   if (mx || mz) throughDoor();
   for (const s in models) models[s].root.visible = false; camera.updateMatrixWorld(); holdBible(dt);
@@ -317,12 +336,13 @@ function screenFrame(dt) {
 // ---------- Going from hall to hall ----------
 const curtain = { now: 1, to: 1, time: 0.35 }; let busy = false, walked = 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const props = () => (gram ? [gram.group, bible.stand, bible.book].filter((o) => o.visible && o.parent === scene) : []);
+const props = () => (gram ? [gram.group, bible.stand, bible.book, labels.group].filter((o) => o.visible && o.parent === scene) : []);
 function redraw() { const v = veil.visible, m = marker.visible, c = cards.visible; veil.visible = marker.visible = cards.visible = false; wands.forEach((w) => { w.line.visible = false; }); rig.visible = false; const away = props(); for (const o of away) o.visible = false; world.reflect(scene); for (const o of away) o.visible = true; rig.visible = true; veil.visible = v; marker.visible = m; cards.visible = c; }
 async function load(id, onProgress) {
   const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel)]), old = world;
-  if (old) { scene.remove(old.scene); old.close(); }
-  world = next; scene.add(world.scene); redraw(); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); 
+  const tags = await makeLabels(next, renderer); if (old) { scene.remove(old.scene); old.close(); }
+  if (labels) { scene.remove(labels.group); labels.close(); }
+  world = next; scene.add(world.scene); redraw(); labels = tags; scene.add(labels.group); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value);
   world.info.doors.forEach((d) => { if (d.to !== id) fetchHall(d.to).catch(() => {}); });      // have the next halls ready
 }
 async function enter(id, from) {
@@ -330,7 +350,7 @@ async function enter(id, from) {
   try {
     curtain.time = 0.35; curtain.to = 1; showCard(sign(door ? door.name : 'The Gallery', 'Opening the doors', 2.6)); await wait(420); await load(id);
     // Going back a hall, arrive beside the door that leads on again; otherwise come in at the near end.
-    const back = from && world.info.doors.find((d) => d.to === from && !d.back), p = back ? world.nearest(back.x, back.z + 1.5) : world.home; const face = back ? Math.PI : world.home.yaw; pitch = 0;
+    const back = from && world.info.doors.find((d) => d.to === from && !d.back), p = back ? world.nearest(back.x, back.z + 1.5) : world.home; const face = back ? Math.PI : world.home.yaw; pitch = 0; standUp();
     if (renderer.xr.isPresenting) turnBy(face - headYaw()); else rig.rotation.y = yaw = face; placeHead(p.x, p.z);
   } catch (e) { console.error(e); showCard(sign('The door is stuck', 'Check your connection and try again', 2.6)); await wait(2200); }
   hideCard(); curtain.time = 0.9; curtain.to = 0; busy = false;
@@ -344,7 +364,7 @@ const notice = card(1.3, 0.5), guide = card(0.95, 1.19); let guideFor = 0;
 function ahead(m, dist, drop) { readHead(); const a = renderer.xr.isPresenting ? headYaw() : yaw; m.position.set(head.x - Math.sin(a) * dist, head.y - drop, head.z - Math.cos(a) * dist); m.rotation.set(0, a, 0); }
 function showCard(map) { if (notice.material.map) notice.material.map.dispose(); notice.material.map = map; notice.material.needsUpdate = true; ahead(notice, 2, 0.05); notice.userData.on = true; }
 function hideCard() { notice.userData.on = false; }
-function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn, or change height', 'Flick the right stick sideways, or up and down.'], ['Jump ahead', 'Point at the floor or a painting and pull the trigger.'], ['Play a record', 'In the Entrance Hall, lay one on the record player.'], ['Read the Bible', 'Take it from the Entrance Hall with a squeeze. Your other hand turns the pages.'], ['Change halls', 'Walk up to a door, or point and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
+function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn, or change height', 'Flick the right stick sideways, or up and down.'], ['Jump ahead, or sit down', 'Point at the floor, a painting, its stand or a bench, and pull the trigger.'], ['Play a record', 'In the Entrance Hall, lay one on the record player.'], ['Read the Bible', 'Take it from the Entrance Hall with a squeeze. Your other hand turns the pages.'], ['Change halls', 'Walk up to a door, or point and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
 function placeCards(dt) {
   if (guideFor > 0) { guideFor -= dt; if (walked > 1.2) guideFor = Math.min(guideFor, 0.5); if (!renderer.xr.isPresenting) guideFor = 0; }
   for (const [m, on] of [[notice, !!notice.userData.on], [guide, guideFor > 0]]) { m.material.opacity += ((on ? 1 : 0) - m.material.opacity) * Math.min(1, dt * 8); m.visible = m.material.opacity > 0.02; }
@@ -363,11 +383,11 @@ async function enterVR() {
   } catch (e) { if (!isOpen()) music.leave(); $('note').textContent = 'The headset did not open VR (' + e.message + '). Close other VR apps and press the button again.'; $('note').hidden = false; }
 }
 renderer.xr.addEventListener('sessionstart', () => {
-  readHead(); xrStart = 3; gram.wake(); bible.wake(); if (bible.state === 'held') bible.back(scene); bibleLabel(); rig.userData.from = { x: head.x, z: head.z, yaw };
+  readHead(); xrStart = 3; gram.wake(); bible.wake(); if (bible.state === 'held') bible.back(scene); bibleLabel(); const up = seat ? world.nearest(head.x, head.z) : head; seat = null; rig.userData.from = { x: up.x, z: up.z, yaw };
   glideTo = null; keys.clear(); renderer.xr.setFoveation(0.4);
 });
 renderer.xr.addEventListener('sessionend', () => {
-  readHead(); const x = head.x, z = head.z; yaw = headYaw(); pitch = 0; if (bible.state === 'held') bible.back(scene); reading.by = null; bible.riffle(0); bibleLabel();
+  readHead(); const up = seat ? world.nearest(head.x, head.z) : head, x = up.x, z = up.z; seat = null; yaw = headYaw(); pitch = 0; if (bible.state === 'held') bible.back(scene); reading.by = null; bible.riffle(0); bibleLabel();
   camera.position.set(0, EYE, 0); camera.rotation.set(0, 0, 0); camera.scale.set(1, 1, 1); rig.rotation.y = yaw; rig.position.set(x, 0, z);
   if (!walkable(x, z)) rig.position.set(HOME.x, 0, HOME.z);
   veil.material.uniforms.uEdge.value = 0; marker.visible = false; resize(); music.rest(document.hidden);
@@ -402,7 +422,7 @@ function frame() {
   const want = lightsOn ? 1 : 0.12;
   const house = shared.uHouse;
   if (world && house.value !== want) { house.value += (want - house.value) * Math.min(1, dt * 4); if (Math.abs(house.value - want) < 0.01) { house.value = want; redraw(); } world.glows.forEach((g) => { g.material.opacity = g.userData.a * (0.25 + 0.75 * house.value); }); }
-  soft.intensity = 1 * (0.2 + 0.8 * house.value); if (gram) { hands.lit(world.room, 0.25 + 0.75 * house.value); gram.update(dt, house.value, hot, readHead()); bible.update(dt, house.value); }
+  soft.intensity = 1 * (0.2 + 0.8 * house.value); if (gram) { hands.lit(world.room, 0.25 + 0.75 * house.value); gram.update(dt, house.value, hot, readHead()); bible.update(dt, house.value); labels.light(house.value); }
   veil.visible = fade.value > 0.001 || veil.material.uniforms.uEdge.value > 0.01;
   placeCards(dt);
   renderer.render(scene, camera);
@@ -412,4 +432,4 @@ load(new URLSearchParams(location.search).get('hall') || 'entrance', (f) => { $(
   $('loading').hidden = true; $('ready').hidden = false; checkVR(); renderer.setAnimationLoop(frame);
 }).catch((e) => { console.error(e); $('loading').textContent = 'The gallery could not load. Check your connection and refresh the page.'; });
 export { renderer, scene, camera, rig, checkVR, enter, load, veil, curtain, shared };
-export const hall = () => world, player = () => gram, holyBible = () => bible, handModels = models, onSheet = sheet, touchPoint = fingertip, handSets = wands;
+export const hall = () => world, player = () => gram, holyBible = () => bible, handModels = models, onSheet = sheet, touchPoint = fingertip, handSets = wands, seated = () => seat, tags = () => labels;

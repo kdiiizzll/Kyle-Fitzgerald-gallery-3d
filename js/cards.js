@@ -35,7 +35,7 @@ export function board(heading, rows, foot) {
       if (x.measureText(line + word).width > w - 160) { x.fillText(line, 80, y); y += 52; line = ''; }
       line += word + ' ';
     }
-    x.fillText(line, 80, y); y += 88;
+    x.fillText(line, 80, y); y += 80;
   }
   if (foot) { x.font = 'italic 500 44px ' + SERIF; x.fillText(foot, 80, h - 80); }
   return texture(c);
