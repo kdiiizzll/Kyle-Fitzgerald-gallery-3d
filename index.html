@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0705">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23140d08'/%3E%3Crect x='6' y='8' width='20' height='16' fill='%23314a63' stroke='%23d2ab62' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500&display=swap">
 <style>
   :root { --ink: #f1e8d8; --muted: #c3b59c; --gilt: #d2ab62; --dark: #0a0705; color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -29,7 +29,7 @@
   .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
   #note { color: #f0b49a; }
   progress { width: min(360px, 80vw); height: 6px; accent-color: var(--gilt); display: block; margin-top: 10px; }
-  #bar { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; }
+  #bar { flex-wrap: wrap; justify-content: flex-end; position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; }
   #bar button { min-height: 44px; padding: 0 18px; font-size: .95rem; }
   @media (max-width: 700px) { #start { background: linear-gradient(to top, rgba(10,7,5,.97) 44%, rgba(10,7,5,.05) 72%), url(art/la-dame-de-fer.jpg) 50% 0 / 118vw no-repeat, #0a0705; } }
 </style>
@@ -48,11 +48,11 @@
       <div class="row"><button class="enter-vr" type="button">Enter in VR</button><button id="walk" type="button">Walk on this screen</button><a id="send" class="send" href="https://www.oculus.com/open_url/?url=https%3A%2F%2Fkdiiizzll.github.io%2FKyle-Fitzgerald-gallery-3d%2F" rel="noopener">Send to my Quest</a></div>
       <p id="note" role="alert" hidden></p>
       <p id="tosend">To walk it in VR, turn on your Meta Quest, press Send to my Quest and sign in with the Meta account your headset uses.</p>
-      <p>On a screen: drag to look, click the floor to walk there, a painting to stand in front of it, or a door to go through. The W, A, S and D keys work too, and M turns the music off or on.</p>
+      <p>On a screen: drag to look, click the floor to walk there, a painting to stand in front of it, a door to go through, a record to play it, or the Bible to pick it up and read. Turn its pages with a click, or drag them over. The W, A, S and D keys work too, and M turns the music off or on.</p>
     </div>
   </div>
 </main>
-<div id="bar" hidden><button id="music" type="button">Mute music</button><button id="lights" type="button" aria-pressed="false">Lights down</button><button class="enter-vr" type="button">Enter in VR</button></div>
+<div id="bar" hidden><button id="book" type="button" hidden>Put the Bible back</button><button id="music" type="button">Mute music</button><button id="lights" type="button" aria-pressed="false">Lights down</button><button class="enter-vr" type="button">Enter in VR</button></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

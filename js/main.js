@@ -1,9 +1,11 @@
 // Moving through the gallery: Quest controllers, hands, mouse, touch and keyboard, and the doors between halls.
 import * as THREE from 'three';
-import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { openHall, fetchHall, shared } from './hall.js';
 import { board, sign } from './cards.js';
 import { music } from './music.js';
+import { makeGramophone } from './gramophone.js';
+import { makeBible, wakeSound, LEAF } from './bible.js';
+import { hands, makeHand, gripWrist, POSES } from './hands.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -20,8 +22,8 @@ scene.background = new THREE.Color(0x0a0705);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 90);
 const rig = new THREE.Group();                   // the visitor: feet on the floor, camera inside
 rig.add(camera); scene.add(rig);
-scene.add(new THREE.HemisphereLight(0xfff0d8, 0x4a3520, 3));      // only for the hands and controllers: the halls carry their own light
-let yaw = 0, pitch = 0, world = null;
+const soft = new THREE.HemisphereLight(0xfff0d8, 0x4a3520, 1); scene.add(soft);      // only for the hands, the controllers and the record player: the halls carry their own light
+let yaw = 0, pitch = 0, world = null, gram = null, bible = null, over = null;      // gram: the record player; over: the record under the mouse
 const HOME = { x: 0, z: 3.3 }, walkable = (x, z) => !!world && world.walkable(x, z), inside = (x, z) => !world || world.inside(x, z);
 rig.position.set(HOME.x, 0, HOME.z);
 camera.position.y = EYE;
@@ -97,8 +99,12 @@ function clearPath(x0, z0, x1, z1) {
 }
 function aim(o, d) {
   ray.set(o, d); ray.far = 45;
-  const hit = ray.intersectObjects([...world.arts, ...world.doors], false)[0];
+  if (bible.state === 'held') { const p = ray.intersectObject(bible.pageHit, false)[0]; if (p && bible.open > 0.9) { const q = bible.uvOf(bible.book.worldToLocal(p.point.clone())); if (bible.on(q)) return { kind: 'page', point: p.point, q }; } }
+  const all = ray.intersectObjects([...world.arts, ...world.doors, ...gram.hits, ...(bible.state === 'stand' ? bible.hits : [])], false); let hit = all[0]; if (hit && hit.object.userData.console) hit = all.find((h) => h.object.userData.record) || hit;
   const t = d.y < -0.02 ? -o.y / d.y : Infinity;
+  if (hit && hit.object.userData.bible) return { kind: 'bible', point: hit.point };
+  if (hit && hit.object.userData.record) return { kind: 'record', point: hit.point, record: hit.object.userData.record };
+  if (hit && hit.object.userData.console) return { kind: 'console', point: hit.point };
   if (hit && hit.distance < t) return hit.object.userData.view ? { kind: 'art', point: hit.point, art: hit.object.userData } : { kind: 'door', point: hit.point, door: hit.object.userData.door };
   if (t < 16) {
     const x = o.x + d.x * t, z = o.z + d.z * t;
@@ -109,6 +115,10 @@ function aim(o, d) {
 function choose(h, glide) {
   if (!h) return;
   if (h.kind === 'door') enter(h.door.to, world.id);
+  else if (h.kind === 'record') gram.tap(h.record);
+  else if (h.kind === 'bible') { if (glide) takeOnScreen(); }
+  else if (h.kind === 'console') { const s = gram.spot, p = world.nearest(glide ? s.back + Math.max(0, 1.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect) - 1.5) : s.x, s.z);      // further back on a narrow screen, to see all of it
+    (glide || jump)(p.x, p.z, s.yaw, -0.24); }
   else if (h.kind === 'art') {
     // Stand back at the painting's best distance, or as near to it as there is floor.
     const v = h.art.view, p = world.nearest(v.x, v.z); if (p) (glide || jump)(p.x, p.z, v.yaw);
@@ -117,8 +127,8 @@ function choose(h, glide) {
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.26, 40), new THREE.MeshBasicMaterial({ color: 0xf0cf86, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthTest: false }));
 marker.renderOrder = 5; marker.visible = false; scene.add(marker);
 function showMarker(h) {
-  marker.visible = !!h;
-  if (!h) return;
+  marker.visible = !!h && h.kind !== 'record' && h.kind !== 'page';
+  if (!marker.visible) return;
   marker.position.copy(h.point); marker.material.color.set(h.kind === 'blocked' ? 0xa3382a : 0xf0cf86);
   if (h.kind === 'floor' || h.kind === 'blocked') { marker.rotation.set(-Math.PI / 2, 0, 0); marker.scale.setScalar(1); }
   else { readHead(); marker.lookAt(head); marker.scale.setScalar(0.22); }
@@ -129,21 +139,104 @@ const wands = [0, 1].map((i) => {
   const c = renderer.xr.getController(i), grip = renderer.xr.getControllerGrip(i), hand = renderer.xr.getHand(i);
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, -0.04), V(0, 0, -1)]), new THREE.LineBasicMaterial({ color: 0xf0cf86, transparent: true, opacity: 0.55 }));
   line.visible = false; c.add(line);
-  const wood = new THREE.MeshStandardMaterial({ color: 0x3a2314, roughness: 0.45 }), brass = new THREE.MeshStandardMaterial({ color: 0xe0b45c, metalness: 0.25, roughness: 0.35 });
-  const part = (g, m, z) => { const p = new THREE.Mesh(g, m); p.rotation.x = Math.PI / 2; p.position.z = z; grip.add(p); };
-  part(new THREE.CylinderGeometry(0.014, 0.017, 0.12, 16), wood, 0.02); part(new THREE.CylinderGeometry(0.006, 0.014, 0.05, 16), brass, -0.065); part(new THREE.SphereGeometry(0.018, 16, 12), brass, 0.085);
-  hand.add(new XRHandModelFactory().createHandModel(hand, 'spheres'));
   rig.add(c, grip, hand);
-  const w = { c, line, src: null, turned: false, pressed: false, tuned: false };
-  c.addEventListener('connected', (e) => { w.src = e.data; });
-  c.addEventListener('disconnected', () => { w.src = null; w.line.visible = false; });
-  c.addEventListener('selectstart', () => { active = w; music.nudge(); choose(aimFrom(w)); });
+  const w = { c, grip, hand, line, pull: V(0, 0, 0), side: '', src: null, turned: false, pressed: false, tuned: false };
+  c.addEventListener('connected', (e) => { w.src = e.data; w.side = e.data.handedness === 'left' ? 'left' : 'right'; });
+  c.addEventListener('disconnected', () => { if (gram) gram.let(w); if (bible && bible.holder === w) bible.back(scene); if (reading.by === w) letPage(w); w.src = null; w.line.visible = false; });
+  c.addEventListener('selectstart', () => { active = w; music.nudge(); const h = aimFrom(w); if (!useBible(w, 'trigger', h) && !gram.press(w, 'trigger', h && h.record)) choose(h); });
+  c.addEventListener('selectend', () => { letPage(w); gram.release(w, 'trigger'); });
+  c.addEventListener('squeezestart', () => { active = w; music.nudge(); const h = aimFrom(w); if (!useBible(w, 'grip', h)) gram.press(w, 'grip', h && h.record); });
+  c.addEventListener('squeezeend', () => { letPage(w); gram.release(w, 'grip'); });
   return w;
 });
 let active = wands[1];
 const o3 = V(0, 0, 0), d3 = V(0, 0, 0);
 function aimFrom(w) { w.c.updateWorldMatrix(true, false); o3.setFromMatrixPosition(w.c.matrixWorld); d3.set(0, 0, -1).transformDirection(w.c.matrixWorld); return aim(o3, d3); }
 
+// Muting lifts the needle. With no record on, asking for music puts the last one back.
+function toggleMusic() { if (music.on && gram && !gram.busy) gram.again(); else { music.toggle(); if (music.on && gram && !gram.busy) gram.again(); } }
+function musicLabel() { $('music').textContent = music.on && (!gram || gram.busy) ? 'Mute music' : 'Play music'; }
+const hot = [];                                   // records the hands or the mouse are about to take
+
+// ---------- The Bible in the visitor's hands ----------
+// It is taken with a squeeze and stays in the hand; another squeeze sends it back to its stand. The other hand turns the pages.
+const reading = { by: null, how: '', dir: 0, long: 0 };      // the hand (or 'screen') that is on a page: carrying a leaf over, or held down to leaf quickly
+const tip = V(0, 0, 0), pageAt = (w) => { fingertip(w); return bible.touch(tip); };
+function fingertip(w) { const j = w.src && w.src.hand && w.hand.joints && w.hand.joints['index-finger-tip']; if (j && j.visible) j.getWorldPosition(tip); else if (w.grip.visible) { w.grip.updateWorldMatrix(true, false); pinchPoint(w, tip).applyMatrix4(w.grip.matrixWorld); } else { w.c.updateWorldMatrix(true, false); tip.set(0, 0, -0.06).applyMatrix4(w.c.matrixWorld); } return tip; }
+const pinchPoint = (w, out) => out.set(w.side === 'left' ? 0.029 : -0.031, -0.033, -0.01);      // between finger and thumb
+const nearStand = (w) => bible.here && bible.state === 'stand' && fingertip(w).distanceTo(bible.book.getWorldPosition(V(0, 0, 0)).lerp(bible.standHit.getWorldPosition(V(0, 0, 0)), 0.7)) < 0.24;
+function useBible(w, how, h) {
+  if (bible.holder === w) { if (how === 'grip' || w.src.hand) bible.back(scene); else bible.turn(1); return true; }
+  if (bible.state === 'held') {
+    const q = pageAt(w), close = Math.abs(q.z) < 0.1 && bible.on(q);
+    if (close) { if (close === 'page' && bible.grab(q)) { reading.by = w; reading.how = 'carry'; } else bible.tap(q); buzz(w, 0.35, 25); return true; }
+    if (h && h.kind === 'page') { const at = bible.on(h.q); bible.tap(h.q); if (at === 'page') { reading.by = w; reading.how = 'hold'; reading.dir = h.q.side; reading.long = 0; } buzz(w, 0.25, 20); return true; }
+  }
+  if (!gram.holding(w) && (nearStand(w) || (h && h.kind === 'bible'))) { bible.take(w, rig); buzz(w, 0.6, 50); return true; }
+  return false;
+}
+function letPage(w) { if (reading.by !== w) return false; const over = reading.how === 'carry' && bible.drop(); bible.riffle(0); reading.by = null; return over; }
+function buzz(w, a, ms) { try { const g = w.src && w.src.gamepad, h = g && (g.hapticActuators || [])[0]; if (h) h.pulse(a, ms); } catch { /* no rumble */ } }
+const bp = V(0, 0, 0), bq = new THREE.Quaternion(), bx = V(0, 0, 0), by = V(0, 0, 0), bz = V(0, 0, 0), basis = new THREE.Matrix4();
+function holdBible(dt) {
+  if (reading.by && reading.how === 'hold') { reading.long += dt; if (reading.long > 0.55) bible.riffle(reading.dir); }
+  const w = bible.holder; let beside = 0; if (bible.state !== 'held') return;
+  if (w === 'screen') onScreen();
+  else {
+    beside = w.side === 'left' ? 0.045 : -0.045;      // the palm lies next to the spine, so the ribbon hangs free
+    const j = w.src && w.src.hand && w.hand.joints && w.hand.joints['middle-finger-phalanx-proximal'], wrist = j && w.hand.joints.wrist;
+    if (j && wrist) { // on the open palm, tipped a little towards the eyes
+      by.set(0, 0, -1).applyQuaternion(wrist.quaternion); bz.set(0, -1, 0).applyQuaternion(wrist.quaternion); bx.copy(camera.position).sub(j.position).normalize(); bz.multiplyScalar(0.8).addScaledVector(bx, 0.6).normalize(); by.addScaledVector(bz, -by.dot(bz)).normalize(); bp.copy(j.position).addScaledVector(bz, 0.034).addScaledVector(by, 0.02);
+    } else { // held up from below by its spine
+      w.c.updateMatrix(); const f = bx.set(0, 0, -1).applyQuaternion(w.c.quaternion).clone(), u = by.set(0, 1, 0).applyQuaternion(w.c.quaternion).clone(); by.copy(u).multiplyScalar(0.64).addScaledVector(f, 0.77).normalize(); bz.copy(u).multiplyScalar(0.77).addScaledVector(f, -0.64).normalize(); bp.copy(w.c.position).addScaledVector(f, 0.02).addScaledVector(by, LEAF.h / 2 + 0.035);
+    }
+    bx.crossVectors(by, bz); bp.addScaledVector(bx, beside); bq.setFromRotationMatrix(basis.makeBasis(bx, by, bz));
+  }
+  bible.follow(bp, bq, dt);
+}
+// On a screen it is held up to read, or carried lower down while walking and looking about.
+const sheet = { up: true, side: 1 };
+function onScreen() {
+  const t = Math.tan(camera.fov * Math.PI / 360), one = camera.aspect < 0.95, full = Math.max((LEAF.h / 2 + 0.014) / t, ((one ? LEAF.w / 2 : LEAF.w) + 0.007) / (t * camera.aspect)), d = sheet.up ? full : Math.max(full * 1.9, 0.5);
+  bp.set(sheet.up && one ? -sheet.side * LEAF.w / 2 : 0, sheet.up ? (one ? 0.012 : 0.004) : -d * t * 0.72, -d - 0.046); bq.setFromEuler(new THREE.Euler(sheet.up ? 0 : -0.75, 0, 0)); camera.updateMatrix(); bp.applyMatrix4(camera.matrix); bq.premultiply(camera.quaternion);
+}
+function takeOnScreen() { sheet.up = true; sheet.side = -1; bible.take('screen', rig); }
+function lowerBible() { if (bible && bible.holder === 'screen') sheet.up = false; }
+// A phone shows one page at a time: on or back by one page, turning the leaf only when needed
+const narrow = () => camera.aspect < 0.95;
+function onePage(dir) { if (sheet.side !== dir) sheet.side = dir; else if (bible.turn(dir)) sheet.side = -dir; }
+function pressPage(q) {
+  const at = bible.on(q); if (at === 'page' && narrow()) { const middle = sheet.side * LEAF.w / 2; return onePage(q.x < middle ? -1 : 1); }
+  if (typeof at === 'number') sheet.side = bible.info.books[at].p % 2 ? 1 : -1; else if (at === 'ribbon') sheet.side = -1; bible.tap(q);
+}
+
+function bibleLabel() { $('book').hidden = !bible || bible.state !== 'held' || renderer.xr.isPresenting; }
+
+const { clamp } = THREE.MathUtils;
+
+// ---------- Hands ----------
+const spot = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }, pose = { f: [0, 0, 0, 0], thumb: [0, 0, 0], open: 0 }, mix = (a, b, k) => a + (b - a) * k, models = {}, cradle = { f: POSES.cradle.f, thumb: [...POSES.cradle.thumb], open: POSES.cradle.open }, tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.077, 0, 0)), held = { position: V(0, 0, 0), quaternion: new THREE.Quaternion() }, goal = V(0, 0, 0);
+Promise.all(['left', 'right'].map((s) => makeHand(s).then((h) => { models[s] = h; rig.add(h.root); }))).catch((e) => console.error('hands', e));
+function moveHands(dt) {
+  for (const s of ['left', 'right']) if (models[s]) models[s].root.visible = false;
+  for (const w of wands) {
+    const m = w.src && models[w.side]; if (!m) continue; const holding = bible.holder === w, joints = w.src.hand && w.hand.joints;
+    if (w.src.hand) { if (joints && joints.wrist && joints.wrist.visible) { m.follow(joints); m.root.visible = true; } continue; }
+    if (!w.grip.visible) continue; m.root.visible = true; const g = w.src.gamepad || { buttons: [], axes: [] }, val = (i) => (g.buttons[i] ? g.buttons[i].value : 0), touched = (i) => !!(g.buttons[i] && g.buttons[i].touched);
+    gripWrist(w.side, spot); w.grip.updateMatrix(); spot.position.applyMatrix4(w.grip.matrix); spot.quaternion.premultiply(w.grip.quaternion);
+    if (holding && bible.state === 'held') { // behind the book, with the thumb hooked over the edge of the pages, however thick they are
+      const k = w.side === 'left' ? -1 : 1, z = clamp((bible.height(k) - 0.001) / 0.04, 0, 1); cradle.thumb[0] = -0.312 + 0.485 * z; cradle.thumb[1] = 0.199 + 0.34 * z; cradle.thumb[2] = 0.134 + 0.065 * z;
+      held.position.set(k * 0.045, -LEAF.h / 2 - 0.103, -0.013).applyQuaternion(bible.book.quaternion).add(bible.book.position); held.quaternion.setFromRotationMatrix(basis.makeBasis(bx.set(-1, 0, 0), by.set(0, 0, -1), bz.set(0, -1, 0))).multiply(tilt).premultiply(bible.book.quaternion);
+      const near = clamp((0.34 - held.position.distanceTo(spot.position)) / 0.2, 0, 1); spot.position.lerp(held.position, near); spot.quaternion.slerp(held.quaternion, near); m.pose(near > 0.3 ? cradle : POSES.rest, spot, dt); continue;
+    }
+    // Holding a leaf or a record, the hand is drawn the last little way so that finger and thumb really close on it
+    const carrying = reading.by === w && reading.how === 'carry' && bible.dragging, playing = gram.holding(w); goal.set(0, 0, 0);
+    if (carrying || playing) { if (carrying) bible.edge(bible.touch(fingertip(w)).y, goal); else gram.rim(goal); rig.worldToLocal(goal); pinchPoint(w, bp).applyMatrix4(w.grip.matrix); goal.sub(bp).clampLength(0, 0.14); }
+    w.pull.lerp(goal, 1 - Math.exp(-dt * 16)); spot.position.add(w.pull);
+    const A = POSES.rest, B = POSES.fist, trigger = val(0), grip = val(1); if (carrying || playing) { m.pose(POSES.pinch, spot, dt); continue; }
+    pose.f[0] = grip > 0.5 && !touched(0) && trigger < 0.05 ? POSES.point.f[0] : mix(A.f[0], B.f[0] * 0.85, trigger); for (let i = 1; i < 4; i++) pose.f[i] = mix(A.f[i], B.f[i], grip); const down = [3, 4, 5].some(touched) ? 0.55 : grip * 0.9; for (let i = 0; i < 3; i++) pose.thumb[i] = mix(A.thumb[i], B.thumb[i], down); pose.open = mix(A.open, 0, grip); m.pose(pose, spot, dt);
+  }
+}
 let slow = 0;
 function headsetFrame(dt) {
   // If the headset cannot keep up, spend less on the edges of the view, where the eye does not look.
@@ -161,7 +254,7 @@ function headsetFrame(dt) {
     if (b && !w.pressed) toggleLights();
     w.pressed = b;
     const a = !!(g.buttons[4] && g.buttons[4].pressed);
-    if (a && !w.tuned) music.toggle();
+    if (a && !w.tuned) toggleMusic();
     w.tuned = a;
   }
   watchHeight(dt);
@@ -171,9 +264,11 @@ function headsetFrame(dt) {
   const edge = veil.material.uniforms.uEdge; edge.value += ((moving ? 0.8 : 0) - edge.value) * Math.min(1, dt * 7);
   const live = wands.filter((w) => w.src);
   if (live.length && !live.includes(active)) active = live[0];
-  let shown = null;
-  for (const w of wands) { w.line.visible = !!w.src && w === active; if (w.line.visible) { shown = aimFrom(w); w.line.scale.z = shown ? o3.distanceTo(shown.point) : 4; } }
-  showMarker(shown);
+  let shown = null; hot.length = 0;
+  for (const w of wands) { const by = w.src && gram.near(w), busy = gram.holding(w); if (by) hot.push(by); w.line.visible = !!w.src && w === active && !by && !busy && bible.holder !== w && reading.how !== 'carry'; if (w.line.visible) { shown = aimFrom(w); w.line.scale.z = shown ? o3.distanceTo(shown.point) : 4; } }
+  if (shown && shown.record) hot.push(shown.record);
+  let row = -1; if (bible.state === 'held') { if (shown && shown.kind === 'page') row = bible.on(shown.q); for (const w of wands) if (w.src && bible.holder !== w) { const q = pageAt(w); if (Math.abs(q.z) < 0.07) { const b = bible.on(q); if (typeof b === 'number') row = b; w.line.visible = false; } if (reading.by === w && reading.how === 'carry') bible.move(q); } } bible.glow(typeof row === 'number' ? row : -1);
+  showMarker(shown); holdBible(dt); moveHands(dt);
 }
 
 // ---------- Mouse, touch and keyboard ----------
@@ -181,21 +276,30 @@ const view = $('view'), keys = new Set(), ndc = new THREE.Vector2();
 let glideTo = null, drag = null;
 const KEYS = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
 const isOpen = () => $('start').hidden;
-addEventListener('keydown', (e) => { if (!isOpen() || e.ctrlKey || e.metaKey) return; if (KEYS[e.code] || /^(ArrowLeft|ArrowRight|KeyQ|KeyE)$/.test(e.code)) { keys.add(e.code); glideTo = null; e.preventDefault(); } else if (e.code === 'KeyL') toggleLights(); else if (e.code === 'KeyM') music.toggle(); });
+addEventListener('keydown', (e) => { if (!isOpen() || e.ctrlKey || e.metaKey) return; if (KEYS[e.code] || /^(ArrowLeft|ArrowRight|KeyQ|KeyE)$/.test(e.code)) { if (bible.holder === 'screen' && sheet.up && /^Arrow(Left|Right)$/.test(e.code)) { bible.turn(e.code === 'ArrowLeft' ? -1 : 1); e.preventDefault(); return; } keys.add(e.code); glideTo = null; if (KEYS[e.code]) lowerBible(); e.preventDefault(); }
+  else if (e.code === 'PageDown' || e.code === 'PageUp') { if (bible.holder === 'screen') { bible.turn(e.code === 'PageUp' ? -1 : 1); e.preventDefault(); } }
+  else if (e.code === 'KeyL') toggleLights(); else if (e.code === 'KeyM') toggleMusic(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 const aimScreen = (e) => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); return aim(ray.ray.origin.clone(), ray.ray.direction.clone()); };
-function glide(x, z, face) { readHead(); const turn = face === undefined ? 0 : Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)); glideTo = { x0: head.x, z0: head.z, x, z, y0: yaw, turn, p0: pitch, p1: face === undefined ? pitch : 0, t: 0, len: Math.max(0.7, Math.hypot(x - head.x, z - head.z) / 5) }; }
-view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, far: 0 }; try { view.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ } });
+function glide(x, z, face, look = 0) { readHead(); const turn = face === undefined ? 0 : Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw)); glideTo = { x0: head.x, z0: head.z, x, z, y0: yaw, turn, p0: pitch, p1: face === undefined ? pitch : look, t: 0, len: Math.max(0.7, Math.hypot(x - head.x, z - head.z) / 5) }; }
+view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, far: 0 }; if (world && isOpen() && bible.holder === 'screen' && sheet.up) { const h = aimScreen(e); if (h && h.kind === 'page') { drag.q = h.q; if (bible.on(h.q) === 'page') { reading.by = 'screen'; reading.how = 'hold'; reading.dir = h.q.side; reading.long = 0; } } } try { view.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ } });
 view.addEventListener('pointermove', (e) => {
   if (!world || !isOpen()) return;
-  if (!drag) { const h = aimScreen(e); showMarker(h); view.style.cursor = h && h.kind !== 'blocked' ? 'pointer' : 'grab'; return; }
+  if (!drag) { const h = aimScreen(e); over = h && h.record || null; showMarker(h); const b = h && h.kind === 'page' ? bible.on(h.q) : -1; bible.glow(typeof b === 'number' ? b : -1); view.style.cursor = h && h.kind !== 'blocked' ? 'pointer' : 'grab'; return; }
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.far += Math.abs(dx) + Math.abs(dy);
-  if (drag.far > 6) { glideTo = null; marker.visible = false; yaw += dx * 0.0042; pitch = Math.max(-1.2, Math.min(1.3, pitch + dy * 0.0042)); }
+  if (drag.q) { if (drag.far > 6 && reading.how !== 'carry' && !drag.dead) { const way = e.clientX < drag.x0 ? 1 : -1; if (narrow() && way !== drag.q.side) { drag.dead = true; drag.swipe = way; letPage('screen'); } else if (reading.long < 0.55 && bible.grab(drag.q)) { reading.by = 'screen'; reading.how = 'carry'; } else drag.dead = true; } if (reading.by === 'screen' && reading.how === 'carry') { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); const p = ray.intersectObject(bible.pageHit, false)[0], q = p && bible.uvOf(bible.book.worldToLocal(p.point.clone())); if (q) bible.move(q); } return; }
+  if (drag.far > 6) { lowerBible(); glideTo = null; marker.visible = false; yaw += dx * 0.0042; pitch = Math.max(-1.2, Math.min(1.3, pitch + dy * 0.0042)); }
 });
-view.addEventListener('pointerup', (e) => { if (drag && drag.far <= 6 && world && isOpen()) choose(aimScreen(e), glide); drag = null; });
-view.addEventListener('pointercancel', () => { drag = null; });
+view.addEventListener('pointerup', (e) => {
+  if (drag && drag.q) { const carried = reading.how === 'carry' && reading.by === 'screen', long = reading.long > 0.55 && reading.by === 'screen'; const over = letPage('screen'); if (drag.swipe) onePage(drag.swipe); else if (over && narrow()) sheet.side = -drag.q.side; if (!carried && !long && drag.far <= 6) pressPage(drag.q); }
+  else if (drag && drag.far <= 6 && world && isOpen()) { const h = aimScreen(e); if (h && h.kind === 'page') sheet.up = true; else if (bible.holder === 'screen' && sheet.up) lowerBible(); else choose(h, glide); }
+  drag = null;
+});
+view.addEventListener('pointercancel', () => { letPage('screen'); drag = null; });
+
 function screenFrame(dt) {
+  hot.length = 0; if (over) hot.push(over);
   if (keys.has('ArrowLeft') || keys.has('KeyQ')) yaw += dt * 1.7;
   if (keys.has('ArrowRight') || keys.has('KeyE')) yaw -= dt * 1.7;
   let mx = 0, mz = 0; for (const k of keys) if (KEYS[k]) { mx += KEYS[k][0]; mz += KEYS[k][1]; }
@@ -207,16 +311,18 @@ function screenFrame(dt) {
   rig.rotation.y = yaw; camera.rotation.x = pitch;
   if (mx || mz) { const l = Math.hypot(mx, mz), k = 2.6 * dt / l, c = Math.cos(yaw), s = Math.sin(yaw); step((mx * c + mz * s) * k, (mz * c - mx * s) * k); }
   if (mx || mz) throughDoor();
+  for (const s in models) models[s].root.visible = false; camera.updateMatrixWorld(); holdBible(dt);
 }
 
 // ---------- Going from hall to hall ----------
 const curtain = { now: 1, to: 1, time: 0.35 }; let busy = false, walked = 0;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-function redraw() { const v = veil.visible, m = marker.visible, c = cards.visible; veil.visible = marker.visible = cards.visible = false; wands.forEach((w) => { w.line.visible = false; }); rig.visible = false; world.reflect(scene); rig.visible = true; veil.visible = v; marker.visible = m; cards.visible = c; }
+const props = () => (gram ? [gram.group, bible.stand, bible.book].filter((o) => o.visible && o.parent === scene) : []);
+function redraw() { const v = veil.visible, m = marker.visible, c = cards.visible; veil.visible = marker.visible = cards.visible = false; wands.forEach((w) => { w.line.visible = false; }); rig.visible = false; const away = props(); for (const o of away) o.visible = false; world.reflect(scene); for (const o of away) o.visible = true; rig.visible = true; veil.visible = v; marker.visible = m; cards.visible = c; }
 async function load(id, onProgress) {
-  const next = await openHall(id, renderer, onProgress), old = world;
+  const [next, player, holy] = await Promise.all([openHall(id, renderer, onProgress), gram || makeGramophone(musicLabel), bible || makeBible(renderer, bibleLabel)]), old = world;
   if (old) { scene.remove(old.scene); old.close(); }
-  world = next; scene.add(world.scene); redraw();
+  world = next; scene.add(world.scene); redraw(); if (!gram) { gram = player; bible = holy; scene.add(gram.group, bible.stand); musicLabel(); } gram.place(world, shared.uHouse.value); gram.update(0, shared.uHouse.value, hot, readHead()); bible.place(world, shared.uHouse.value); bible.update(0, shared.uHouse.value); 
   world.info.doors.forEach((d) => { if (d.to !== id) fetchHall(d.to).catch(() => {}); });      // have the next halls ready
 }
 async function enter(id, from) {
@@ -238,7 +344,7 @@ const notice = card(1.3, 0.5), guide = card(0.95, 1.19); let guideFor = 0;
 function ahead(m, dist, drop) { readHead(); const a = renderer.xr.isPresenting ? headYaw() : yaw; m.position.set(head.x - Math.sin(a) * dist, head.y - drop, head.z - Math.cos(a) * dist); m.rotation.set(0, a, 0); }
 function showCard(map) { if (notice.material.map) notice.material.map.dispose(); notice.material.map = map; notice.material.needsUpdate = true; ahead(notice, 2, 0.05); notice.userData.on = true; }
 function hideCard() { notice.userData.on = false; }
-function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn', 'Flick the right stick left or right.'], ['Taller or shorter', 'Flick the right stick up or down.'], ['Jump ahead', 'Point at the floor and pull the trigger, or pinch.'], ['See a painting', 'Point at it and pull the trigger.'], ['Change halls', 'Walk up to a door, or point at it and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
+function showGuide() { if (!guide.material.map) { guide.material.map = board('Finding your way', [['Walk', 'Push the left stick, or just walk in your own room.'], ['Turn, or change height', 'Flick the right stick sideways, or up and down.'], ['Jump ahead', 'Point at the floor or a painting and pull the trigger.'], ['Play a record', 'In the Entrance Hall, lay one on the record player.'], ['Read the Bible', 'Take it from the Entrance Hall with a squeeze. Your other hand turns the pages.'], ['Change halls', 'Walk up to a door, or point and pull the trigger.'], ['Lights and music', 'Press B or Y for the lights, A or X for the music.']]); guide.material.needsUpdate = true; } ahead(guide, 1.5, 0.15); guideFor = 14; walked = 0; }
 function placeCards(dt) {
   if (guideFor > 0) { guideFor -= dt; if (walked > 1.2) guideFor = Math.min(guideFor, 0.5); if (!renderer.xr.isPresenting) guideFor = 0; }
   for (const [m, on] of [[notice, !!notice.userData.on], [guide, guideFor > 0]]) { m.material.opacity += ((on ? 1 : 0) - m.material.opacity) * Math.min(1, dt * 8); m.visible = m.material.opacity > 0.02; }
@@ -247,6 +353,7 @@ function placeCards(dt) {
 // ---------- Going in and out of the headset ----------
 let xrStart = 0;
 async function enterVR() {
+  wakeSound();
   music.begin();                                   // browsers only allow sound that starts from a press
   try {
     const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'], optionalFeatures: ['layers', 'hand-tracking'] });
@@ -256,11 +363,11 @@ async function enterVR() {
   } catch (e) { if (!isOpen()) music.leave(); $('note').textContent = 'The headset did not open VR (' + e.message + '). Close other VR apps and press the button again.'; $('note').hidden = false; }
 }
 renderer.xr.addEventListener('sessionstart', () => {
-  readHead(); xrStart = 3; rig.userData.from = { x: head.x, z: head.z, yaw };
+  readHead(); xrStart = 3; gram.wake(); bible.wake(); if (bible.state === 'held') bible.back(scene); bibleLabel(); rig.userData.from = { x: head.x, z: head.z, yaw };
   glideTo = null; keys.clear(); renderer.xr.setFoveation(0.4);
 });
 renderer.xr.addEventListener('sessionend', () => {
-  readHead(); const x = head.x, z = head.z; yaw = headYaw(); pitch = 0;
+  readHead(); const x = head.x, z = head.z; yaw = headYaw(); pitch = 0; if (bible.state === 'held') bible.back(scene); reading.by = null; bible.riffle(0); bibleLabel();
   camera.position.set(0, EYE, 0); camera.rotation.set(0, 0, 0); camera.scale.set(1, 1, 1); rig.rotation.y = yaw; rig.position.set(x, 0, z);
   if (!walkable(x, z)) rig.position.set(HOME.x, 0, HOME.z);
   veil.material.uniforms.uEdge.value = 0; marker.visible = false; resize(); music.rest(document.hidden);
@@ -276,10 +383,11 @@ if (navigator.xr) navigator.xr.addEventListener('devicechange', checkVR);
 // ---------- Opening screen ----------
 function openDoors() { $('start').hidden = true; $('bar').hidden = false; curtain.time = 1.5; curtain.to = 0; }
 document.querySelectorAll('.enter-vr').forEach((b) => b.addEventListener('click', enterVR));
-$('walk').addEventListener('click', () => { music.begin(); openDoors(); });
+$('walk').addEventListener('click', () => { music.begin(); wakeSound(); openDoors(); });
+$('book').addEventListener('click', () => { bible.back(scene); $('book').blur(); });
 $('lights').addEventListener('click', () => { toggleLights(); $('lights').blur(); });
-$('music').addEventListener('click', () => { music.toggle(); $('music').blur(); });
-music.onChange((on) => { $('music').textContent = on ? 'Mute music' : 'Play music'; });
+$('music').addEventListener('click', () => { toggleMusic(); $('music').blur(); });
+music.onChange(musicLabel);
 
 const clock = new THREE.Clock();
 function frame() {
@@ -294,6 +402,7 @@ function frame() {
   const want = lightsOn ? 1 : 0.12;
   const house = shared.uHouse;
   if (world && house.value !== want) { house.value += (want - house.value) * Math.min(1, dt * 4); if (Math.abs(house.value - want) < 0.01) { house.value = want; redraw(); } world.glows.forEach((g) => { g.material.opacity = g.userData.a * (0.25 + 0.75 * house.value); }); }
+  soft.intensity = 1 * (0.2 + 0.8 * house.value); if (gram) { hands.lit(world.room, 0.25 + 0.75 * house.value); gram.update(dt, house.value, hot, readHead()); bible.update(dt, house.value); }
   veil.visible = fade.value > 0.001 || veil.material.uniforms.uEdge.value > 0.01;
   placeCards(dt);
   renderer.render(scene, camera);
@@ -303,4 +412,4 @@ load(new URLSearchParams(location.search).get('hall') || 'entrance', (f) => { $(
   $('loading').hidden = true; $('ready').hidden = false; checkVR(); renderer.setAnimationLoop(frame);
 }).catch((e) => { console.error(e); $('loading').textContent = 'The gallery could not load. Check your connection and refresh the page.'; });
 export { renderer, scene, camera, rig, checkVR, enter, load, veil, curtain, shared };
-export const hall = () => world;
+export const hall = () => world, player = () => gram, holyBible = () => bible, handModels = models, onSheet = sheet, touchPoint = fingertip, handSets = wands;

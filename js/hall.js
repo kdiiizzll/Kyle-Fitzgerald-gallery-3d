@@ -142,6 +142,7 @@ export async function openHall(id, renderer, onProgress) {
   const home = { x: 0, z: info.zF - 1.7, yaw: 0 }, ok = new Uint8Array(free.length), todo = [cell(home.x, home.z)]; ok[todo[0]] = 1; while (todo.length) { const c = todo.pop(); for (const d of [1, -1, P.w, -P.w]) { const e = c + d; if (free[e] && !ok[e]) { ok[e] = 1; todo.push(e); } } }
   const walkable = (x, z) => { const c = cell(x, z); return c >= 0 && ok[c] === 1; }, inside = (x, z) => Math.abs(x) < info.W / 2 && z > -info.L && z < info.zF;
   function nearest(x, z) { if (walkable(x, z)) return { x, z }; let best = null, bd = 1e9; for (let c = 0; c < ok.length; c++) if (ok[c]) { const X = P.x0 + (c % P.w + 0.5) * P.S, Z = P.z0 + (Math.floor(c / P.w) + 0.5) * P.S, d = (X - x) ** 2 + (Z - z) ** 2; if (d < bd) { bd = d; best = { x: X, z: Z }; } } return best; }
+  const block = (f) => { for (let c = 0; c < ok.length; c++) if (ok[c] && f(P.x0 + (c % P.w + 0.5) * P.S, P.z0 + (Math.floor(c / P.w) + 0.5) * P.S)) ok[c] = 0; };      // something has been stood here
   step(1);
-  return { id, info, scene, arts, doors, glows, home, walkable, inside, nearest, reflect, use, close() { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
+  return { id, info, scene, arts, doors, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, use, close() { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
 }

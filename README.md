@@ -6,10 +6,16 @@ A gallery you can walk through on a Meta Quest headset, or on any computer or ph
 
 On a Quest, open that address in the headset's browser and press **Enter in VR**. Or open it on a phone or computer and press **Send to my Quest**.
 
+The Entrance Hall has a record player, and its music follows you through all four halls. In a headset, take a record from the stand and lay it on the turntable; on a screen, click a record.
+
+Across from it, a leather King James Bible rests on a stand. In a headset, squeeze to take it: it stays in your hand as you walk, from hall to hall, and another squeeze sends it back. Turn its pages with your other hand: take a page by its edge and carry it over, or point and tap, and hold to leaf quickly. Touch a book in the contents to turn to it, and touch the red ribbon to come back to the contents. On a screen, click the Bible, then click or drag its pages.
+
 - `art/` holds the paintings.
 - `halls/` holds the halls: their shapes, their surfaces and their light, all worked out beforehand so a headset can draw them smoothly.
-- `music/` holds the gallery's music: Bach's Prelude in C, then two pieces made for the gallery, "Lamplight" and "Candle Prayer".
-- `js/hall.js` shows a hall, `js/main.js` handles moving around and the doors, `js/cards.js` letters the cards that appear in the air, `js/music.js` plays the music.
+- `music/` holds the six records: Bach's Prelude in C and "Jesu, Joy of Man's Desiring", Pachelbel's Canon in D, "Amazing Grace", and two pieces made for the gallery, "Lamplight" and "Candle Prayer".
+- `bible/` holds the whole King James Bible (the 1769 text, public domain, from the open-bibles collection), already set into 2,122 pages.
+- `hands/` holds the hand models, from the WebXR Input Profiles project (MIT license, included there).
+- `js/hall.js` shows a hall, `js/main.js` handles moving around and the doors, `js/cards.js` letters the cards that appear in the air, `js/gramophone.js` builds the record player and its records, `js/music.js` plays the music, `js/bible.js` builds the Bible and its stand and turns the leaves, `js/pages.js` prints the pages, `js/hands.js` moves the visitor's hands.
 
 There is no build step: changes to these files go live once they are pushed.
 
