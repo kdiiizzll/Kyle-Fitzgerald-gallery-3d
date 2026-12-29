@@ -1,12 +1,13 @@
 // Shows one hall of the gallery. Its shapes and its light were worked out beforehand (see halls/), so the headset
 // only has to draw them: each part is one draw, with its light already stored in its points.
 import * as THREE from 'three';
-import { SKIES, BARS, BAR, DAYMAX, paintSky, limestone, sunShadows, freshen, isSky, dust } from './sky.js';
+import { SKIES, DAYMAX, limestone, sunShadows, freshen, isSky, dust } from './sky.js';
+import { glass, valley, birds } from './outside.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const shared = {                              // values every material reads
   uHouse: { value: 1 }, uRoom: { value: null }, uEye: { value: V(0, 2, 0) }, uMin: { value: V(0, 0, 0) }, uMax: { value: V(0, 0, 0) }, uShine: { value: 0 }, uBoost: { value: 1 },
-  uSky: { value: null }, tSun: { value: null }, uSunAt: { value: new THREE.Matrix4() }, uSunDir: { value: V(0, 1, 0) }, uSun: { value: V(0, 0, 0) }, tFloor: { value: null }, uFloor: { value: new THREE.Vector4() }, uLamp: { value: 0.8 }, uDaylight: { value: 1 }, uWas: { value: 1 }
+  uTime: { value: 0 }, tHigh: { value: null }, tSide: { value: null }, tLand: { value: null }, tSun: { value: null }, uSunAt: { value: new THREE.Matrix4() }, uSunDir: { value: V(0, 1, 0) }, uSun: { value: V(0, 0, 0) }, tFloor: { value: null }, uFloor: { value: new THREE.Vector4() }, uLamp: { value: 0.8 }, uDaylight: { value: 1 }, uWas: { value: 1 }
 };
 
 const VERT = `
@@ -87,20 +88,7 @@ void main() {
 const ART = `varying vec3 vE; varying vec2 vUv; uniform sampler2D tMap; void main() { gl_FragColor = vec4(texture2D(tMap, vUv).rgb * (0.8 + 0.2 * clamp(sqrt(vE.x / 8.0), 0.0, 1.0)), 1.0);
 #include <colorspace_fragment>
 }`;
-// The glass: the sky is looked up by direction, so it lies far beyond the window. Roofs have slim bronze glazing bars.
-const GLASS = `varying vec3 vP; uniform samplerCube uSky; uniform float uHouse;
-` + BARS + `
-float lines(vec2 p, vec2 a, vec2 b, vec2 n) { vec2 s = (b - a) / n, q = (p - a) / s, d = abs(q - floor(q + 0.5)) * s, w = max(fwidth(p), vec2(1e-4)); d = clamp((${BAR} - d) / w + 0.5, 0.0, 1.0) * min(vec2(1.0), 2.0 * ${BAR} / w); return max(d.x, d.y); }
-void main() {
-  vec3 c = textureCube(uSky, vP - cameraPosition).rgb; float noon = clamp((uHouse - 0.12) / 0.88, 0.0, 1.0); c *= c * 8.0; c *= mix(vec3(0.02, 0.03, 0.065), vec3(1.0), noon);
-  PANES
-  gl_FragColor = vec4(c, 1.0);
-#include <tonemapping_fragment>
-#include <colorspace_fragment>
-}`;
 const SOOT = { gold: [[0.05, 0.022, 0.008], 0.8], silver: [[0.012, 0.011, 0.009], 1.0], stone: [[0.03, 0.024, 0.016], 0.8], wood: [[0.006, 0.004, 0.003], 0.8], velvet: [[0.004, 0.0005, 0.001], 0.6] };
-
-const glass = (S) => GLASS.replace('PANES', S.holes.filter((h) => h.nx).map((h) => 'if (vP.z > ' + h.a.toFixed(3) + ' && vP.z < ' + h.b.toFixed(3) + ') c = mix(c, vec3(0.05, 0.036, 0.02) * (0.15 + noon), lines(vP.xz, vec2(' + (-h.w).toFixed(3) + ', ' + h.a.toFixed(3) + '), vec2(' + h.w.toFixed(3) + ', ' + h.b.toFixed(3) + '), vec2(' + h.nx.toFixed(1) + ', ' + h.nz.toFixed(1) + ')));').join('\n  '));
 
 const loader = new THREE.TextureLoader(), pictures = new Map();
 function picture(url, art) {
@@ -135,6 +123,7 @@ export async function openHall(id, renderer, onProgress) {
   const urls = new Set(), wait = []; let got = 0; const tick = (p) => p.then((v) => { got++; step(0.25 + 0.7 * got / wait.length); return v; });
   info.mats.forEach((m) => { if (m.kind === 'art') urls.add('art/' + m.work + '.jpg'); if (m.map && !isSky(m) && !m.map.startsWith('agedstone')) urls.add('halls/' + m.map); }); const tex = {}, rel = {};
   urls.forEach((u) => wait.push(tick(picture(u, u.startsWith('art/'))).then((t) => { tex[u] = t; }))); new Set(info.mats.map((m) => m.relief).filter(Boolean)).forEach((u) => wait.push(tick(relief(renderer, 'halls/' + u)).then((t) => { rel[u] = t.texture; })));
+  const out = {}; for (const [k, make] of [['tHigh', () => relief(renderer, 'halls/outside-high.webp').then((t) => t.texture)], ...(id === 'entrance' ? [['tSide', () => relief(renderer, 'halls/outside-side.webp').then((t) => t.texture)], ['tLand', () => valley('halls/outside-land.webp')]] : [])]) wait.push(tick(make()).then((t) => { out[k] = t; }));      // what lies outside: see outside.js
   await Promise.all(wait);
 
   const scene = new THREE.Group(), mats = [], geos = [], arts = [], doors = [];
@@ -162,13 +151,13 @@ export async function openHall(id, renderer, onProgress) {
 
   // ---------- The hall seen in its own polish ----------
   const cube = new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), eye = V(...info.eye), cam = new THREE.CubeCamera(0.1, 80, cube); cam.position.copy(eye);
-  function use() { shared.uEye.value.copy(eye); shared.uMin.value.set(-info.W / 2, 0, -info.L); shared.uMax.value.set(info.W / 2, info.H + 0.2, info.zF); shared.uSky.value = sky.texture; shared.tSun.value = shadows.map; shared.uSunAt.value.copy(shadows.matrix); shared.uSunDir.value.copy(S.dir); shared.uSun.value.set(...S.sun); shared.tFloor.value = ground; shared.uFloor.value.set(H.getFloat32(12, true), H.getFloat32(16, true), 1 / (fw * H.getFloat32(20, true)), 1 / (fh * H.getFloat32(20, true))); }
+  function use() { shared.uEye.value.copy(eye); shared.uMin.value.set(-info.W / 2, 0, -info.L); shared.uMax.value.set(info.W / 2, info.H + 0.2, info.zF); Object.assign(shared.tHigh, { value: out.tHigh }); shared.tSide.value = out.tSide || null; shared.tLand.value = out.tLand || null; shared.tSun.value = shadows.map; shared.uSunAt.value.copy(shadows.matrix); shared.uSunDir.value.copy(S.dir); shared.uSun.value.set(...S.sun); shared.tFloor.value = ground; shared.uFloor.value.set(H.getFloat32(12, true), H.getFloat32(16, true), 1 / (fw * H.getFloat32(20, true)), 1 / (fh * H.getFloat32(20, true))); }
   // ---------- Daylight ----------
-  const sky = paintSky(renderer, id), shadows = sunShadows(renderer, id, info), ground = new THREE.DataTexture(new Uint8Array(day, from, fw * fh * 4), fw, fh); ground.magFilter = ground.minFilter = THREE.LinearFilter; ground.needsUpdate = true; let shaded = false; const motes = dust(S, info, shared); scene.add(motes);
+  const shadows = sunShadows(renderer, id, info), ground = new THREE.DataTexture(new Uint8Array(day, from, fw * fh * 4), fw, fh); ground.magFilter = ground.minFilter = THREE.LinearFilter; ground.needsUpdate = true; let shaded = false; const motes = dust(S, info, shared); scene.add(motes); const flocks = birds(S, id, info, shared); scene.add(flocks);
   function shade(all) { shaded = true; shadows.draw(all); }                            // everything standing in the hall casts its shadow in the sun
   function reflect(all) {                             // drawn once, and again when the lights change
-    use(); if (!shaded) shade(all); const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; const shine = shared.uShine.value; shared.uShine.value = 0; shared.uBoost.value = 2.4; shared.uRoom.value = null; motes.visible = false; glows.forEach((g) => { g.visible = false; });
-    cam.update(renderer, all); shared.uWas.value = shared.uHouse.value; motes.visible = true; glows.forEach((g) => { g.visible = true; }); shared.uBoost.value = 1; shared.uShine.value = 1; shared.uRoom.value = cube.texture; renderer.xr.enabled = xr; renderer.toneMapping = tone;
+    use(); if (!shaded) shade(all); const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; const shine = shared.uShine.value; shared.uShine.value = 0; shared.uBoost.value = 2.4; shared.uRoom.value = null; motes.visible = flocks.visible = false; glows.forEach((g) => { g.visible = false; });
+    cam.update(renderer, all); shared.uWas.value = shared.uHouse.value; motes.visible = flocks.visible = true; glows.forEach((g) => { g.visible = true; }); shared.uBoost.value = 1; shared.uShine.value = 1; shared.uRoom.value = cube.texture; renderer.xr.enabled = xr; renderer.toneMapping = tone;
   }
 
   // ---------- Where there is floor to stand on ----------
@@ -180,5 +169,5 @@ export async function openHall(id, renderer, onProgress) {
   function nearest(x, z) { if (walkable(x, z)) return { x, z }; let best = null, bd = 1e9; for (let c = 0; c < ok.length; c++) if (ok[c]) { const X = P.x0 + (c % P.w + 0.5) * P.S, Z = P.z0 + (Math.floor(c / P.w) + 0.5) * P.S, d = (X - x) ** 2 + (Z - z) ** 2; if (d < bd) { bd = d; best = { x: X, z: Z }; } } return best; }
   const block = (f) => { for (let c = 0; c < ok.length; c++) if (ok[c] && f(P.x0 + (c % P.w + 0.5) * P.S, P.z0 + (Math.floor(c / P.w) + 0.5) * P.S)) ok[c] = 0; };      // something has been stood here
   step(1);
-  return { id, info, scene, arts, doors, seats, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, shade, use, close() { sky.texture.dispose(); sky.dispose(); shadows.close(); ground.dispose(); motes.geometry.dispose(); motes.material.dispose(); geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
+  return { id, info, scene, arts, doors, seats, glows, home, walkable, inside, nearest, block, room: cube.texture, reflect, shade, use, close() { if (out.tLand) out.tLand.dispose(); flocks.geometry.dispose(); flocks.material.dispose(); shadows.close(); ground.dispose(); motes.geometry.dispose(); motes.material.dispose(); geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); cube.texture.dispose(); cube.dispose(); pictures.forEach((p, k) => p.then((t) => t.dispose())); } };
 }

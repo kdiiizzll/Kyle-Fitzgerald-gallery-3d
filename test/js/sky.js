@@ -6,10 +6,10 @@ const at = (el, az) => V(Math.cos(el * D) * Math.sin(az * D), Math.sin(el * D), 
 const arch = (x, z) => ({ x, z, w: 0.95, y0: 1.42, y1: 4.57 }), roof = (y, w, spans, nx = 0, nz = 0) => spans.map(([a, b]) => ({ y, w, a, b, nx, nz }));
 // sun, day: how strong and what colour; the rest paints the sky. nx, nz: panes across and along a glass roof
 export const SKIES = {
-  entrance: { dir: at(36, 74), sun: [1.8, 1.47, 1.06], day: [0.95, 1.08, 1.3], zenith: [0.035, 0.1, 0.27], horizon: [0.4, 0.46, 0.52], glow: [0.75, 0.5, 0.26], bright: [0.95, 0.88, 0.79], dark: [0.17, 0.2, 0.27], cover: 0.565, scale: 1.0, seed: 3.1, holes: [...[1, -3, -7, -11].flatMap((z) => [arch(-6.49, z), arch(6.49, z)]), ...roof(8.15, 1.75, [[-15, 5]])] },
-  gospel: { dir: at(60, 142), sun: [2.3, 1.72, 1.06], day: [0.95, 1.05, 1.22], zenith: [0.03, 0.085, 0.23], horizon: [0.42, 0.38, 0.33], glow: [0.8, 0.48, 0.2], bright: [0.98, 0.83, 0.64], dark: [0.17, 0.17, 0.22], cover: 0.57, scale: 0.9, seed: 11.7, holes: roof(8.6, 2.69, [[-3.18, 4.51], [-11.84, -4.16], [-20.51, -12.82]], 6, 8) },
-  judgement: { dir: at(64, 155), sun: [2.1, 1.8, 1.38], day: [0.72, 0.85, 1.08], zenith: [0.02, 0.05, 0.13], horizon: [0.2, 0.22, 0.26], glow: [0.95, 0.68, 0.4], bright: [0.8, 0.68, 0.55], dark: [0.05, 0.06, 0.085], cover: 0.5, scale: 0.8, seed: 27.3, holes: roof(8.6, 1.97, [[-2.76, 4.51], [-11.01, -3.74], [-19.26, -11.99], [-27.51, -20.24]], 4, 8) },
-  salon: { dir: at(57, 38), sun: [2.3, 1.55, 1.08], day: [0.92, 0.95, 1.22], zenith: [0.045, 0.07, 0.19], horizon: [0.5, 0.3, 0.26], glow: [0.85, 0.4, 0.22], bright: [0.98, 0.66, 0.52], dark: [0.17, 0.13, 0.22], cover: 0.565, scale: 1.1, seed: 41.9, holes: roof(8.6, 2.45, [[-2.76, 4.51], [-11.01, -3.74], [-19.26, -11.99], [-27.51, -20.24]], 6, 8) }
+  entrance: { dir: at(36, 74), sun: [1.8, 1.47, 1.06], day: [0.95, 1.08, 1.3], zenith: [0.03, 0.125, 0.4], horizon: [0.4, 0.57, 0.74], glow: [0.7, 0.5, 0.28], bright: [1.2, 1.1, 0.97], dark: [0.4, 0.48, 0.62], scale: 1.0, seed: 3.1, holes: [...[1, -3, -7, -11].flatMap((z) => [arch(-6.49, z), arch(6.49, z)]), ...roof(8.15, 1.75, [[-15, 5]])] },
+  gospel: { dir: at(60, 142), sun: [2.3, 1.72, 1.06], day: [0.95, 1.05, 1.22], zenith: [0.03, 0.11, 0.35], horizon: [0.5, 0.52, 0.54], glow: [0.8, 0.5, 0.22], bright: [1.2, 1.03, 0.8], dark: [0.4, 0.4, 0.5], scale: 0.9, seed: 11.7, holes: roof(8.6, 2.69, [[-3.18, 4.51], [-11.84, -4.16], [-20.51, -12.82]], 6, 8) },
+  judgement: { dir: at(64, 155), sun: [2.1, 1.8, 1.38], day: [0.72, 0.85, 1.08], zenith: [0.018, 0.06, 0.19], horizon: [0.28, 0.32, 0.4], glow: [0.95, 0.68, 0.4], bright: [1.0, 0.86, 0.7], dark: [0.17, 0.19, 0.26], scale: 0.8, seed: 27.3, holes: roof(8.6, 1.97, [[-2.76, 4.51], [-11.01, -3.74], [-19.26, -11.99], [-27.51, -20.24]], 4, 8) },
+  salon: { dir: at(57, 38), sun: [2.3, 1.55, 1.08], day: [0.92, 0.95, 1.22], zenith: [0.05, 0.085, 0.3], horizon: [0.62, 0.4, 0.44], glow: [0.85, 0.42, 0.26], bright: [1.2, 0.84, 0.68], dark: [0.42, 0.34, 0.52], scale: 1.1, seed: 41.9, holes: roof(8.6, 2.45, [[-2.76, 4.51], [-11.01, -3.74], [-19.26, -11.99], [-27.51, -20.24]], 6, 8) }
 };
 export const BAR = 0.028;                            // half the width of a glazing bar
 // GLSL: does daylight pass here? True on the glass of a window or roof, false on its bars and everywhere else.
@@ -22,42 +22,6 @@ export function holes(id) {
 export const BARS = `
 float bars(vec2 p, vec2 a, vec2 b, vec2 n) { if (n.x < 0.5) return 0.0; vec2 s = (b - a) / n, q = (p - a) / s, d = abs(q - floor(q + 0.5)) * s; return max(step(d.x, ${BAR}), step(d.y, ${BAR})); }
 `;
-
-const NOISE = `
-float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-float ns(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.0), f.x), f.y); }
-float fbm(vec2 p, int n) { float a = 0.5, s = 0.0, t = 0.0; for (int i = 0; i < n; i++) { s += a * ns(p); t += a; a *= 0.52; p = mat2(1.62, 1.18, -1.18, 1.62) * p + 7.3; } return s / t; }
-`;
-const PAINT = NOISE + `
-varying vec3 w; uniform vec3 sun, zenith, horizon, glow, bright, dark; uniform float cover, scale, seed;
-float puff(vec2 p, int n) {                            // rounded heaps: soft large shapes, broken up by billows at the edges
-  vec2 q = p + 0.55 * vec2(fbm(p * 0.8 + seed, 4), fbm(p * 0.8 + seed + 31.0, 4)); float big = fbm(q * 0.75 + seed, 3), a = 0.5, s = 0.0, t = 0.0; vec2 r = q * 2.1 + seed;
-  for (int i = 0; i < n; i++) { s += a * (1.0 - abs(2.0 * ns(r) - 1.0)); t += a; a *= 0.55; r = mat2(1.62, 1.18, -1.18, 1.62) * r + 3.7; }
-  return big * 0.68 + (s / t) * 0.32;
-}
-void main() {
-  vec3 d = normalize(w); float up = max(d.y, 0.0), to = max(dot(d, sun), 0.0);
-  vec3 c = mix(horizon, zenith, pow(smoothstep(-0.02, 0.8, up), 0.5)); c += glow * (0.2 * pow(to, 6.0) + 0.5 * pow(to, 48.0) + 6.0 * smoothstep(0.99955, 0.9998, to));
-  vec2 p = d.xz / (up + 0.22) * 1.55 * scale, l = normalize(sun.xz + 1e-4) * 0.13 * scale;
-  float hi = fbm(vec2(p.x * 0.55 + p.y * 0.25, p.y * 1.9 - p.x * 0.4) * 1.3 + seed * 2.0, 6); c = mix(c, bright * 0.7, 0.3 * smoothstep(0.52, 0.8, hi) * smoothstep(0.02, 0.3, up));      // high thin streaks
-  float f = puff(p, 7), edge = cover - 0.03, a = smoothstep(edge, edge + 0.085, f), thick = smoothstep(edge, edge + 0.3, f);
-  float shade = clamp(0.62 + (f - puff(p + l, 6)) * 7.0 - thick * 0.6, 0.0, 1.0); vec3 k = mix(dark, bright, shade); k += glow * (1.0 - thick) * (0.25 * pow(to, 4.0) + 0.9 * pow(to, 24.0)); k = mix(k, mix(horizon, k, 0.55), 1.0 - smoothstep(0.05, 0.4, up));
-  c = mix(c, k, a * smoothstep(0.0, 0.1, up));
-  float az = atan(d.x, d.z); vec3 haze = mix(horizon, zenith, 0.22) * 0.92;      // four rows of hills, paler and bluer the further off
-  for (int i = 0; i < 4; i++) {
-    float k = float(i), n = 2.2 + k * 1.7, hill = 0.082 - k * 0.026 + (0.075 - k * 0.011) * (fbm(vec2(az * n + seed * (1.0 + k), k * 5.0), 6) - 0.5), below = hill - d.y; if (below < -0.003) continue;
-    vec2 g = vec2(az * (38.0 + k * 30.0), below * (300.0 + k * 60.0)); float slope = fbm(vec2(az * n * 3.0 + k * 9.0, below * 34.0), 4), wood = smoothstep(0.3, 0.72, fbm(g * vec2(0.7, 0.4), 6));
-    vec3 land = mix(vec3(0.3, 0.29, 0.13), vec3(0.075, 0.115, 0.045), wood) * mix(vec3(0.62, 0.68, 0.8), bright * 1.25, smoothstep(0.34, 0.62, slope)); land = mix(land, haze, clamp(0.9 - k * 0.13 + smoothstep(0.0, 0.05, below) * 0.06, 0.0, 1.0)); c = mix(c, land, smoothstep(-0.0016, 0.0016, below));
-  }
-  float grain = (h(gl_FragCoord.xy) - 0.5) / 255.0; gl_FragColor = vec4(sqrt(clamp(c, 0.0, 8.0) / 8.0) + grain, 1.0);
-}`;
-// Paints the sky once onto the inside of a cube, to be looked up by direction: far away, in both eyes alike.
-export function paintSky(renderer, id, size = 1024) {
-  const S = SKIES[id], cube = new THREE.WebGLCubeRenderTarget(size, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, depthBuffer: false }), u = { sun: { value: S.dir } };
-  for (const k of ['zenith', 'horizon', 'glow', 'bright', 'dark']) u[k] = { value: V(...S[k]) }; for (const k of ['cover', 'scale', 'seed']) u[k] = { value: S[k] };
-  const m = new THREE.ShaderMaterial({ uniforms: u, side: THREE.BackSide, depthTest: false, depthWrite: false, vertexShader: 'varying vec3 w; void main() { w = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: PAINT }), g = new THREE.BoxGeometry(10, 10, 10), s = new THREE.Scene(); s.add(new THREE.Mesh(g, m));
-  const xr = renderer.xr.enabled, tone = renderer.toneMapping; renderer.xr.enabled = false; renderer.toneMapping = THREE.NoToneMapping; new THREE.CubeCamera(0.1, 30, cube).update(renderer, s); renderer.xr.enabled = xr; renderer.toneMapping = tone; g.dispose(); m.dispose(); return cube;
-}
 
 // Pale limestone, made on the graphics chip: an even cream with faint beds, small fossils and pits. It tiles.
 const STONE = `
